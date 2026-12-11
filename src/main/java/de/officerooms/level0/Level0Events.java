@@ -185,9 +185,11 @@ public final class Level0Events {
 
     /** Emptying the bucket into the narrow hole fills the whole shaft (otherwise the water would only cover the bottom). */
     @SubscribeEvent
-    public static void onBucket(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
-        net.minecraft.world.phys.BlockHitResult hit = e.getHitVec();
-        if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != LEVEL_KEY || !e.getItemStack().is(net.minecraft.world.item.Items.WATER_BUCKET)) {
+    public static void onBucket(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem e) {
+        // 1.21.1: FillBucketEvent is gone; the bucket is used through RightClickItem (server side, own ray trace)
+        if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != LEVEL_KEY || !e.getItemStack().is(net.minecraft.world.item.Items.WATER_BUCKET)
+                || !(e.getEntity().pick(e.getEntity().blockInteractionRange(), 1.0F, false) instanceof net.minecraft.world.phys.BlockHitResult hit)
+                || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) {
             return;
         }
         BlockPos top = shaftTop(l.getSeed(), hit.getBlockPos().relative(hit.getDirection()));
