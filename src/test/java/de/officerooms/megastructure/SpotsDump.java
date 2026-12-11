@@ -18,10 +18,10 @@ class SpotsDump {
         // the settings of the real dimension (they differ from GenSettings.DEFAULT)
         var json = com.google.gson.JsonParser.parseString(Files.readString(Path.of("src/main/resources/data/office_rooms/dimension/office_rooms.json")))
                 .getAsJsonObject().getAsJsonObject("generator").get("settings");
-        GenSettings g = de.officerooms.worldgen.GenSettingsCodec.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).getOrThrow(false, e -> { });
+        GenSettings g = de.officerooms.worldgen.GenSettingsCodec.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).getOrThrow();
         // the world derives the planner seed from its RandomState (custom generator → dummy noise settings → Xoroshiro)
         long seed = new net.minecraft.world.level.levelgen.XoroshiroRandomSource(4711L).forkPositional()
-                .fromHashOf(new net.minecraft.resources.ResourceLocation("office_rooms", "office_layout")).forkPositional().at(0, 0, 0).nextLong();
+                .fromHashOf(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("office_rooms", "office_layout")).forkPositional().at(0, 0, 0).nextLong();
         OfficePlanner p = new OfficePlanner(seed, g, -64, 608);
         int R = p.regionBlocks;
         List<String> out = new ArrayList<>();

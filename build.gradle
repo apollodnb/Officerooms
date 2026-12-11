@@ -18,11 +18,19 @@ repositories {
 neoForge {
     version = project.neo_version
     runs {
-        client { client(); gameDirectory = project.file('run') }
+        client {
+            client(); gameDirectory = project.file('run')
+            if (project.hasProperty('quickPlay')) { programArguments.addAll('--quickPlayMultiplayer', project.property('quickPlay').toString()) }
+            if (project.hasProperty('runXmx')) { jvmArgument "-Xmx${project.property('runXmx')}" }
+        }
         server { server(); gameDirectory = project.file('run-server'); programArgument '--nogui' }
     }
     mods {
         "${mod_id}" { sourceSet(sourceSets.main) }
+    }
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
     }
 }
 
@@ -35,6 +43,7 @@ dependencies {
 tasks.named('test', Test).configure {
     useJUnitPlatform()
     maxHeapSize = '2G'
+    workingDir = project.projectDir
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
