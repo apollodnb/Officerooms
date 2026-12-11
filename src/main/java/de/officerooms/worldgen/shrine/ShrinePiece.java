@@ -190,7 +190,7 @@ public final class ShrinePiece extends StructurePiece {
         placeBlock(level, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH), 6, F + 1, 3, box);
         BlockPos chest = worldPos(6, F + 1, 3);
         if (box.isInside(chest) && level.getBlockEntity(chest) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity c) {
-            c.setLootTable(LOOT, seed ^ 0x5A17L);
+            c.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, LOOT), seed ^ 0x5A17L);
         }
         placeBlock(level, Blocks.WHITE_CANDLE.defaultBlockState().setValue(CandleBlock.CANDLES, 3).setValue(CandleBlock.LIT, true), 4, F + 1, 3, box);
         placeBlock(level, Blocks.WHITE_CANDLE.defaultBlockState().setValue(CandleBlock.CANDLES, 2).setValue(CandleBlock.LIT, true), 7, F + 1, 3, box);
@@ -226,7 +226,7 @@ public final class ShrinePiece extends StructurePiece {
                     placeBlock(level, Blocks.GRAY_CARPET.defaultBlockState(), x, F + 1, z, box);
                 } else if (floor.is(Blocks.MOSS_BLOCK)) {
                     placeBlock(level, r < 0.4 ? Blocks.MOSS_CARPET.defaultBlockState()
-                            : r < 0.65 ? Blocks.GRASS.defaultBlockState() : r < 0.8 ? Blocks.FERN.defaultBlockState() : air, x, F + 1, z, box);
+                            : r < 0.65 ? Blocks.SHORT_GRASS.defaultBlockState() : r < 0.8 ? Blocks.FERN.defaultBlockState() : air, x, F + 1, z, box);
                 } else if (floor.is(Blocks.COARSE_DIRT) && r < 0.3) {
                     placeBlock(level, Blocks.DEAD_BUSH.defaultBlockState(), x, F + 1, z, box);
                 }
@@ -290,10 +290,10 @@ public final class ShrinePiece extends StructurePiece {
             for (int i = 0; i < 4 && i < lines.length; i++) {
                 t = t.setMessage(i, Component.literal(lines[i]));
             }
-            CompoundTag tag = s.saveWithoutMetadata();
+            CompoundTag tag = s.saveWithoutMetadata(level.registryAccess());
             SignText txt = t;
             SignText.DIRECT_CODEC.encodeStart(NbtOps.INSTANCE, txt).result().ifPresent(n -> tag.put("front_text", n));
-            s.load(tag);
+            s.loadWithComponents(tag, level.registryAccess());
         }
     }
 }

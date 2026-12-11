@@ -155,19 +155,19 @@ public final class ModEntities {
 
     private static void onCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
-            event.accept(WOLFSPIDER_EGG);
-            event.accept(DEATHMOTH_EGG);
-            event.accept(HEADLESS_WARDEN_EGG);
-            event.accept(FRIENDLY_WOLFSPIDER_EGG);
-            event.accept(GAUNT_EGG);
-            event.accept(HOUND_EGG);
-            event.accept(ARANEA_EGG);
-            event.accept(MASCOT_EGG);
-            event.accept(SMILER_EGG);
-            event.accept(HUNTER_EGG);
-            event.accept(COLONY_EGG);
-            event.accept(FLAYED_EGG);
-            event.accept(PARTYGOER_EGG);
+            event.accept(WOLFSPIDER_EGG.get());
+            event.accept(DEATHMOTH_EGG.get());
+            event.accept(HEADLESS_WARDEN_EGG.get());
+            event.accept(FRIENDLY_WOLFSPIDER_EGG.get());
+            event.accept(GAUNT_EGG.get());
+            event.accept(HOUND_EGG.get());
+            event.accept(ARANEA_EGG.get());
+            event.accept(MASCOT_EGG.get());
+            event.accept(SMILER_EGG.get());
+            event.accept(HUNTER_EGG.get());
+            event.accept(COLONY_EGG.get());
+            event.accept(FLAYED_EGG.get());
+            event.accept(PARTYGOER_EGG.get());
         }
     }
 }

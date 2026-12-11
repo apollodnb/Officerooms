@@ -68,8 +68,8 @@ public class HeadlessWarden extends Monster implements software.bernie.geckolib.
      * {@code dropAllDeathLoot} auf; es gibt keine Loot-Tabelle, die zusätzlich würfelt.
      */
     @Override
-    protected void dropCustomDeathLoot(net.minecraft.world.damagesource.DamageSource source, int looting, boolean recentlyHit) {
-        super.dropCustomDeathLoot(source, looting, recentlyHit);
+    protected void dropCustomDeathLoot(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, boolean recentlyHit) {
+        super.dropCustomDeathLoot(level, source, recentlyHit);
         if (random.nextDouble() < de.officerooms.core.OfficeRoomsConfig.WARDEN_INGOT_CHANCE.get()) {
             spawnAtLocation(new net.minecraft.world.item.ItemStack(de.officerooms.item.ModItems.GLITCHED_INGOT.get()));
         }
@@ -91,7 +91,7 @@ public class HeadlessWarden extends Monster implements software.bernie.geckolib.
     public HeadlessWarden(EntityType<? extends HeadlessWarden> type, Level level) {
         super(type, level);
         this.xpReward = 40;
-        setMaxUpStep(1.0F);
+        getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.STEP_HEIGHT).setBaseValue(1.0F);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -111,18 +111,18 @@ public class HeadlessWarden extends Monster implements software.bernie.geckolib.
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(DATA_CHASING, false);
-        entityData.define(DATA_SCREAM, 0);
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_CHASING, false);
+        builder.define(DATA_SCREAM, 0);
     }
 
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
-                                        SpawnGroupData data, CompoundTag tag) {
+                                        SpawnGroupData data) {
         applyConfig();
         setHealth(getMaxHealth());
-        return super.finalizeSpawn(level, difficulty, reason, data, tag);
+        return super.finalizeSpawn(level, difficulty, reason, data);
     }
 
     @Override

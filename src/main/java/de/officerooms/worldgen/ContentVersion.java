@@ -46,7 +46,7 @@ public final class ContentVersion {
             return;
         }
         boolean fresh = level.getGameTime() == 0;
-        Data d = level.getDataStorage().computeIfAbsent(Data::load, () -> new Data(fresh ? CURRENT : LEGACY), "office_rooms_content");
+        Data d = level.getDataStorage().computeIfAbsent(new net.minecraft.world.level.saveddata.SavedData.Factory<>(() -> new Data(fresh ? CURRENT : LEGACY), (tag, reg) -> Data.load(tag), null), "office_rooms_content");
         d.setDirty();
         cap = d.version;
         OfficeRooms.LOGGER.info("Office Rooms content version of this world: {}{}", d.version, fresh ? " (new world)" : "");
@@ -64,7 +64,7 @@ public final class ContentVersion {
         }
 
         @Override
-        public CompoundTag save(CompoundTag t) {
+        public net.minecraft.nbt.CompoundTag save(CompoundTag t, net.minecraft.core.HolderLookup.Provider registries) {
             t.putInt("version", version);
             return t;
         }

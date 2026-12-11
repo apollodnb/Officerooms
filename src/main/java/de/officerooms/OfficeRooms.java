@@ -6,7 +6,7 @@ import de.officerooms.dimension.OfficeRoomsDimension;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.fml.ModContainer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -23,8 +23,7 @@ public final class OfficeRooms {
 
     public static final Logger LOGGER = LoggerFactory.getLogger(OfficeRoomsIds.MOD_NAME);
 
-    public OfficeRooms() {
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+    public OfficeRooms(IEventBus modEventBus, ModContainer container) {
 
         // Module registrieren: Chunk-Generator-Codec (Mod-Bus) und Befehle (Forge-Bus).
         OfficeRoomsDimension.register(modEventBus);
@@ -42,10 +41,11 @@ public final class OfficeRooms {
         de.officerooms.block.RoomDecorBlocks.init();
         de.officerooms.block.CuriosityBlocks.init();
         de.officerooms.sea.ShipBlocks.init();
+        de.officerooms.item.ModArmorMaterials.register(modEventBus);
         de.officerooms.item.ModItems.register(modEventBus);
         de.officerooms.research.ModMenus.register(modEventBus);
         de.officerooms.research.ResearchUpgrades.register();
-        de.officerooms.hazard.HazardNet.register();
+        de.officerooms.hazard.HazardNet.register(modEventBus);
         de.officerooms.hazard.HazardEvents.register();
         de.officerooms.underside.UndersideEvents.register();
         de.officerooms.outpost.OutpostPlacer.register();
@@ -68,10 +68,8 @@ public final class OfficeRooms {
         de.officerooms.entity.ObserverDirector.register();
         de.officerooms.entity.DeathmothDirector.register();
         de.officerooms.quest.Milestones.register();
-        net.neoforged.fml.ModLoadingContext.get().registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON,
-                de.officerooms.core.OfficeRoomsConfig.COMMON_SPEC);
-        net.neoforged.fml.ModLoadingContext.get().registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT,
-                de.officerooms.core.OfficeRoomsConfig.CLIENT_SPEC);
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, de.officerooms.core.OfficeRoomsConfig.COMMON_SPEC);
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, de.officerooms.core.OfficeRoomsConfig.CLIENT_SPEC);
         de.officerooms.worldgen.FurnishingTicker.register();
         de.officerooms.block.PortalIgnition.register();
 

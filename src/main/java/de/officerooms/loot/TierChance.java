@@ -1,12 +1,10 @@
 package de.officerooms.loot;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonSerializationContext;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.officerooms.core.OfficeRoomsConfig;
-import net.minecraft.util.GsonHelper;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.Serializer;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 
@@ -17,6 +15,10 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
  */
 public record TierChance(String room, String tier) implements LootItemCondition {
 
+    public static final MapCodec<TierChance> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+            Codec.STRING.fieldOf("room").forGetter(TierChance::room),
+            Codec.STRING.fieldOf("tier").forGetter(TierChance::tier)).apply(i, TierChance::new));
+
     @Override
     public LootItemConditionType getType() {
         return ModLoot.TIER_CHANCE.get();
@@ -25,18 +27,5 @@ public record TierChance(String room, String tier) implements LootItemCondition 
     @Override
     public boolean test(LootContext ctx) {
         return ctx.getRandom().nextDouble() < OfficeRoomsConfig.lootChance(room, tier);
-    }
-
-    public static final class JsonSerializer implements Serializer<TierChance> {
-        @Override
-        public void serialize(JsonObject json, TierChance c, JsonSerializationContext ctx) {
-            json.addProperty("room", c.room);
-            json.addProperty("tier", c.tier);
-        }
-
-        @Override
-        public TierChance deserialize(JsonObject json, JsonDeserializationContext ctx) {
-            return new TierChance(GsonHelper.getAsString(json, "room"), GsonHelper.getAsString(json, "tier"));
-        }
     }
 }

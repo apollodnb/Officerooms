@@ -28,7 +28,7 @@ public class SecurityDoorBlock extends DoorBlock {
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 1, 3);
 
     public SecurityDoorBlock(Properties props) {
-        super(props, BlockSetType.IRON);
+        super(BlockSetType.IRON, props);
         registerDefaultState(defaultBlockState().setValue(LEVEL, 1));
     }
 
@@ -39,11 +39,11 @@ public class SecurityDoorBlock extends DoorBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack heldStack, net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
         int need = state.getValue(LEVEL);
         int have = Math.max(cardLevel(player.getMainHandItem()), cardLevel(player.getOffhandItem()));
         if (level.isClientSide) {
-            return InteractionResult.SUCCESS;
+            return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
         boolean key = false;
         if (have < need) {
@@ -52,7 +52,7 @@ public class SecurityDoorBlock extends DoorBlock {
                     key = true;
                     have = 3;
                     if (!state.getValue(OPEN) && !player.getAbilities().instabuild) {
-                        player.getItemInHand(h).hurtAndBreak(1, player, p -> p.broadcastBreakEvent(h));
+                        player.getItemInHand(h).hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(h));
                     }
                     break;
                 }
@@ -69,7 +69,7 @@ public class SecurityDoorBlock extends DoorBlock {
             player.displayClientMessage(Component.literal("ACCESS DENIED - Level " + need + " clearance required")
                     .withStyle(ChatFormatting.RED), true);
         }
-        return InteractionResult.CONSUME;
+        return net.minecraft.world.ItemInteractionResult.CONSUME;
     }
 
     private static int cardLevel(ItemStack s) {

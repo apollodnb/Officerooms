@@ -22,7 +22,7 @@ import org.joml.Vector3f;
  * too, so the border is clear), dense green fog while the camera is inside, and a gas hiss now and then. Few particles,
  * only near the player.
  */
-@Mod.EventBusSubscriber(modid = OfficeRoomsIds.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+@net.neoforged.fml.common.EventBusSubscriber(modid = OfficeRoomsIds.MOD_ID, bus = net.neoforged.fml.common.EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
 public final class HazardClientFx {
 
     private static final DustParticleOptions GAS = new DustParticleOptions(new Vector3f(0.35F, 0.85F, 0.2F), 2.2F);

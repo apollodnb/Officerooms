@@ -87,10 +87,10 @@ public final class TotemOfMercyItem extends Item {
     private static Vec3 respawnInOverworld(ServerPlayer player, ServerLevel overworld) {
         BlockPos rp = player.getRespawnPosition();
         if (rp != null && player.getRespawnDimension() == Level.OVERWORLD) {
-            Optional<Vec3> v = net.minecraft.world.entity.player.Player.findRespawnPositionAndUseSpawnBlock(
-                    overworld, rp, player.getRespawnAngle(), player.isRespawnForced(), false);
-            if (v.isPresent()) {
-                return v.get();
+            net.minecraft.world.level.portal.DimensionTransition t = player.findRespawnPositionAndUseSpawnBlock(false,
+                    net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING);
+            if (!t.missingRespawnBlock() && t.newLevel() == overworld) {
+                return t.pos();
             }
         }
         BlockPos spawn = overworld.getSharedSpawnPos();
@@ -100,7 +100,7 @@ public final class TotemOfMercyItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("item.office_rooms.totem_of_mercy.desc").withStyle(ChatFormatting.GRAY));
     }
 

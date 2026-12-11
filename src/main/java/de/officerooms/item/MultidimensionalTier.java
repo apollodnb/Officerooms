@@ -5,8 +5,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.neoforged.neoforge.common.ForgeTier;
-import net.neoforged.neoforge.common.TierSortingRegistry;
 
 import java.util.List;
 
@@ -26,15 +24,13 @@ import java.util.List;
  */
 public final class MultidimensionalTier {
 
-    public static final ForgeTier TIER = new ForgeTier(4, 2437, 10.8F, 4.6F, 18,
-            BlockTags.create(ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "needs_multidimensional_tool")),
-            () -> Ingredient.of(ModItems.GLITCHED_INGOT.get()));
+    public static final net.neoforged.neoforge.common.SimpleTier TIER = new net.neoforged.neoforge.common.SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
+            2437, 10.8F, 4.6F, 18, () -> Ingredient.of(ModItems.GLITCHED_INGOT.get()));
 
     private MultidimensionalTier() {
     }
 
     public static void register() {
-        TierSortingRegistry.registerTier(TIER, ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "multidimensional"),
-                List.of(Tiers.NETHERITE), List.of());
+        // 1.21.1: tiers are ordered by their incorrect-block tags, nothing to register
     }
 }

@@ -64,7 +64,7 @@ public class ElevatorPanelScreen extends Screen {
             input = "";
             return;
         }
-        HazardNet.CHANNEL.sendToServer(new HazardNet.ElevatorCall(plate, f));
+        de.officerooms.hazard.HazardNet.toServer(new HazardNet.ElevatorCall(plate, f));
         onClose();
     }
 
@@ -91,7 +91,7 @@ public class ElevatorPanelScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
-        renderBackground(g);
+        renderBackground(g, mx, my, pt);
         int x0 = (width - W) / 2;
         int y0 = (height - H) / 2;
         g.fill(x0 - 2, y0 - 2, x0 + W + 2, y0 + H + 2, 0xFF6E6E6A);
@@ -101,7 +101,9 @@ public class ElevatorPanelScreen extends Screen {
         g.drawCenteredString(font, Component.literal(shown), x0 + W / 2, y0 + 15, 0xFFFF9A2E);
         g.drawCenteredString(font, Component.literal("You are on " + storey), x0 + W / 2, y0 + 29, 0xFF8A5A22);
         g.drawCenteredString(font, Component.literal("Floors 0-" + max), x0 + W / 2, y0 + H - 11, 0xFF3A3A36);
-        super.render(g, mx, my, pt);
+        for (var r : renderables) {
+            r.render(g, mx, my, pt);
+        }
     }
 
     @Override

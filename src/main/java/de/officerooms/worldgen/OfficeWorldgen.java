@@ -14,10 +14,10 @@ import net.neoforged.neoforge.registries.DeferredHolder;
  */
 public final class OfficeWorldgen {
 
-    public static final DeferredRegister<Codec<? extends ChunkGenerator>> CHUNK_GENERATORS =
+    public static final DeferredRegister<com.mojang.serialization.MapCodec<? extends ChunkGenerator>> CHUNK_GENERATORS =
             DeferredRegister.create(Registries.CHUNK_GENERATOR, OfficeRoomsIds.MOD_ID);
 
-    public static final DeferredHolder<Codec<OfficeChunkGenerator>> OFFICE =
+    public static final DeferredHolder<com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.chunk.ChunkGenerator>, com.mojang.serialization.MapCodec<OfficeChunkGenerator>> OFFICE =
             CHUNK_GENERATORS.register("office_rooms", () -> OfficeChunkGenerator.CODEC);
     static {
         CHUNK_GENERATORS.register("underside", () -> de.officerooms.underside.UndersideChunkGenerator.CODEC);

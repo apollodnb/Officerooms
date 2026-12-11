@@ -69,7 +69,7 @@ public final class UndersideItems {
         }
 
         @Override
-        public void appendHoverText(ItemStack s, Level l, List<Component> tip, TooltipFlag f) {
+        public void appendHoverText(ItemStack s, net.minecraft.world.item.Item.TooltipContext l, List<Component> tip, TooltipFlag f) {
             tip.add(Component.translatable(key).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         }
     }
@@ -116,7 +116,7 @@ public final class UndersideItems {
     /** Right-click: walk through walls (not floors) for 10 s, then 30 s cooldown. */
     public static final class NoclipSword extends SwordItem {
         NoclipSword(Properties p) {
-            super(Tiers.NETHERITE, 4, -2.4F, p);
+            super(Tiers.NETHERITE, p.attributes(SwordItem.createAttributes(Tiers.NETHERITE, 4, -2.4F)));
         }
 
         @Override
@@ -141,7 +141,7 @@ public final class UndersideItems {
         }
 
         @Override
-        public void appendHoverText(ItemStack s, Level l, List<Component> tip, TooltipFlag f) {
+        public void appendHoverText(ItemStack s, net.minecraft.world.item.Item.TooltipContext l, List<Component> tip, TooltipFlag f) {
             tip.add(Component.translatable("item.office_rooms.noclip_sword.desc").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         }
     }

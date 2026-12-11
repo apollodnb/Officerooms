@@ -250,16 +250,11 @@ public final class FurnitureBuilder {
             "{\"text\":\"QUESTIONS\\n\\nQuestions may be asked at the end of the session.\\n\\nThe session does not end.\\n\\nThank you for your attention.\\n\\n- Facilities\"}"};
 
     private static net.minecraft.world.item.ItemStack handout() {
-        net.minecraft.world.item.ItemStack book = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WRITTEN_BOOK);
-        net.minecraft.nbt.CompoundTag tag = book.getOrCreateTag();
-        tag.putString("title", "Orientation Handout");
-        tag.putString("author", "Facilities");
-        net.minecraft.nbt.ListTag pages = new net.minecraft.nbt.ListTag();
+        java.util.List<net.minecraft.network.chat.Component> pages = new java.util.ArrayList<>();
         for (String page : HANDOUTS) {
-            pages.add(net.minecraft.nbt.StringTag.valueOf(page));
+            pages.add(net.minecraft.network.chat.Component.literal(com.google.gson.JsonParser.parseString(page).getAsJsonObject().get("text").getAsString()));
         }
-        tag.put("pages", pages);
-        return book;
+        return de.officerooms.special.SpecialDecorator.writtenBook("Orientation Handout", "Facilities", pages);
     }
 
     private static BlockState rfOr(String id, Direction front, BlockState fallback) {
@@ -271,7 +266,7 @@ public final class FurnitureBuilder {
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof RandomizableContainerBlockEntity rc) {
             long seed = net.minecraft.util.Mth.getSeed(pos.getX(), pos.getY(), pos.getZ());
-            rc.setLootTable(ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "chests/" + pl.loot()), seed);
+            rc.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "chests/" + pl.loot())), seed);
         }
     }
 

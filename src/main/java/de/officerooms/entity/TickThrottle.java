@@ -38,9 +38,8 @@ public final class TickThrottle {
         NeoForge.EVENT_BUS.addListener(TickThrottle::onLevelTick);
     }
 
-    private static void onLivingTick(LivingEvent.LivingTickEvent event) {
-        LivingEntity e = event.getEntity();
-        if (e instanceof Player || !(e.level() instanceof ServerLevel level) || level.dimension() != OfficeRoomsDimension.LEVEL_KEY) {
+    private static void onLivingTick(net.neoforged.neoforge.event.tick.EntityTickEvent.Pre event) {
+        if (!(event.getEntity() instanceof LivingEntity e) || e instanceof Player || !(e.level() instanceof ServerLevel level) || level.dimension() != OfficeRoomsDimension.LEVEL_KEY) {
             return;
         }
         if (!OfficeRoomsConfig.FREEZE_FAR_MOBS.get()) {

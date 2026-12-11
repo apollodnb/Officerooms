@@ -36,7 +36,7 @@ import static de.officerooms.level0.Level0Layout.*;
 /** 0.21.0: generator of Level 0 (blocks are written in buildSurface, where the world seed is known). */
 public final class Level0ChunkGenerator extends ChunkGenerator {
 
-    public static final Codec<Level0ChunkGenerator> CODEC = RecordCodecBuilder.create(i -> i.group(
+    public static final com.mojang.serialization.MapCodec<Level0ChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             BiomeSource.CODEC.fieldOf("biome_source").forGetter(ChunkGenerator::getBiomeSource)
     ).apply(i, Level0ChunkGenerator::new));
     private static final ResourceLocation MANILA_LOOT = ResourceLocation.fromNamespaceAndPath("office_rooms", "chests/manila_room");
@@ -46,12 +46,12 @@ public final class Level0ChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    protected Codec<? extends ChunkGenerator> codec() {
+    protected com.mojang.serialization.MapCodec<? extends ChunkGenerator> codec() {
         return CODEC;
     }
 
     @Override
-    public CompletableFuture<ChunkAccess> fillFromNoise(Executor e, Blender b, RandomState rs, StructureManager sm, ChunkAccess chunk) {
+    public CompletableFuture<ChunkAccess> fillFromNoise(Blender b, RandomState rs, StructureManager sm, ChunkAccess chunk) {
         return CompletableFuture.completedFuture(chunk);
     }
 
@@ -418,7 +418,7 @@ public final class Level0ChunkGenerator extends ChunkGenerator {
 
     /** A Refurbished Furniture block by id, turned to {@code facing}, or null if the mod or the block is missing. */
     static BlockState rf(String id, Direction facing) {
-        net.minecraft.world.level.block.Block b = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath(RF, id));
+        net.minecraft.world.level.block.Block b = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(RF, id));
         if (b == null || b == Blocks.AIR) {
             return null;
         }
@@ -504,7 +504,7 @@ public final class Level0ChunkGenerator extends ChunkGenerator {
                 BlockPos p = new BlockPos(cxp, walk(m[0]), czp);
                 level.setBlock(p, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.from2DDataValue(m[3])), 2);
                 if (level.getBlockEntity(p) instanceof RandomizableContainerBlockEntity ch) {
-                    ch.setLootTable(MANILA_LOOT, seed ^ p.asLong());
+                    ch.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, MANILA_LOOT), seed ^ p.asLong());
                 }
             }
         }

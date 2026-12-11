@@ -14,7 +14,7 @@ import net.neoforged.fml.common.Mod;
  * Nur Client: Dimensionseffekte {@code office_rooms:office_rooms}, Modelle und Renderer der Mobs
  * und das zentrale Audiosystem ({@link ClientAudio}).
  */
-@Mod.EventBusSubscriber(modid = OfficeRoomsIds.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@net.neoforged.fml.common.EventBusSubscriber(modid = OfficeRoomsIds.MOD_ID, bus = net.neoforged.fml.common.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientSetup {
 
     private ClientSetup() {
@@ -25,13 +25,18 @@ public final class ClientSetup {
         ClientAudio.register();
         RoomReverb.register();                                     // 0.31.0
         PoolFx.register();
-        event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(de.officerooms.research.ModMenus.RESEARCH.get(), ResearchScreen::new));
+    }
+
+    @SubscribeEvent
+    static void onMenuScreens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
+        event.register(de.officerooms.research.ModMenus.RESEARCH.get(), ResearchScreen::new);
     }
 
     /** 0.24.0: Deathmoth wings over the screen. */
     @SubscribeEvent
-    static void onOverlays(net.neoforged.neoforge.client.event.RegisterGuiOverlaysEvent event) {
-        event.registerAboveAll("deathmoth", (gui, g, pt, w, h) -> DeathmothRenderer.renderOverlay(g, pt, w, h));
+    static void onOverlays(net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) {
+        event.registerAboveAll(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "deathmoth"),
+                (g, dt) -> DeathmothRenderer.renderOverlay(g, dt.getGameTimeDeltaPartialTick(false), g.guiWidth(), g.guiHeight()));
     }
 
     @SubscribeEvent

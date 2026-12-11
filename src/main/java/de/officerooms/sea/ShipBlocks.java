@@ -21,7 +21,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
-import net.minecraft.world.level.block.GlassBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -139,16 +138,16 @@ public final class ShipBlocks {
         }
 
         @Override
-        public InteractionResult use(BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack heldStack, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
             if (!level.isClientSide && player instanceof ServerPlayer sp) {
                 action.accept(sp, pos);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
     }
 
     /** Hull block that ships use for windows of all kinds: glass that culls against itself. */
-    public static class Glass extends GlassBlock {
+    public static class Glass extends net.minecraft.world.level.block.TransparentBlock {
         public Glass(Properties p) {
             super(p);
         }
@@ -228,9 +227,9 @@ public final class ShipBlocks {
     public static final DeferredHolder<Block, Block> BRASS_COLUMN = full("ship_brass_column", MapColor.GOLD, SoundType.METAL, 3F, 0);
     public static final DeferredHolder<Block, Block> CURTAIN = full("ship_curtain", MapColor.COLOR_RED, SoundType.WOOL, 1F, 0);
     public static final DeferredHolder<Block, Block> CARPET_STAIRS = reg("ship_carpet_stairs",
-            () -> new StairBlock(() -> CARPET.get().defaultBlockState(), props(MapColor.COLOR_BLUE, SoundType.WOOL, 1F, 0)));
+            () -> new StairBlock(CARPET.get().defaultBlockState(), props(MapColor.COLOR_BLUE, SoundType.WOOL, 1F, 0)));
     public static final DeferredHolder<Block, Block> TEAL_STAIRS = reg("ship_teal_stairs",
-            () -> new StairBlock(() -> CARPET_TEAL.get().defaultBlockState(), props(MapColor.COLOR_CYAN, SoundType.WOOL, 1F, 0)));
+            () -> new StairBlock(CARPET_TEAL.get().defaultBlockState(), props(MapColor.COLOR_CYAN, SoundType.WOOL, 1F, 0)));
     // crew areas
     public static final DeferredHolder<Block, Block> STEEL_WALL = full("ship_steel_wall", MapColor.SNOW, SoundType.METAL, 4F, 0);
     public static final DeferredHolder<Block, Block> STEEL_FLOOR = full("ship_steel_floor", MapColor.COLOR_GRAY, SoundType.METAL, 4F, 0);
@@ -238,7 +237,7 @@ public final class ShipBlocks {
     public static final DeferredHolder<Block, Block> GRATE = reg("ship_grate", () -> new Glass(props(MapColor.COLOR_GRAY, SoundType.METAL, 4F, 0).noOcclusion()
             .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
     public static final DeferredHolder<Block, Block> STEEL_STAIRS = reg("ship_steel_stairs",
-            () -> new StairBlock(() -> STEEL_FLOOR.get().defaultBlockState(), props(MapColor.COLOR_GRAY, SoundType.METAL, 4F, 0)));
+            () -> new StairBlock(STEEL_FLOOR.get().defaultBlockState(), props(MapColor.COLOR_GRAY, SoundType.METAL, 4F, 0)));
     public static final DeferredHolder<Block, Block> PIPES = full("ship_pipes", MapColor.COLOR_GRAY, SoundType.METAL, 4F, 0);
     public static final DeferredHolder<Block, Block> ENGINE = full("ship_engine", MapColor.COLOR_GRAY, SoundType.METAL, 6F, 0);
     public static final DeferredHolder<Block, Block> ENGINE_TOP = full("ship_engine_top", MapColor.COLOR_GRAY, SoundType.METAL, 6F, 0);
@@ -247,11 +246,11 @@ public final class ShipBlocks {
             .noCollission(), true));
     // doors and rails
     public static final DeferredHolder<Block, Block> CABIN_DOOR = reg("ship_cabin_door",
-            () -> new DoorBlock(props(MapColor.SNOW, SoundType.WOOD, 2F, 0).noOcclusion(), BlockSetType.OAK));
+            () -> new DoorBlock(BlockSetType.OAK, props(MapColor.SNOW, SoundType.WOOD, 2F, 0).noOcclusion()));
     public static final DeferredHolder<Block, Block> CREW_DOOR = reg("ship_crew_door",
-            () -> new DoorBlock(props(MapColor.SNOW, SoundType.METAL, 3F, 0).noOcclusion(), BlockSetType.OAK));
+            () -> new DoorBlock(BlockSetType.OAK, props(MapColor.SNOW, SoundType.METAL, 3F, 0).noOcclusion()));
     public static final DeferredHolder<Block, Block> FIRE_DOOR = reg("ship_fire_door",
-            () -> new DoorBlock(props(MapColor.COLOR_GRAY, SoundType.METAL, 8F, 0).noOcclusion(), BlockSetType.IRON));
+            () -> new DoorBlock(BlockSetType.IRON, props(MapColor.COLOR_GRAY, SoundType.METAL, 8F, 0).noOcclusion()));
     public static final DeferredHolder<Block, Block> RAILING = reg("ship_railing", () -> new FenceBlock(props(MapColor.SNOW, SoundType.METAL, 3F, 0)));
     public static final DeferredHolder<Block, Block> BRASS_RAILING = reg("ship_brass_railing", () -> new FenceBlock(props(MapColor.GOLD, SoundType.METAL, 3F, 0)));
     // decor (front = the side facing into the room; wall-mounted parts sit at the back of the block)

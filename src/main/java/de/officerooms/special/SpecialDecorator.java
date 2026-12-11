@@ -229,7 +229,7 @@ public final class SpecialDecorator {
             if (op.loot() != null) {
                 BlockEntity be = level.getBlockEntity(m);
                 if (be instanceof RandomizableContainerBlockEntity rc) {
-                    rc.setLootTable(op.loot(), Hashing.hash(p.seed, op.x(), op.y(), op.z()));
+                    rc.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, op.loot()), Hashing.hash(p.seed, op.x(), op.y(), op.z()));
                 }
             }
             if (op.extra() instanceof net.minecraft.world.item.ItemStack food) {
@@ -237,15 +237,15 @@ public final class SpecialDecorator {
                 if (be instanceof net.minecraft.world.level.block.entity.CampfireBlockEntity fire) {
                     // Während der Generierung hat der Block-Entity noch keine Welt: placeFood() würde abstürzen,
                     // daher direkt über NBT befüllen
-                    net.minecraft.nbt.CompoundTag tag = fire.saveWithoutMetadata();
+                    net.minecraft.nbt.CompoundTag tag = fire.saveWithoutMetadata(level.registryAccess());
                     net.minecraft.nbt.ListTag items = new net.minecraft.nbt.ListTag();
-                    net.minecraft.nbt.CompoundTag slot = food.copy().save(new net.minecraft.nbt.CompoundTag());
+                    net.minecraft.nbt.CompoundTag slot = (net.minecraft.nbt.CompoundTag) food.copy().save(level.registryAccess());
                     slot.putByte("Slot", (byte) 0);
                     items.add(slot);
                     tag.put("Items", items);
                     tag.putIntArray("CookingTimes", new int[]{0, 0, 0, 0});
                     tag.putIntArray("CookingTotalTimes", new int[]{600, 0, 0, 0});
-                    fire.load(tag);
+                    fire.loadWithComponents(tag, level.registryAccess());
                 }
             }
             if (op.extra() instanceof Stories.Book book) {
@@ -260,13 +260,13 @@ public final class SpecialDecorator {
                             .setColor(net.minecraft.world.item.DyeColor.LIME).setHasGlowingText(true)
                             .setMessage(1, net.minecraft.network.chat.Component.literal(text));
                     // ohne Welt (Generierung) nicht über setText(), sondern über NBT
-                    net.minecraft.nbt.CompoundTag tag = sign.saveWithoutMetadata();
+                    net.minecraft.nbt.CompoundTag tag = sign.saveWithoutMetadata(level.registryAccess());
                     net.minecraft.world.level.block.entity.SignText.DIRECT_CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, t)
                             .result().ifPresent(n -> {
                                 tag.put("front_text", n);
                                 tag.put("back_text", n.copy());
                             });
-                    sign.load(tag);
+                    sign.loadWithComponents(tag, level.registryAccess());
                 }
             }
         }
@@ -287,18 +287,17 @@ public final class SpecialDecorator {
 
     /** Beschriebenes Buch (englischer Überlebendenbericht) als Item. */
     public static net.minecraft.world.item.ItemStack bookStack(Stories.Book book) {
+        java.util.List<String> pages = java.util.Arrays.asList(book.pages());
+        return writtenBook(book.title(), book.author(), pages.stream().map(net.minecraft.network.chat.Component::literal)
+                .map(c -> (net.minecraft.network.chat.Component) c).toList());
+    }
+
+    /** 1.21.1: a written book with the written_book_content component. */
+    public static net.minecraft.world.item.ItemStack writtenBook(String title, String author, java.util.List<net.minecraft.network.chat.Component> pages) {
         net.minecraft.world.item.ItemStack st = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WRITTEN_BOOK);
-        net.minecraft.nbt.CompoundTag tag = st.getOrCreateTag();
-        tag.putString("title", book.title());
-        tag.putString("author", book.author());
-        tag.putInt("generation", 2);
-        tag.putBoolean("resolved", true);
-        net.minecraft.nbt.ListTag pages = new net.minecraft.nbt.ListTag();
-        for (String page : book.pages()) {
-            pages.add(net.minecraft.nbt.StringTag.valueOf(net.minecraft.network.chat.Component.Serializer.toJson(
-                    net.minecraft.network.chat.Component.literal(page))));
-        }
-        tag.put("pages", pages);
+        st.set(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT, new net.minecraft.world.item.component.WrittenBookContent(
+                net.minecraft.server.network.Filterable.passThrough(title), author, 2,
+                pages.stream().map(net.minecraft.server.network.Filterable::passThrough).toList(), true));
         return st;
     }
 
@@ -311,7 +310,7 @@ public final class SpecialDecorator {
                     return;
                 }
                 v.moveTo(sp.x(), sp.y(), sp.z(), sp.yaw(), 0F);
-                v.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null, null);
+                v.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
                 v.setVillagerData(new VillagerData(VillagerType.PLAINS, sp.profession(), 1));
                 // Erfahrung > 0: der Beruf bleibt dauerhaft, auch wenn die Arbeitsstelle kurz nicht gefunden wird.
                 v.setVillagerXp(1);
@@ -335,7 +334,7 @@ public final class SpecialDecorator {
                     return;
                 }
                 m.moveTo(sp.x(), sp.y(), sp.z(), sp.yaw(), 0F);
-                m.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null, null);
+                m.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
                 m.setPersistenceRequired();
                 m.addTag(OfficeRoomsIds.MOD_ID + ".special");
                 level.addFreshEntityWithPassengers(m);
@@ -347,7 +346,7 @@ public final class SpecialDecorator {
                     return;
                 }
                 w.moveTo(sp.x(), sp.y(), sp.z(), sp.yaw(), 0F);
-                w.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null, null);
+                w.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
                 w.setPersistenceRequired();
                 w.addTag(HeadlessWarden.SCULK_TAG);
                 level.addFreshEntityWithPassengers(w);
@@ -1402,7 +1401,7 @@ public final class SpecialDecorator {
                         if (v < 0.35) {
                             top = Blocks.MOSS_CARPET.defaultBlockState();
                         } else if (v < 0.47) {
-                            top = Blocks.GRASS.defaultBlockState();
+                            top = Blocks.SHORT_GRASS.defaultBlockState();
                         } else if (v < 0.52) {
                             top = Blocks.FERN.defaultBlockState();
                         } else if (v < 0.55 && !g.keep(t[0], t[1]) && claim(t)) {
@@ -1783,7 +1782,7 @@ public final class SpecialDecorator {
                         double w2 = rng.nextDouble();
                         BlockState top = ground.is(Blocks.MOSS_BLOCK) && w2 < 0.45 ? Blocks.MOSS_CARPET.defaultBlockState()
                                 : w2 < 0.15 ? Blocks.DEAD_BUSH.defaultBlockState()
-                                : w2 < 0.3 ? Blocks.GRASS.defaultBlockState() : Blocks.AIR.defaultBlockState();
+                                : w2 < 0.3 ? Blocks.SHORT_GRASS.defaultBlockState() : Blocks.AIR.defaultBlockState();
                         set(x, floorY, z, top);
                     }
                 }
@@ -1978,7 +1977,7 @@ public final class SpecialDecorator {
                     }
                 } else {
                     set(x, floorY, z, Blocks.GRASS_BLOCK.defaultBlockState());
-                    Block plant = v < 0.55 ? Blocks.FERN : v < 0.7 ? Blocks.BLUE_ORCHID : v < 0.8 ? Blocks.ALLIUM : Blocks.GRASS;
+                    Block plant = v < 0.55 ? Blocks.FERN : v < 0.7 ? Blocks.BLUE_ORCHID : v < 0.8 ? Blocks.ALLIUM : Blocks.SHORT_GRASS;
                     set(x, (floorY + 1), z, plant.defaultBlockState());
                 }
             }
@@ -2188,7 +2187,7 @@ public final class SpecialDecorator {
                         continue;
                     }
                     String color = colors[(placed + rng.nextInt(colors.length)) % colors.length];
-                    Block bed = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", color + "_bed"));
+                    Block bed = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("minecraft", color + "_bed"));
                     if (bed == null) {
                         bed = Blocks.WHITE_BED;
                     }

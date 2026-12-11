@@ -20,7 +20,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.WorldGenLevel;
@@ -131,7 +130,7 @@ public final class MallDecorator {
         if (op.loot() != null) {
             BlockEntity be = level.getBlockEntity(m);
             if (be instanceof RandomizableContainerBlockEntity rc) {
-                rc.setLootTable(ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "chests/" + op.loot()), Hashing.hash(s.seed, m.getX(), m.getY(), m.getZ()));
+                rc.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "chests/" + op.loot())), Hashing.hash(s.seed, m.getX(), m.getY(), m.getZ()));
             }
         }
         if (op.extra() instanceof Stories.Book book) {
@@ -144,9 +143,7 @@ public final class MallDecorator {
 
     private static ItemStack dyed(net.minecraft.world.item.Item item, int color) {
         ItemStack st = new ItemStack(item);
-        if (item instanceof DyeableLeatherItem d) {
-            d.setColor(st, color);
-        }
+        st.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(color, true));
         return st;
     }
 

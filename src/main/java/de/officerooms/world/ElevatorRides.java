@@ -41,7 +41,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.minecraftforge.network.PacketDistributor;
 
 /**
  * 0.26.0: real elevator rides in the generated shafts of the Office Rooms.
@@ -120,8 +119,7 @@ public final class ElevatorRides {
             return true;
         }
         level.playSound(null, at, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.5F, 1.6F);
-        HazardNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
-                new HazardNet.ElevatorPanel(center, s, sh.ex().doors.length - 1));
+        de.officerooms.hazard.HazardNet.toPlayer(player, new HazardNet.ElevatorPanel(center, s, sh.ex().doors.length - 1));
         return true;
     }
 
@@ -326,7 +324,7 @@ public final class ElevatorRides {
 
         void quake(int s, int ticks, float strength) {
             for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, cabin(s).inflate(0.2))) {
-                HazardNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new HazardNet.Quake(ticks, strength));
+                de.officerooms.hazard.HazardNet.toPlayer(p, new HazardNet.Quake(ticks, strength));
             }
         }
 
@@ -404,7 +402,7 @@ public final class ElevatorRides {
                     double oz = e.getZ() - cz();
                     if (e instanceof ServerPlayer sp) {
                         sp.teleportTo(level, megaSpot.getX() + 0.5 + ox * 0.5, megaSpot.getY(), megaSpot.getZ() + 0.5 + oz * 0.5, sp.getYRot(), sp.getXRot());
-                        HazardNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> sp), new HazardNet.Quake(10, 0.4F));
+                        de.officerooms.hazard.HazardNet.toPlayer(sp, new HazardNet.Quake(10, 0.4F));
                         sp.displayClientMessage(Component.literal("Floor " + wanted).withStyle(ChatFormatting.GOLD), true);
                     } else {
                         e.teleportTo(megaSpot.getX() + 0.5 + ox * 0.5, megaSpot.getY(), megaSpot.getZ() + 0.5 + oz * 0.5);
@@ -470,7 +468,7 @@ public final class ElevatorRides {
                     return;
                 }
                 m.moveTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, rnd.nextFloat() * 360F, 0F);
-                m.finalizeSpawn(level, level.getCurrentDifficultyAt(q), MobSpawnType.EVENT, null, null);
+                m.finalizeSpawn(level, level.getCurrentDifficultyAt(q), MobSpawnType.EVENT, null);
                 level.addFreshEntity(m);
                 return;
             }

@@ -46,7 +46,7 @@ public final class BlackoutEvents {
     }
 
     public static BlackoutData data(MinecraftServer srv) {
-        return srv.overworld().getDataStorage().computeIfAbsent(BlackoutData::load, BlackoutData::new, "office_rooms_blackout");
+        return srv.overworld().getDataStorage().computeIfAbsent(new net.minecraft.world.level.saveddata.SavedData.Factory<>(BlackoutData::new, (tag, reg) -> BlackoutData.load(tag), null), "office_rooms_blackout");
     }
 
     static OfficePlanner planner(ServerLevel l) {
@@ -61,13 +61,13 @@ public final class BlackoutEvents {
     }
 
     static void sendAll(MinecraftServer srv) {
-        HazardNet.CHANNEL.send(net.minecraftforge.network.PacketDistributor.ALL.noArg(), sync(srv));
+        de.officerooms.hazard.HazardNet.toAll(sync(srv));
     }
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (e.getEntity() instanceof ServerPlayer sp && sp.getServer() != null) {
-            HazardNet.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> sp), sync(sp.getServer()));
+            de.officerooms.hazard.HazardNet.toPlayer(sp, sync(sp.getServer()));
         }
     }
 
@@ -360,7 +360,7 @@ public final class BlackoutEvents {
             if (g.hasLineOfSight(pl)) {
                 continue;
             }
-            g.finalizeSpawn(l, l.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
+            g.finalizeSpawn(l, l.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null);
             g.addTag(TAG);
             l.addFreshEntity(g);
             return;

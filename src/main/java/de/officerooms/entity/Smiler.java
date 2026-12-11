@@ -173,7 +173,7 @@ public class Smiler extends Monster implements software.bernie.geckolib.animatab
             double d = 5 + random.nextDouble() * 4;
             net.minecraft.core.BlockPos pos = net.minecraft.core.BlockPos.containing(p.getX() + Math.cos(a) * d, p.getY(), p.getZ() + Math.sin(a) * d);
             if (!level().getBlockState(pos.below()).isSolid()
-                    || !level().noCollision(this, getType().getAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))
+                    || !level().noCollision(this, getType().getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))
                     || level().getBrightness(LightLayer.BLOCK, pos) > de.officerooms.core.OfficeRoomsConfig.SMILER_MAX_LIGHT.get() + 2) {
                 continue;
             }

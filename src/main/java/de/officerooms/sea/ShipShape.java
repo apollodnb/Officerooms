@@ -13,7 +13,6 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * 0.42.0: turns the plan of a {@link Ship} into blocks: hull, decks, corridors, walls, ceilings with lamps and vents,
@@ -29,13 +28,13 @@ public final class ShipShape {
     static final BlockState WATER = Blocks.WATER.defaultBlockState();
     private static final BlockState NOFLIGHT = Blocks.STRUCTURE_VOID.defaultBlockState();
 
-    static BlockState b(net.neoforged.neoforge.registries.DeferredHolder<Block> r) {
+    static BlockState b(net.neoforged.neoforge.registries.DeferredHolder<Block, Block> r) {
         return r.get().defaultBlockState();
     }
 
     /** A block of this mod (or another) by id, or air when it is missing. */
     static BlockState id(String id) {
-        Block bl = ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse(id.contains(":") ? id : "office_rooms:" + id));
+        Block bl = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id.contains(":") ? id : "office_rooms:" + id));
         return bl == null ? AIR : bl.defaultBlockState();
     }
 

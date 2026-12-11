@@ -111,7 +111,7 @@ public final class ToolEffects {
         if (t % 21 == 0) {
             s.setDamageValue(s.getDamageValue() + 1);
             if (s.getDamageValue() >= s.getMaxDamage()) {
-                s.getOrCreateTag().putBoolean("On", false);
+                de.officerooms.core.StackData.edit(s, tg -> tg.putBoolean("On", false));
                 p.displayClientMessage(net.minecraft.network.chat.Component.literal("The flashlight flickers and dies.")
                         .withStyle(net.minecraft.ChatFormatting.GRAY), true);
                 BEAMS.remove(p.getUUID());

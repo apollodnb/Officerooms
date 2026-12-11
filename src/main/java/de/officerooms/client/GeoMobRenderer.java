@@ -35,7 +35,7 @@ public class GeoMobRenderer<T extends LivingEntity & GeoAnimatable> extends GeoE
             public void render(PoseStack pose, T animatable, BakedGeoModel model, RenderType type, MultiBufferSource buffers,
                                VertexConsumer buffer, float partialTick, int light, int overlay) {
                 getRenderer().reRender(model, pose, buffers, animatable, glow, buffers.getBuffer(glow), partialTick,
-                        LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+                        LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
             }
         });
         this.shadowRadius = shadow;

@@ -48,7 +48,7 @@ public final class Level0Blocks {
     public static final DeferredHolder<Block, Block> WALLPAPER_ARROW = reg("level0_wallpaper_arrow", Block.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(1.5F, 6.0F).sound(SoundType.WOOL));
     /** 0.34.0: a carpeted ramp. Walks like stairs, looks like one continuous slope of the same carpet. */
     public static final DeferredHolder<Block, Block> RAMP = regBlock("level0_ramp", () -> new net.minecraft.world.level.block.StairBlock(
-            () -> CARPET.get().defaultBlockState(), Block.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).strength(1.0F).sound(SoundType.WOOL).noOcclusion()) {
+            CARPET.get().defaultBlockState(), Block.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).strength(1.0F).sound(SoundType.WOOL).noOcclusion()) {
         @Override
         public net.minecraft.world.level.block.state.BlockState updateShape(net.minecraft.world.level.block.state.BlockState s, net.minecraft.core.Direction d,
                 net.minecraft.world.level.block.state.BlockState n, net.minecraft.world.level.LevelAccessor l, net.minecraft.core.BlockPos p, net.minecraft.core.BlockPos np) {
@@ -95,6 +95,11 @@ public final class Level0Blocks {
 
     /** 0.21.1: a wall outlet. */
     public static final class Outlet extends net.minecraft.world.level.block.HorizontalDirectionalBlock {
+        @Override
+        protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
+            return simpleCodec(Outlet::new);
+        }
+
         Outlet(Properties p) {
             super(p);
             registerDefaultState(defaultBlockState().setValue(FACING, net.minecraft.core.Direction.NORTH));
@@ -154,7 +159,7 @@ public final class Level0Blocks {
         }
 
         @Override
-        public boolean canPlaceLiquid(BlockGetter l, BlockPos p, BlockState s, net.minecraft.world.level.material.Fluid f) {
+        public boolean canPlaceLiquid(@org.jetbrains.annotations.Nullable net.minecraft.world.entity.player.Player pl, BlockGetter l, BlockPos p, BlockState s, net.minecraft.world.level.material.Fluid f) {
             return false;                                                   // the water must not wash the way out away
         }
 

@@ -31,33 +31,33 @@ public class HazardHeadgear extends ArmorItem {
     public final boolean nightVision;
 
     public HazardHeadgear(String name, boolean gasMask, boolean nightVision, Properties props) {
-        super(new Material(name), Type.HELMET, props.stacksTo(1));
+        super(material(name), Type.HELMET, props.stacksTo(1));
         this.gasMask = gasMask;
         this.nightVision = nightVision;
     }
 
     public static int filter(ItemStack s) {
-        return MAX_FILTER - (s.hasTag() ? s.getTag().getInt("FilterUsed") : 0);
+        return MAX_FILTER - (de.officerooms.core.StackData.get(s).getInt("FilterUsed"));
     }
 
     public static void useFilter(ItemStack s) {
-        s.getOrCreateTag().putInt("FilterUsed", Math.min(MAX_FILTER, MAX_FILTER - filter(s) + 1));
+        de.officerooms.core.StackData.edit(s, t -> t.putInt("FilterUsed", Math.min(MAX_FILTER, MAX_FILTER - filter(s) + 1)));
     }
 
     public static void refill(ItemStack s) {
-        s.getOrCreateTag().putInt("FilterUsed", 0);
+        de.officerooms.core.StackData.edit(s, t -> t.putInt("FilterUsed", 0));
     }
 
     public static int charge(ItemStack s) {
-        return MAX_CHARGE - (s.hasTag() ? s.getTag().getInt("ChargeUsed") : 0);
+        return MAX_CHARGE - (de.officerooms.core.StackData.get(s).getInt("ChargeUsed"));
     }
 
     public static void useCharge(ItemStack s) {
-        s.getOrCreateTag().putInt("ChargeUsed", Math.min(MAX_CHARGE, MAX_CHARGE - charge(s) + 1));
+        de.officerooms.core.StackData.edit(s, t -> t.putInt("ChargeUsed", Math.min(MAX_CHARGE, MAX_CHARGE - charge(s) + 1)));
     }
 
     public static void recharge(ItemStack s) {
-        s.getOrCreateTag().putInt("ChargeUsed", 0);
+        de.officerooms.core.StackData.edit(s, t -> t.putInt("ChargeUsed", 0));
     }
 
     /** The worn goggles/visor if they need charging, else EMPTY. */
@@ -82,7 +82,7 @@ public class HazardHeadgear extends ArmorItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack s, Level level, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack s, net.minecraft.world.item.Item.TooltipContext level, List<Component> lines, TooltipFlag flag) {
         if (gasMask) {
             lines.add(Component.literal("Filter: " + filter(s) * 100 / MAX_FILTER + "% (lasts 10 min in toxic gas)").withStyle(ChatFormatting.GREEN));
         }
@@ -91,46 +91,12 @@ public class HazardHeadgear extends ArmorItem {
         }
     }
 
-    /** Armour material per item (own texture), 1 armour point, never breaks. */
-    private record Material(String name) implements ArmorMaterial {
-        @Override
-        public int getDurabilityForType(Type type) {
-            return 0;
-        }
-
-        @Override
-        public int getDefenseForType(Type type) {
-            return 1;
-        }
-
-        @Override
-        public int getEnchantmentValue() {
-            return 8;
-        }
-
-        @Override
-        public SoundEvent getEquipSound() {
-            return SoundEvents.ARMOR_EQUIP_LEATHER;
-        }
-
-        @Override
-        public Ingredient getRepairIngredient() {
-            return Ingredient.EMPTY;
-        }
-
-        @Override
-        public String getName() {
-            return OfficeRoomsIds.MOD_ID + ":" + name;
-        }
-
-        @Override
-        public float getToughness() {
-            return 0;
-        }
-
-        @Override
-        public float getKnockbackResistance() {
-            return 0;
-        }
+    /** Armour material per item (own texture), 1 armour point, never breaks (1.21.1: registered in ModArmorMaterials). */
+    private static net.minecraft.core.Holder<ArmorMaterial> material(String name) {
+        return switch (name) {
+            case "gas_mask" -> ModArmorMaterials.GAS_MASK;
+            case "night_vision_goggles" -> ModArmorMaterials.NIGHT_VISION_GOGGLES;
+            default -> ModArmorMaterials.HAZARD_VISOR;
+        };
     }
 }

@@ -53,19 +53,19 @@ public final class CuriosityBlocks {
         }
 
         @Override
-        public InteractionResult use(BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack heldStack, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
             ItemStack held = player.getItemInHand(hand);
             if (!held.is(ModItems.OFFICE_COIN.get())) {
                 if (!level.isClientSide) {
                     player.displayClientMessage(net.minecraft.network.chat.Component.literal("It wants a coin."), true);
                 }
-                return InteractionResult.sidedSuccess(level.isClientSide);
+                return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
             if (level instanceof ServerLevel sl) {
                 if (!player.getAbilities().instabuild) {
                     held.shrink(1);
                 }
-                LootTable table = sl.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "gameplay/vending"));
+                LootTable table = sl.getServer().reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "gameplay/vending")));
                 LootParams params = new LootParams.Builder(sl).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
                         .withParameter(LootContextParams.THIS_ENTITY, player).create(LootContextParamSets.GIFT);
                 Direction f = s.getValue(FACING);
@@ -77,7 +77,7 @@ public final class CuriosityBlocks {
                 sl.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.7F, 0.6F);
                 sl.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.6F, 0.8F);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
     }
 

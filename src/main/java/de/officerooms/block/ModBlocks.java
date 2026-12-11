@@ -50,7 +50,7 @@ public final class ModBlocks {
     public static final DeferredHolder<Block, Block> POOL_TILE = BLOCKS.register("pool_tile", () -> new Block(tileProps()));
     public static final DeferredHolder<Block, Block> POOL_FLOOR_TILE = BLOCKS.register("pool_floor_tile", () -> new Block(tileProps()));
     public static final DeferredHolder<Block, Block> POOL_TILE_STAIRS = BLOCKS.register("pool_tile_stairs",
-            () -> new net.minecraft.world.level.block.StairBlock(() -> POOL_TILE.get().defaultBlockState(), tileProps()));
+            () -> new net.minecraft.world.level.block.StairBlock(POOL_TILE.get().defaultBlockState(), tileProps()));
     public static final DeferredHolder<Block, Block> POOL_TILE_SLAB = BLOCKS.register("pool_tile_slab",
             () -> new net.minecraft.world.level.block.SlabBlock(tileProps()));
 
@@ -99,16 +99,14 @@ public final class ModBlocks {
             () -> new Block(Block.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(3.0F, 6.0F).sound(SoundType.METAL)
                     .isValidSpawn((st, l, ps, t) -> false)) {
                 @Override
-                public net.minecraft.world.InteractionResult use(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level,
-                        net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
-                        net.minecraft.world.phys.BlockHitResult hit) {
+                protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack heldStack, net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
                     if (!player.getItemInHand(hand).isEmpty()) {
-                        return net.minecraft.world.InteractionResult.PASS;
+                        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
                     }
                     if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer sp) {
                         de.officerooms.world.ElevatorRides.openPanel(sp, pos);
                     }
-                    return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
+                    return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
                 }
             });
     public static final DeferredHolder<Item, Item> ELEVATOR_ITEM = ITEMS.register("elevator", () -> new BlockItem(ELEVATOR.get(), new Item.Properties()));
@@ -196,7 +194,7 @@ public final class ModBlocks {
     // --- 0.15.0: The Industrial Complex -----------------------------------------------------------------
     public static final net.minecraft.world.level.block.state.properties.BlockSetType GRATE_SET =
             net.minecraft.world.level.block.state.properties.BlockSetType.register(new net.minecraft.world.level.block.state.properties.BlockSetType(
-                    "office_rooms_grate", true, SoundType.METAL,
+                    "office_rooms_grate", true, false, false, net.minecraft.world.level.block.state.properties.BlockSetType.PressurePlateSensitivity.MOBS, SoundType.METAL,
                     net.minecraft.sounds.SoundEvents.IRON_DOOR_CLOSE, net.minecraft.sounds.SoundEvents.IRON_DOOR_OPEN,
                     net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE, net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_OPEN,
                     net.minecraft.sounds.SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF, net.minecraft.sounds.SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON,
@@ -227,8 +225,8 @@ public final class ModBlocks {
     public static final DeferredHolder<Block, Block> GENERATOR_CORE_DEAD = simple("generator_core_dead", metal(0));
     public static final DeferredHolder<Block, Block> CAGE_LAMP = decor("cage_lamp", metal(12).noOcclusion(), box(4, 9, 4, 12, 16, 12));
     public static final DeferredHolder<Block, Block> CAGE_LAMP_BROKEN = decor("cage_lamp_broken", metal(0).noOcclusion(), box(4, 9, 4, 12, 16, 12));
-    public static final DeferredHolder<Block, Block> GRATE_DOOR = BLOCKS.register("grate_door", () -> new net.minecraft.world.level.block.DoorBlock(
-            metal(0).noOcclusion().pushReaction(PushReaction.DESTROY), GRATE_SET));
+    public static final DeferredHolder<Block, Block> GRATE_DOOR = BLOCKS.register("grate_door", () -> new net.minecraft.world.level.block.DoorBlock(GRATE_SET, 
+            metal(0).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredHolder<Item, Item> GRATE_DOOR_ITEM = ITEMS.register("grate_door",
             () -> new net.minecraft.world.item.DoubleHighBlockItem(GRATE_DOOR.get(), new Item.Properties()));
 
@@ -255,13 +253,13 @@ public final class ModBlocks {
 
     // --- 0.17.0: HAZARD ZONE monitor -------------------------------------------------------------------
     public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES =
-            net.neoforged.neoforge.registries.DeferredRegister.create(net.minecraftforge.registries.ForgeRegistries.BLOCK_ENTITY_TYPES, OfficeRoomsIds.MOD_ID);
+            net.neoforged.neoforge.registries.DeferredRegister.create(net.minecraft.core.registries.Registries.BLOCK_ENTITY_TYPE, OfficeRoomsIds.MOD_ID);
     public static final DeferredHolder<Block, Block> HAZARD_MONITOR = BLOCKS.register("hazard_monitor", () -> new HazardMonitorBlock(
             equip(SoundType.METAL, 4), box(0, 2, 6, 16, 14, 16)));
     public static final DeferredHolder<Item, Item> HAZARD_MONITOR_ITEM = ITEMS.register("hazard_monitor",
             () -> new BlockItem(HAZARD_MONITOR.get(), new Item.Properties()));
     @SuppressWarnings("DataFlowIssue")
-    public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<HazardMonitorBlock.Entity>> HAZARD_MONITOR_BE =
+    public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.world.level.block.entity.BlockEntityType<HazardMonitorBlock.Entity>> HAZARD_MONITOR_BE =
             BLOCK_ENTITIES.register("hazard_monitor", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
                     .of(HazardMonitorBlock.Entity::new, HAZARD_MONITOR.get()).build(null));
 
@@ -293,14 +291,14 @@ public final class ModBlocks {
 
     private static void onCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            event.accept(POOL_TILE_ITEM);
-            event.accept(POOL_FLOOR_TILE_ITEM);
-            event.accept(POOL_TILE_STAIRS_ITEM);
-            event.accept(POOL_TILE_SLAB_ITEM);
+            event.accept(POOL_TILE_ITEM.get());
+            event.accept(POOL_FLOOR_TILE_ITEM.get());
+            event.accept(POOL_TILE_STAIRS_ITEM.get());
+            event.accept(POOL_TILE_SLAB_ITEM.get());
         }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            event.accept(CEILING_PANEL_ITEM);
-            event.accept(CEILING_STRIP_ITEM);
+            event.accept(CEILING_PANEL_ITEM.get());
+            event.accept(CEILING_STRIP_ITEM.get());
         }
     }
 }

@@ -10,7 +10,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 
 /** 0.42.0 (client): the sea dimension is drowned in a thick grey-green fog, outside even more than inside the ships. */
-@Mod.EventBusSubscriber(modid = de.officerooms.core.OfficeRoomsIds.MOD_ID, value = Dist.CLIENT)
+@net.neoforged.fml.common.EventBusSubscriber(modid = de.officerooms.core.OfficeRoomsIds.MOD_ID, value = Dist.CLIENT)
 public final class SeaClientFx {
 
     static final float R = 0.40F, G = 0.47F, B = 0.43F;

@@ -16,7 +16,7 @@ public final class FurnishedData extends SavedData {
     private final LongOpenHashSet done = new LongOpenHashSet();
 
     public static FurnishedData get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(FurnishedData::load, FurnishedData::new, NAME);
+        return level.getDataStorage().computeIfAbsent(new net.minecraft.world.level.saveddata.SavedData.Factory<>(FurnishedData::new, (tag, reg) -> FurnishedData.load(tag), null), NAME);
     }
 
     public static long key(int cx, int cz, int storey) {
@@ -46,7 +46,7 @@ public final class FurnishedData extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag) {
+    public net.minecraft.nbt.CompoundTag save(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
         tag.putLongArray("units", done.toLongArray());
         return tag;
     }

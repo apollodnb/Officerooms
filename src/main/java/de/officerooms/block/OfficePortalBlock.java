@@ -73,7 +73,7 @@ public final class OfficePortalBlock extends Block {
             if (data.contains(RETURN)) {
                 CompoundTag r = data.getCompound(RETURN);
                 ServerLevel back = player.server.getLevel(net.minecraft.resources.ResourceKey.create(
-                        net.minecraft.core.registries.Registries.DIMENSION, new net.minecraft.resources.ResourceLocation(r.getString("dim"))));
+                        net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse(r.getString("dim"))));
                 if (back != null && back != level) {
                     target = back;
                 }

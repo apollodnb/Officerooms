@@ -18,7 +18,7 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
  */
 public final class ShrineStructure extends Structure {
 
-    public static final Codec<ShrineStructure> CODEC = simpleCodec(ShrineStructure::new);
+    public static final com.mojang.serialization.MapCodec<ShrineStructure> CODEC = simpleCodec(ShrineStructure::new);
     static final int SIZE = 11;
 
     public ShrineStructure(StructureSettings settings) {

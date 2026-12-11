@@ -106,7 +106,7 @@ public final class MegaDecorator {
     private static void chest(OfficePlanner p, WorldGenLevel level, BlockPos pos, Direction facing, String table) {
         level.setBlock(pos, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing), 2);
         if (level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity be) {
-            be.setLootTable(ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "chests/" + table), p.seed ^ pos.asLong());
+            be.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "chests/" + table)), p.seed ^ pos.asLong());
         }
     }
 
@@ -150,7 +150,7 @@ public final class MegaDecorator {
             return;
         }
         m.moveTo(x, y, z, 180F, 0F);
-        m.finalizeSpawn(level, level.getCurrentDifficultyAt(BlockPos.containing(x, y, z)), MobSpawnType.STRUCTURE, null, null);
+        m.finalizeSpawn(level, level.getCurrentDifficultyAt(BlockPos.containing(x, y, z)), MobSpawnType.STRUCTURE, null);
         m.setPersistenceRequired();
         m.addTag(OfficeRoomsIds.MOD_ID + ".neighbourhood");
         level.addFreshEntityWithPassengers(m);
@@ -218,7 +218,7 @@ public final class MegaDecorator {
             level.setBlock(new BlockPos(cx - 1, y, cz), Blocks.BARREL.defaultBlockState(), 2);
             level.setBlock(new BlockPos(cx - 1, y + 1, cz), ModBlocks.monitor(Direction.SOUTH, (cx * 31 + cz) % 6 == 0), 2);
             if (level.getBlockEntity(new BlockPos(cx - 1, y, cz)) instanceof RandomizableContainerBlockEntity be) {
-                be.setLootTable(ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "chests/secure_storage_supplies"), p.seed ^ (cx * 31L + cz));
+                be.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "chests/secure_storage_supplies")), p.seed ^ (cx * 31L + cz));
             }
         }
     }
@@ -230,9 +230,9 @@ public final class MegaDecorator {
             for (int i = 0; i < 4 && i < lines.length; i++) {
                 t = t.setMessage(i, Component.literal(lines[i]));
             }
-            CompoundTag tag = sb.saveWithoutMetadata();
+            CompoundTag tag = sb.saveWithoutMetadata(level.registryAccess());
             SignText.DIRECT_CODEC.encodeStart(NbtOps.INSTANCE, t).result().ifPresent(n -> tag.put("front_text", n));
-            sb.load(tag);
+            sb.loadWithComponents(tag, level.registryAccess());
         }
     }
 }

@@ -33,6 +33,11 @@ public class FuseBoxBlock extends HorizontalDirectionalBlock {
     public static final BooleanProperty BROKEN = BooleanProperty.create("broken");
     public static final int COST = 3;
 
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
+        return simpleCodec(FuseBoxBlock::new);
+    }
+
     public FuseBoxBlock(Properties p) {
         super(p);
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(BROKEN, false));
@@ -59,19 +64,19 @@ public class FuseBoxBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack heldStack, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
         if (level.isClientSide) {
-            return InteractionResult.SUCCESS;
+            return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
         if (!s.getValue(BROKEN)) {
             player.displayClientMessage(Component.literal("The fuse box hums quietly."), true);
-            return InteractionResult.CONSUME;
+            return net.minecraft.world.ItemInteractionResult.CONSUME;
         }
         ItemStack held = player.getItemInHand(hand);
         boolean creative = player.getAbilities().instabuild;
         if (!creative && (!held.is(ModItems.ELECTRONIC_COMPONENT.get()) || held.getCount() < COST)) {
             player.displayClientMessage(Component.literal("Burnt out. You need " + COST + " Electronic Components in your hand to fix it."), true);
-            return InteractionResult.CONSUME;
+            return net.minecraft.world.ItemInteractionResult.CONSUME;
         }
         if (!creative) {
             held.shrink(COST);
@@ -82,13 +87,13 @@ public class FuseBoxBlock extends HorizontalDirectionalBlock {
         if (player instanceof ServerPlayer sp && BlackoutEvents.repaired((ServerLevel) level, pos, sp)) {
             reward((ServerLevel) level, pos, s.getValue(FACING), sp);
         }
-        return InteractionResult.CONSUME;
+        return net.minecraft.world.ItemInteractionResult.CONSUME;
     }
 
     /** 0.22.1: the maintenance kit that pops out of a repaired fuse box (only when it ended a blackout). */
     private static void reward(ServerLevel l, BlockPos pos, Direction f, ServerPlayer by) {
         de.officerooms.quest.Milestones.grant(by, "fuse_box_repaired");
-        var table = l.getServer().getLootData().getLootTable(new net.minecraft.resources.ResourceLocation("office_rooms", "gameplay/fuse_box_reward"));
+        var table = l.getServer().reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("office_rooms", "gameplay/fuse_box_reward")));
         var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(l)
                 .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.atCenterOf(pos))
                 .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, by)

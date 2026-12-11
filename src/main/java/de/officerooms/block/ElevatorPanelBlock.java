@@ -24,6 +24,11 @@ public class ElevatorPanelBlock extends HorizontalDirectionalBlock {
     private static final VoxelShape W = Block.box(13, 0, 3, 16, 16, 13);
     private static final VoxelShape E = Block.box(0, 0, 3, 3, 16, 13);
 
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
+        return simpleCodec(ElevatorPanelBlock::new);
+    }
+
     public ElevatorPanelBlock(Properties p) {
         super(p);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
@@ -45,10 +50,10 @@ public class ElevatorPanelBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack heldStack, net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
         if (!level.isClientSide && player instanceof ServerPlayer sp) {
             de.officerooms.world.ElevatorRides.openPanel(sp, pos);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 }

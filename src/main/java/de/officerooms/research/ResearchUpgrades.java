@@ -27,7 +27,7 @@ import net.minecraft.world.item.TridentItem;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -42,8 +42,8 @@ public final class ResearchUpgrades {
 
     public static final String REFORGE_TAG = "OfficeReforge";
     private static final String HEARTS_KEY = "office_rooms_hearts";
-    private static final UUID HEART_ID = UUID.fromString("5f0c1d2e-7a41-4c35-9a0e-0ff1ce000001");
-    private static final UUID REFORGE_ID = UUID.fromString("5f0c1d2e-7a41-4c35-9a0e-0ff1ce000002");
+    private static final ResourceLocation HEART_ID = ResourceLocation.fromNamespaceAndPath("office_rooms", "heart_research");
+    private static final ResourceLocation REFORGE_ID = ResourceLocation.fromNamespaceAndPath("office_rooms", "reforge");
     public static final TagKey<Item> REFORGEABLE = ItemTags.create(ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "reforgeable"));
     private static final String[] ROMAN = {"", "I", "II", "III"};
 
@@ -82,7 +82,7 @@ public final class ResearchUpgrades {
         a.removeModifier(HEART_ID);
         int n = hearts(p);
         if (n > 0) {
-            a.addPermanentModifier(new AttributeModifier(HEART_ID, "Office Rooms heart research", 2.0 * n, AttributeModifier.Operation.ADDITION));
+            a.addPermanentModifier(new AttributeModifier(HEART_ID, 2.0 * n, AttributeModifier.Operation.ADD_VALUE));
         }
     }
 
@@ -124,11 +124,11 @@ public final class ResearchUpgrades {
     }
 
     public static int reforgeLevel(ItemStack s) {
-        return s.hasTag() ? s.getTag().getInt(REFORGE_TAG) : 0;
+        return de.officerooms.core.StackData.get(s).getInt(REFORGE_TAG);
     }
 
     public static void setReforge(ItemStack s, int level) {
-        s.getOrCreateTag().putInt(REFORGE_TAG, level);
+        de.officerooms.core.StackData.edit(s, t -> t.putInt(REFORGE_TAG, level));
     }
 
     // --- events --------------------------------------------------------------------------------------
@@ -155,12 +155,13 @@ public final class ResearchUpgrades {
 
     @SubscribeEvent
     public static void onAttributes(ItemAttributeModifierEvent e) {
-        if (e.getSlotType() != EquipmentSlot.MAINHAND || e.getItemStack().getItem() instanceof ProjectileWeaponItem) {
+        if (e.getItemStack().getItem() instanceof ProjectileWeaponItem) {
             return;
         }
         int lvl = reforgeLevel(e.getItemStack());
         if (lvl > 0) {
-            e.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(REFORGE_ID, "Office Rooms reforge", 3.0 * lvl, AttributeModifier.Operation.ADDITION));
+            e.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(REFORGE_ID, 3.0 * lvl, AttributeModifier.Operation.ADD_VALUE),
+                    net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND);
         }
     }
 
@@ -194,7 +195,7 @@ public final class ResearchUpgrades {
     }
 
     @SubscribeEvent
-    public static void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingIncomingDamageEvent e) {
         if (e.getSource().getDirectEntity() instanceof AbstractArrow a) {
             int lvl = a.getPersistentData().getInt(REFORGE_TAG);
             if (lvl > 0) {

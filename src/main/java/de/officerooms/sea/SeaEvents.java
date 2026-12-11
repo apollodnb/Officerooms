@@ -184,7 +184,7 @@ public final class SeaEvents {
                 return false;
             }
             m.moveTo(x + 0.5, Ship.fy(d) + 1, z + 0.5, level.random.nextFloat() * 360, 0);
-            m.finalizeSpawn(level, level.getCurrentDifficultyAt(v), MobSpawnType.EVENT, null, null);
+            m.finalizeSpawn(level, level.getCurrentDifficultyAt(v), MobSpawnType.EVENT, null);
             m.setMode(Mascot.LURK);
             level.addFreshEntity(m);
             return true;
@@ -213,7 +213,7 @@ public final class SeaEvents {
             if (!p.hasLineOfSight(m)) {
                 continue;
             }
-            m.finalizeSpawn(level, level.getCurrentDifficultyAt(q), MobSpawnType.EVENT, null, null);
+            m.finalizeSpawn(level, level.getCurrentDifficultyAt(q), MobSpawnType.EVENT, null);
             m.setMode(Mascot.WAVE);
             level.addFreshEntity(m);
             return true;

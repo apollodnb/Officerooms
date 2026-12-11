@@ -158,7 +158,7 @@ public final class CinemaBlocks {
     public static final DeferredHolder<Block, Block> CEILING = full("cinema_ceiling", MapColor.COLOR_BLACK, SoundType.STONE, 0);
     public static final DeferredHolder<Block, Block> RISER = full("cinema_riser", MapColor.COLOR_PURPLE, SoundType.WOOL, 0);
     public static final DeferredHolder<Block, Block> STAIRS = reg("cinema_riser_stairs",
-            () -> new StairBlock(() -> RISER.get().defaultBlockState(), props(MapColor.COLOR_PURPLE, SoundType.WOOL, 0)));
+            () -> new StairBlock(RISER.get().defaultBlockState(), props(MapColor.COLOR_PURPLE, SoundType.WOOL, 0)));
     public static final DeferredHolder<Block, Block> SCREEN = full("cinema_screen", MapColor.SNOW, SoundType.WOOL, 6);
     public static final DeferredHolder<Block, Block> SCREEN_STATIC = full("cinema_screen_static", MapColor.SNOW, SoundType.WOOL, 8);
     public static final DeferredHolder<Block, Block> SCREEN_OFF = full("cinema_screen_off", MapColor.COLOR_BLACK, SoundType.WOOL, 0);

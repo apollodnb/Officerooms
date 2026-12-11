@@ -45,7 +45,7 @@ public final class HazardData extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag t) {
+    public net.minecraft.nbt.CompoundTag save(CompoundTag t, net.minecraft.core.HolderLookup.Provider registries) {
         t.putLong("NextCycle", nextCycle);
         t.putInt("Phase", phase);
         t.putLong("PhaseEnd", phaseEnd);

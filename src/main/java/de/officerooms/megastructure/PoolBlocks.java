@@ -25,7 +25,7 @@ public final class PoolBlocks {
     }
 
     /** The chute: a smooth slope as slippery as ice, always straight. */
-    public static final DeferredHolder<Block, Block> SLIDE = reg("pool_slide", () -> new StairBlock(() -> ModBlocks.POOL_TILE.get().defaultBlockState(),
+    public static final DeferredHolder<Block, Block> SLIDE = reg("pool_slide", () -> new StairBlock(ModBlocks.POOL_TILE.get().defaultBlockState(),
             Block.Properties.of().mapColor(MapColor.SNOW).strength(1.5F).sound(SoundType.STONE).friction(0.989F).noOcclusion()) {
         @Override
         public BlockState updateShape(BlockState s, net.minecraft.core.Direction d, BlockState n, net.minecraft.world.level.LevelAccessor l,

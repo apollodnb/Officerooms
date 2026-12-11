@@ -55,9 +55,9 @@ public class Colony extends Monster implements software.bernie.geckolib.animatab
 
     private static final EntityDataAccessor<Boolean> DATA_FALTER = SynchedEntityData.defineId(Colony.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DATA_HUNTING = SynchedEntityData.defineId(Colony.class, EntityDataSerializers.BOOLEAN);
-    private static final UUID FALTER_ID = UUID.fromString("8f1d2a8e-4c43-4f3e-9a8a-0c0101060060");
-    private static final AttributeModifier FALTER = new AttributeModifier(FALTER_ID, "colony falter", -0.75,
-            AttributeModifier.Operation.MULTIPLY_TOTAL);
+    private static final net.minecraft.resources.ResourceLocation FALTER_ID = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("office_rooms", "falter");
+    private static final AttributeModifier FALTER = new AttributeModifier(FALTER_ID, -0.75,
+            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
     private LivingEntity lastTarget;
     private int chaseTicks;
@@ -85,10 +85,10 @@ public class Colony extends Monster implements software.bernie.geckolib.animatab
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(DATA_FALTER, false);
-        entityData.define(DATA_HUNTING, false);
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_FALTER, false);
+        builder.define(DATA_HUNTING, false);
     }
 
     public boolean isFaltering() {
@@ -101,10 +101,10 @@ public class Colony extends Monster implements software.bernie.geckolib.animatab
 
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
-                                        SpawnGroupData data, CompoundTag tag) {
+                                        SpawnGroupData data) {
         applyConfig();
         setHealth(getMaxHealth());
-        return super.finalizeSpawn(level, difficulty, reason, data, tag);
+        return super.finalizeSpawn(level, difficulty, reason, data);
     }
 
     @Override
@@ -170,7 +170,7 @@ public class Colony extends Monster implements software.bernie.geckolib.animatab
             if (chaseTicks >= OfficeRoomsConfig.COLONY_CHASE_SECONDS.get() * 20) {
                 // stockt: zittert, wird langsam
                 falterTicks = OfficeRoomsConfig.COLONY_FALTER_SECONDS.get() * 20;
-                if (!speed.hasModifier(FALTER)) {
+                if (!speed.hasModifier(FALTER_ID)) {
                     speed.addTransientModifier(FALTER);
                 }
                 entityData.set(DATA_FALTER, true);

@@ -64,7 +64,7 @@ public final class Hideouts {
             }
             level.setBlock(p, st, 2);
             if (level.getBlockEntity(p) instanceof RandomizableContainerBlockEntity be) {
-                be.setLootTable(ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "chests/" + table), seed ^ p.asLong());
+                be.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "chests/" + table)), seed ^ p.asLong());
             }
         }
 
@@ -205,7 +205,7 @@ public final class Hideouts {
         }
     }
 
-    private static BlockState decor(net.neoforged.neoforge.registries.DeferredHolder<Block> b, Direction facing) {
+    private static BlockState decor(net.neoforged.neoforge.registries.DeferredHolder<Block, Block> b, Direction facing) {
         return b.get().defaultBlockState().setValue(de.officerooms.block.DecorBlock.FACING, facing);
     }
 

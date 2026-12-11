@@ -32,7 +32,7 @@ public final class Milestones {
         if (p == null || p.server == null) {
             return;
         }
-        Advancement a = p.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath("office_rooms", "milestones/" + path));
+        net.minecraft.advancements.AdvancementHolder a = p.server.getAdvancements().get(ResourceLocation.fromNamespaceAndPath("office_rooms", "milestones/" + path));
         if (a != null && !p.getAdvancements().getOrStartProgress(a).isDone()) {
             p.getAdvancements().award(a, "done");
         }

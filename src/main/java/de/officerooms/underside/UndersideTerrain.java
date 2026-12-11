@@ -171,7 +171,7 @@ public final class UndersideTerrain {
             if (h < 0.03) {
                 col[f + 1] = (hash(x, z, 14) < 0.5 ? Blocks.DANDELION : Blocks.POPPY).defaultBlockState();
             } else if (h < 0.28) {
-                col[f + 1] = Blocks.GRASS.defaultBlockState();
+                col[f + 1] = Blocks.SHORT_GRASS.defaultBlockState();
             }
         }
         if (!busyCeil && col[c - 1] == air && hash(x, z, 15) < 0.07) {

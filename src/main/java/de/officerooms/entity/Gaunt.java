@@ -84,9 +84,9 @@ public class Gaunt extends Monster implements software.bernie.geckolib.animatabl
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(DATA_HUNTING, false);
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_HUNTING, false);
     }
 
     public boolean isHunting() {
@@ -95,10 +95,10 @@ public class Gaunt extends Monster implements software.bernie.geckolib.animatabl
 
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
-                                        SpawnGroupData data, CompoundTag tag) {
+                                        SpawnGroupData data) {
         applyConfig();
         setHealth(getMaxHealth());
-        return super.finalizeSpawn(level, difficulty, reason, data, tag);
+        return super.finalizeSpawn(level, difficulty, reason, data);
     }
 
     @Override

@@ -269,7 +269,7 @@ public final class Controller extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag t) {
+    protected void saveAdditional(CompoundTag t, net.minecraft.core.HolderLookup.Provider registries) {
         t.putInt("Phase", phase);
         t.putLong("Start", start);
         t.putLongArray("Monitors", pack(monitors));
@@ -282,8 +282,8 @@ public final class Controller extends BlockEntity {
     }
 
     @Override
-    public void load(CompoundTag t) {
-        super.load(t);
+    protected void loadAdditional(CompoundTag t, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(t, registries);
         phase = t.getInt("Phase");
         start = t.getLong("Start");
         unpack(t.getLongArray("Monitors"), monitors);

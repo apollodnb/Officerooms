@@ -90,9 +90,9 @@ public class Hound extends Monster implements software.bernie.geckolib.animatabl
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(DATA_ANGRY, false);
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_ANGRY, false);
     }
 
     public boolean isAngry() {
@@ -101,10 +101,10 @@ public class Hound extends Monster implements software.bernie.geckolib.animatabl
 
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
-                                        SpawnGroupData data, CompoundTag tag) {
+                                        SpawnGroupData data) {
         applyConfig();
         setHealth(getMaxHealth());
-        return super.finalizeSpawn(level, difficulty, reason, data, tag);
+        return super.finalizeSpawn(level, difficulty, reason, data);
     }
 
     @Override
@@ -150,8 +150,9 @@ public class Hound extends Monster implements software.bernie.geckolib.animatabl
         super.aiStep();
         if (level().isClientSide) {
             if (isAngry()) {
-                net.neoforged.fml.DistExecutor.unsafeRunWhenOn(net.neoforged.api.distmarker.Dist.CLIENT, () -> () ->
-                        de.officerooms.client.MobLoops.hunting(this, ModSounds.HOUND_HUNT_LOOP.get(), Hound::isAngry));
+                if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+                    de.officerooms.client.MobLoops.hunting(this, ModSounds.HOUND_HUNT_LOOP.get(), Hound::isAngry);
+                }
             }
             return;
         }

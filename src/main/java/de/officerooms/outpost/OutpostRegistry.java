@@ -18,7 +18,7 @@ public final class OutpostRegistry extends SavedData {
     public final List<Entry> entries = new ArrayList<>();
 
     public static OutpostRegistry of(ServerLevel l) {
-        return l.getDataStorage().computeIfAbsent(OutpostRegistry::load, OutpostRegistry::new, "office_rooms_outposts");
+        return l.getDataStorage().computeIfAbsent(new net.minecraft.world.level.saveddata.SavedData.Factory<>(OutpostRegistry::new, (tag, reg) -> OutpostRegistry.load(tag), null), "office_rooms_outposts");
     }
 
     public static void add(ServerLevel l, String theme, BlockPos pos) {
@@ -37,7 +37,7 @@ public final class OutpostRegistry extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag t) {
+    public net.minecraft.nbt.CompoundTag save(CompoundTag t, net.minecraft.core.HolderLookup.Provider registries) {
         ListTag list = new ListTag();
         for (Entry e : entries) {
             CompoundTag c = new CompoundTag();

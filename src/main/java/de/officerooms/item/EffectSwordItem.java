@@ -20,13 +20,13 @@ import java.util.function.Supplier;
  */
 public final class EffectSwordItem extends SwordItem {
 
-    private final Supplier<MobEffect> effect;
+    private final Supplier<net.minecraft.core.Holder<MobEffect>> effect;
     private final int ticks;
     private final int amplifier;
     private final String descKey;
 
-    public EffectSwordItem(Tier tier, int damage, float speed, Properties props, Supplier<MobEffect> effect, int ticks, int amplifier, String descKey) {
-        super(tier, damage, speed, props);
+    public EffectSwordItem(Tier tier, int damage, float speed, Properties props, Supplier<net.minecraft.core.Holder<MobEffect>> effect, int ticks, int amplifier, String descKey) {
+        super(tier, props.attributes(createAttributes(tier, damage, speed)));
         this.effect = effect;
         this.ticks = ticks;
         this.amplifier = amplifier;
@@ -42,7 +42,7 @@ public final class EffectSwordItem extends SwordItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable(descKey).withStyle(ChatFormatting.DARK_PURPLE));
     }
 }

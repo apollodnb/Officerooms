@@ -18,7 +18,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.minecraftforge.network.PacketDistributor;
 
 /**
  * 0.35.0: the slide openings in the offices. Climb in (right click) and you slide: the screen goes dark, the tube
@@ -56,7 +55,7 @@ public final class SlideTravel {
         player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, RIDE + 30, 0, false, false));
         player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, RIDE, 6, false, false));
         sl.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.SLIDE_RUSH.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
-        HazardNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new HazardNet.Quake(RIDE, 0.55F));
+        de.officerooms.hazard.HazardNet.toPlayer(player, new HazardNet.Quake(RIDE, 0.55F));
     }
 
     private static void onTick(ServerTickEvent.Post e) {

@@ -59,7 +59,7 @@ public class TemporalWatchItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Level level, List<Component> tip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext level, List<Component> tip, TooltipFlag flag) {
         tip.add(Component.translatable("item.office_rooms.temporal_watch.desc").withStyle(ChatFormatting.GRAY));
         tip.add(Component.translatable("item.office_rooms.temporal_watch.cooldown").withStyle(ChatFormatting.DARK_GRAY));
     }

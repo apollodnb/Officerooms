@@ -200,7 +200,7 @@ public final class OutpostBuilder {
         BlockPos p = at(u, 0, v);
         l.setBlock(p, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing), 2);
         if (l.getBlockEntity(p) instanceof RandomizableContainerBlockEntity c) {
-            c.setLootTable(LOOT, rnd.nextLong());
+            c.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, LOOT), rnd.nextLong());
         }
     }
 

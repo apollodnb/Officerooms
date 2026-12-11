@@ -17,7 +17,7 @@ public class ResearchFileItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext level, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable("item.office_rooms.research_file.desc").withStyle(ChatFormatting.GRAY));
     }
 }

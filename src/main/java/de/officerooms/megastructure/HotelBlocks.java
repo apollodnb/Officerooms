@@ -216,7 +216,7 @@ public final class HotelBlocks {
     private static void container(OfficePlanner p, WorldGenLevel level, BlockPos pos, BlockState st, String table) {
         level.setBlock(pos, st, 2);
         if (level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity be) {
-            be.setLootTable(ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "chests/" + table), p.seed ^ pos.asLong());
+            be.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "chests/" + table)), p.seed ^ pos.asLong());
         }
     }
 

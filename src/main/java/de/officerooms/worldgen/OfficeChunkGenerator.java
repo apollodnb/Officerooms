@@ -57,7 +57,7 @@ import java.util.concurrent.Executor;
  */
 public final class OfficeChunkGenerator extends ChunkGenerator {
 
-    public static final Codec<OfficeChunkGenerator> CODEC = RecordCodecBuilder.create(i -> i.group(
+    public static final com.mojang.serialization.MapCodec<OfficeChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             BiomeSource.CODEC.fieldOf("biome_source").forGetter(ChunkGenerator::getBiomeSource),
             GenSettingsCodec.CODEC.optionalFieldOf("settings", GenSettings.DEFAULT).forGetter(g -> g.settings)
     ).apply(i, i.stable(OfficeChunkGenerator::new)));
@@ -142,14 +142,14 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    protected Codec<? extends ChunkGenerator> codec() {
+    protected com.mojang.serialization.MapCodec<? extends ChunkGenerator> codec() {
         return CODEC;
     }
 
     @Override
-    public CompletableFuture<ChunkAccess> fillFromNoise(Executor executor, Blender blender, RandomState randomState,
+    public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState randomState,
                                                         StructureManager structureManager, ChunkAccess chunk) {
-        return CompletableFuture.supplyAsync(Util.wrapThreadWithTaskName("office_rooms_fill", () -> fill(randomState, chunk)), executor);
+        return CompletableFuture.supplyAsync(Util.wrapThreadWithTaskName("office_rooms_fill", () -> fill(randomState, chunk)), Util.backgroundExecutor());
     }
 
     private static final java.util.concurrent.atomic.AtomicLong PROF_LIGHT = new java.util.concurrent.atomic.AtomicLong();

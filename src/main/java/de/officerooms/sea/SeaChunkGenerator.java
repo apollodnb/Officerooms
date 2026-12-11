@@ -35,7 +35,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  */
 public final class SeaChunkGenerator extends ChunkGenerator {
 
-    public static final Codec<SeaChunkGenerator> CODEC = RecordCodecBuilder.create(i -> i.group(
+    public static final com.mojang.serialization.MapCodec<SeaChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             BiomeSource.CODEC.fieldOf("biome_source").forGetter(ChunkGenerator::getBiomeSource)
     ).apply(i, SeaChunkGenerator::new));
 
@@ -46,7 +46,7 @@ public final class SeaChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    protected Codec<? extends ChunkGenerator> codec() {
+    protected com.mojang.serialization.MapCodec<? extends ChunkGenerator> codec() {
         return CODEC;
     }
 
@@ -78,7 +78,7 @@ public final class SeaChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public CompletableFuture<ChunkAccess> fillFromNoise(Executor executor, Blender blender, RandomState randomState,
+    public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState randomState,
                                                         StructureManager structureManager, ChunkAccess chunk) {
         long sd = seedOf(randomState);
         int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
@@ -109,7 +109,7 @@ public final class SeaChunkGenerator extends ChunkGenerator {
         return CompletableFuture.completedFuture(chunk);
     }
 
-    private static final net.minecraft.resources.ResourceLocation SEED_KEY = new net.minecraft.resources.ResourceLocation(OfficeRoomsIds.MOD_ID, "ss_fun");
+    private static final net.minecraft.resources.ResourceLocation SEED_KEY = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "ss_fun");
 
     /** The ship layout seed of a world (same value in chunk generation, decoration, structure markers and events). */
     public static long seedOf(RandomState rs) {

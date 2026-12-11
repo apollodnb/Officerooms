@@ -83,9 +83,9 @@ public class AraneaMembri extends Monster implements software.bernie.geckolib.an
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(DATA_LURK, true);
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_LURK, true);
     }
 
     public boolean lurking() {
@@ -113,8 +113,8 @@ public class AraneaMembri extends Monster implements software.bernie.geckolib.an
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance diff, MobSpawnType reason, SpawnGroupData data, CompoundTag tag) {
-        SpawnGroupData r = super.finalizeSpawn(level, diff, reason, data, tag);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance diff, MobSpawnType reason, SpawnGroupData data) {
+        SpawnGroupData r = super.finalizeSpawn(level, diff, reason, data);
         if (reason == MobSpawnType.SPAWN_EGG) {
             setLurking(false);                                   // from an egg it is awake right away
         }
@@ -249,8 +249,7 @@ public class AraneaMembri extends Monster implements software.bernie.geckolib.an
             double d = p.distanceTo(this);
             if (d < 24) {
                 float strength = (float) Math.max(0.25, 1.0 - d / 24.0);
-                de.officerooms.hazard.HazardNet.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p),
-                        new de.officerooms.hazard.HazardNet.Quake(24, strength));
+                de.officerooms.hazard.HazardNet.toPlayer(p, new de.officerooms.hazard.HazardNet.Quake(24, strength));
             }
         }
     }

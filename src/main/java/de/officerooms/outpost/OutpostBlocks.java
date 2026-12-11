@@ -58,8 +58,8 @@ public final class OutpostBlocks {
         return Block.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(s -> light);
     }
 
-    private static <B extends Block> DeferredHolder<B, B> reg(String name, java.util.function.Supplier<B> b) {
-        DeferredHolder<B, B> r = ModBlocks.BLOCKS.register(name, b);
+    private static <B extends Block> DeferredHolder<Block, B> reg(String name, java.util.function.Supplier<B> b) {
+        DeferredHolder<Block, B> r = ModBlocks.BLOCKS.register(name, b);
         ModBlocks.DECOR_ITEMS.add(ModBlocks.ITEMS.register(name, () -> new BlockItem(r.get(), new Item.Properties())));
         return r;
     }
@@ -68,17 +68,17 @@ public final class OutpostBlocks {
     public static final DeferredHolder<Block, Block> OUTPOST_FLOOR = reg("outpost_floor", () -> new Block(Block.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(2.0F, 6.0F).sound(SoundType.STONE)));
     public static final DeferredHolder<Block, Block> OUTPOST_CEILING = reg("outpost_ceiling", () -> new Block(Block.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(1.5F, 6.0F).sound(SoundType.STONE)));
     public static final DeferredHolder<Block, Block> HAZARD_FLOOR = reg("hazard_floor", () -> new Block(Block.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(2.0F, 6.0F).sound(SoundType.METAL)));
-    public static final DeferredHolder<PowerLever, PowerLever> POWER_LEVER = reg("power_lever", () -> new PowerLever(metal(0)));
-    public static final DeferredHolder<EmergencyButton, EmergencyButton> EMERGENCY_BUTTON = reg("emergency_button", () -> new EmergencyButton(metal(0)));
-    public static final DeferredHolder<Monitor, Monitor> OUTPOST_MONITOR = reg("outpost_monitor", () -> new Monitor(metal(0), Block.box(0, 2, 6, 16, 14, 16)));
-    public static final DeferredHolder<Console, Console> CONTROL_CONSOLE = reg("control_console", () -> new Console(metal(0)));
-    public static final DeferredHolder<Lamp, Lamp> WARNING_LIGHT = reg("warning_light", () -> new Lamp(Block.Properties.of().mapColor(MapColor.COLOR_RED).strength(1.0F)
+    public static final DeferredHolder<Block, PowerLever> POWER_LEVER = reg("power_lever", () -> new PowerLever(metal(0)));
+    public static final DeferredHolder<Block, EmergencyButton> EMERGENCY_BUTTON = reg("emergency_button", () -> new EmergencyButton(metal(0)));
+    public static final DeferredHolder<Block, Monitor> OUTPOST_MONITOR = reg("outpost_monitor", () -> new Monitor(metal(0), Block.box(0, 2, 6, 16, 14, 16)));
+    public static final DeferredHolder<Block, Console> CONTROL_CONSOLE = reg("control_console", () -> new Console(metal(0)));
+    public static final DeferredHolder<Block, Lamp> WARNING_LIGHT = reg("warning_light", () -> new Lamp(Block.Properties.of().mapColor(MapColor.COLOR_RED).strength(1.0F)
             .sound(SoundType.GLASS).noOcclusion().lightLevel(s -> s.getValue(LIT) ? 11 : 0), Block.box(5, 9, 5, 11, 16, 11), true));
-    public static final DeferredHolder<Lamp, Lamp> FACILITY_LIGHT = reg("facility_light", () -> new Lamp(Block.Properties.of().mapColor(MapColor.METAL).strength(1.0F)
+    public static final DeferredHolder<Block, Lamp> FACILITY_LIGHT = reg("facility_light", () -> new Lamp(Block.Properties.of().mapColor(MapColor.METAL).strength(1.0F)
             .sound(SoundType.GLASS).noOcclusion().lightLevel(s -> s.getValue(LIT) ? 15 : 0), Block.box(1, 14, 3, 15, 16, 13), false));
-    public static final DeferredHolder<Frame, Frame> GATEWAY_FRAME = reg("gateway_frame", () -> new Frame(Block.Properties.of().mapColor(MapColor.COLOR_GRAY)
+    public static final DeferredHolder<Block, Frame> GATEWAY_FRAME = reg("gateway_frame", () -> new Frame(Block.Properties.of().mapColor(MapColor.COLOR_GRAY)
             .strength(5.0F, 1200.0F).sound(SoundType.NETHERITE_BLOCK).lightLevel(s -> s.getValue(ACTIVE) ? 7 : 0)));
-    public static final DeferredHolder<Gateway, Gateway> GATEWAY = ModBlocks.BLOCKS.register("dimensional_gateway", () -> new Gateway(Block.Properties.of()
+    public static final DeferredHolder<Block, Gateway> GATEWAY = ModBlocks.BLOCKS.register("dimensional_gateway", () -> new Gateway(Block.Properties.of()
             .mapColor(MapColor.COLOR_CYAN).strength(-1.0F, 3600000.0F).noCollission().noOcclusion().sound(SoundType.GLASS).lightLevel(s -> 13)
             .noLootTable().pushReaction(PushReaction.BLOCK)));
 
@@ -107,6 +107,11 @@ public final class OutpostBlocks {
 
     // --- lever (and the controller of the whole outpost) ----------------------------------------------------
     public static final class PowerLever extends HorizontalDirectionalBlock implements EntityBlock {
+        @Override
+        protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
+            return simpleCodec(PowerLever::new);
+        }
+
         PowerLever(Properties p) {
             super(p);
             registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(POWERED, false));
@@ -128,7 +133,7 @@ public final class OutpostBlocks {
         }
 
         @Override
-        public InteractionResult use(BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack heldStack, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof Controller c) {
                 boolean on = !s.getValue(POWERED);
                 level.setBlock(pos, s.setValue(POWERED, on), 3);
@@ -136,7 +141,7 @@ public final class OutpostBlocks {
                 c.power((ServerLevel) level, on);
                 player.displayClientMessage(Component.literal(on ? "MAIN POWER: ON" : "MAIN POWER: OFF"), true);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
 
         @Override
@@ -171,9 +176,9 @@ public final class OutpostBlocks {
         }
 
         @Override
-        public InteractionResult use(BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack heldStack, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
             if (level.isClientSide) {
-                return InteractionResult.SUCCESS;
+                return net.minecraft.world.ItemInteractionResult.SUCCESS;
             }
             ServerLevel sl = (ServerLevel) level;
             sl.setBlock(pos, s.setValue(POWERED, true), 3);
@@ -181,7 +186,7 @@ public final class OutpostBlocks {
             sl.playSound(null, pos, ModSounds.OUTPOST_BUTTON.get(), SoundSource.BLOCKS, 1.2F, 1.0F);
             Controller c = Controller.near(sl, pos);
             player.displayClientMessage(Component.literal(c == null ? "Nothing happens. The button is not connected to anything." : c.press(sl)), true);
-            return InteractionResult.CONSUME;
+            return net.minecraft.world.ItemInteractionResult.CONSUME;
         }
 
         @Override
@@ -192,6 +197,11 @@ public final class OutpostBlocks {
 
     // --- console (desk with a slanted panel) ----------------------------------------------------------------
     public static final class Console extends HorizontalDirectionalBlock {
+        @Override
+        protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
+            return simpleCodec(Console::new);
+        }
+
         Console(Properties p) {
             super(p);
             registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
@@ -251,21 +261,21 @@ public final class OutpostBlocks {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag t) {
+        protected void saveAdditional(CompoundTag t, net.minecraft.core.HolderLookup.Provider registries) {
             t.putInt("Phase", phase);
             t.putLong("Start", start);
         }
 
         @Override
-        public void load(CompoundTag t) {
-            super.load(t);
+        protected void loadAdditional(CompoundTag t, net.minecraft.core.HolderLookup.Provider registries) {
+            super.loadAdditional(t, registries);
             phase = t.getInt("Phase");
             start = t.getLong("Start");
         }
 
         @Override
-        public CompoundTag getUpdateTag() {
-            return saveWithoutMetadata();
+        public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+            return saveWithoutMetadata(registries);
         }
 
         @Override

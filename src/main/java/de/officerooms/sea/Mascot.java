@@ -83,9 +83,9 @@ public class Mascot extends Monster implements software.bernie.geckolib.animatab
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(DATA_MODE, LURK);
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_MODE, LURK);
     }
 
     public int mode() {
@@ -142,8 +142,8 @@ public class Mascot extends Monster implements software.bernie.geckolib.animatab
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance diff, MobSpawnType reason, SpawnGroupData data, CompoundTag tag) {
-        SpawnGroupData r = super.finalizeSpawn(level, diff, reason, data, tag);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance diff, MobSpawnType reason, SpawnGroupData data) {
+        SpawnGroupData r = super.finalizeSpawn(level, diff, reason, data);
         if (reason == MobSpawnType.SPAWN_EGG || reason == MobSpawnType.COMMAND) {
             setMode(HUNT);
         }
@@ -231,8 +231,7 @@ public class Mascot extends Monster implements software.bernie.geckolib.animatab
         for (ServerPlayer p : sl.players()) {
             double d = p.distanceTo(this);
             if (d < 20) {
-                de.officerooms.hazard.HazardNet.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p),
-                        new de.officerooms.hazard.HazardNet.Quake(16, (float) Math.max(0.2, s * (1 - d / 20))));
+                de.officerooms.hazard.HazardNet.toPlayer(p, new de.officerooms.hazard.HazardNet.Quake(16, (float) Math.max(0.2, s * (1 - d / 20))));
             }
         }
     }

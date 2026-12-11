@@ -11,8 +11,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.PlayerSleepInBedEvent;
-import net.neoforged.neoforge.event.entity.player.SleepingTimeCheckEvent;
+import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent;
+import net.neoforged.neoforge.event.entity.player.CanContinueSleepingEvent;
 import net.neoforged.bus.api.Event;
 
 /**
@@ -37,13 +37,13 @@ public final class OfficeSleep {
         return p.level().dimension() == OfficeRoomsDimension.LEVEL_KEY;
     }
 
-    private static void onTimeCheck(SleepingTimeCheckEvent e) {
-        if (office(e.getEntity())) {
-            e.setResult(Event.Result.ALLOW);
+    private static void onTimeCheck(CanContinueSleepingEvent e) {
+        if (e.getEntity() instanceof Player pl && office(pl)) {
+            e.setContinueSleeping(true);
         }
     }
 
-    private static void onSleep(PlayerSleepInBedEvent e) {
+    private static void onSleep(CanPlayerSleepEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !office(p) || p.isSleeping() || !p.isAlive()) {
             return;
         }
@@ -51,18 +51,18 @@ public final class OfficeSleep {
         ServerLevel level = p.serverLevel();
         Vec3 c = Vec3.atBottomCenterOf(pos);
         if (Math.abs(p.getX() - c.x) > 3.5 || Math.abs(p.getY() - c.y) > 2.5 || Math.abs(p.getZ() - c.z) > 3.5) {
-            e.setResult(Player.BedSleepingProblem.TOO_FAR_AWAY);
+            e.setProblem(Player.BedSleepingProblem.TOO_FAR_AWAY);
             return;
         }
         if (level.getBlockState(pos.above()).isSuffocating(level, pos.above())) {
-            e.setResult(Player.BedSleepingProblem.OBSTRUCTED);
+            e.setProblem(Player.BedSleepingProblem.OBSTRUCTED);
             return;
         }
         p.setRespawnPosition(level.dimension(), pos, p.getYRot(), false, true);
         if (!p.isCreative()) {
             AABB box = new AABB(c.x - 8, c.y - 5, c.z - 8, c.x + 8, c.y + 5, c.z + 8);
             if (!level.getEntitiesOfClass(Monster.class, box, m -> m.isPreventingPlayerRest(p)).isEmpty()) {
-                e.setResult(Player.BedSleepingProblem.NOT_SAFE);
+                e.setProblem(Player.BedSleepingProblem.NOT_SAFE);
                 return;
             }
         }
@@ -70,6 +70,6 @@ public final class OfficeSleep {
         p.awardStat(Stats.SLEEP_IN_BED);
         CriteriaTriggers.SLEPT_IN_BED.trigger(p);
         level.updateSleepingPlayerList();
-        e.setResult(Player.BedSleepingProblem.OTHER_PROBLEM);   // handled here; vanilla must not continue (no message)
+        e.setProblem(Player.BedSleepingProblem.OTHER_PROBLEM);   // handled here; vanilla must not continue (no message)
     }
 }

@@ -56,12 +56,12 @@ public class Deathmoth extends Monster {
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(STATE, WALL);
-        entityData.define(WALL_DIR, -1);
-        entityData.define(TARGET, -1);
-        entityData.define(FOLDED, false);
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(STATE, WALL);
+        builder.define(WALL_DIR, -1);
+        builder.define(TARGET, -1);
+        builder.define(FOLDED, false);
     }
 
     public int state() {
@@ -376,8 +376,7 @@ public class Deathmoth extends Monster {
     /** Spawn egg / summon: cling to the closest wall around the spawn position, if any. */
     @Override
     public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.DifficultyInstance diff,
-                                                                   net.minecraft.world.entity.MobSpawnType reason, net.minecraft.world.entity.SpawnGroupData data,
-                                                                   CompoundTag tag) {
+                                                                   net.minecraft.world.entity.MobSpawnType reason, net.minecraft.world.entity.SpawnGroupData data) {
         BlockPos at = blockPosition();
         Direction n = DeathmothDirector.wallNormal(level, at);
         if (n != null) {
@@ -392,6 +391,6 @@ public class Deathmoth extends Monster {
             }
             attachTo(at, n, 0);
         }
-        return super.finalizeSpawn(level, diff, reason, data, tag);
+        return super.finalizeSpawn(level, diff, reason, data);
     }
 }

@@ -47,7 +47,7 @@ public class Hunter extends Monster implements software.bernie.geckolib.animatab
     public Hunter(EntityType<? extends Hunter> type, Level level) {
         super(type, level);
         this.xpReward = 30;
-        this.setMaxUpStep(1.1F);
+        getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.STEP_HEIGHT).setBaseValue(1.1F);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -124,7 +124,7 @@ public class Hunter extends Monster implements software.bernie.geckolib.animatab
     }
 
     @Override
-    public boolean canBeLeashed(Player player) {
+    public boolean canBeLeashed() {
         return false;
     }
 

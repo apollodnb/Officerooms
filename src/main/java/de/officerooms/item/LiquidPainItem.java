@@ -37,7 +37,7 @@ public final class LiquidPainItem extends Item {
     }
 
     @Override
-    public int getUseDuration(ItemStack stack) {
+    public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity user) {
         return 32;
     }
 
@@ -72,7 +72,7 @@ public final class LiquidPainItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("item.office_rooms.liquid_pain.desc").withStyle(ChatFormatting.DARK_RED));
     }
 }

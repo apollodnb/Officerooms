@@ -31,7 +31,7 @@ public final class ModItems {
     /** Mandelwasser: füllt die Hungerleiste vollständig (20 Punkte), keine weiteren Effekte. */
     public static final DeferredHolder<Item, Item> ALMOND_WATER = ITEMS.register("almond_water",
             () -> new AlmondWaterItem(new Item.Properties().stacksTo(16)
-                    .food(new FoodProperties.Builder().nutrition(20).saturationMod(0.6F).build())));
+                    .food(new FoodProperties.Builder().nutrition(20).saturationModifier(0.6F).build())));
 
     public static final DeferredHolder<Item, Item> GLITCHED_INGOT = ITEMS.register("glitched_ingot",
             () -> new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
@@ -130,33 +130,33 @@ public final class ModItems {
     // Werkzeuge: Angriffsschaden = 1 + Modifikator + Stufenbonus (4,6). Netherite: Schwert 8, Spitzhacke 6,
     // Axt 10, Schaufel 6,5. Multidimensional: Schwert 9,6, Spitzhacke 7,6, Axt 12, Schaufel 7,8, Hacke 1,6.
     public static final DeferredHolder<Item, Item> MD_SWORD = ITEMS.register("multidimensional_sword",
-            () -> new SwordItem(MultidimensionalTier.TIER, 4, -2.4F, gear()));
+            () -> new SwordItem(MultidimensionalTier.TIER, gear().attributes(net.minecraft.world.item.SwordItem.createAttributes(MultidimensionalTier.TIER, 4, -2.4F))));
     public static final DeferredHolder<Item, Item> MD_PICKAXE = ITEMS.register("multidimensional_pickaxe",
-            () -> new PickaxeItem(MultidimensionalTier.TIER, 2, -2.8F, gear()));
+            () -> new PickaxeItem(MultidimensionalTier.TIER, gear().attributes(net.minecraft.world.item.DiggerItem.createAttributes(MultidimensionalTier.TIER, 2F, -2.8F))));
     public static final DeferredHolder<Item, Item> MD_AXE = ITEMS.register("multidimensional_axe",
-            () -> new AxeItem(MultidimensionalTier.TIER, 6.4F, -3.0F, gear()));
+            () -> new AxeItem(MultidimensionalTier.TIER, gear().attributes(net.minecraft.world.item.DiggerItem.createAttributes(MultidimensionalTier.TIER, 6.4F, -3.0F))));
     public static final DeferredHolder<Item, Item> MD_SHOVEL = ITEMS.register("multidimensional_shovel",
-            () -> new ShovelItem(MultidimensionalTier.TIER, 2.2F, -3.0F, gear()));
+            () -> new ShovelItem(MultidimensionalTier.TIER, gear().attributes(net.minecraft.world.item.DiggerItem.createAttributes(MultidimensionalTier.TIER, 2.2F, -3.0F))));
     public static final DeferredHolder<Item, Item> MD_HOE = ITEMS.register("multidimensional_hoe",
-            () -> new HoeItem(MultidimensionalTier.TIER, -4, 0.0F, gear()));
+            () -> new HoeItem(MultidimensionalTier.TIER, gear().attributes(net.minecraft.world.item.DiggerItem.createAttributes(MultidimensionalTier.TIER, -4F, 0.0F))));
 
     public static final DeferredHolder<Item, Item> MD_HELMET = ITEMS.register("multidimensional_helmet",
-            () -> new ArmorItem(MultidimensionalArmor.INSTANCE, ArmorItem.Type.HELMET, gear()));
+            () -> new ArmorItem(ModArmorMaterials.MULTIDIMENSIONAL, ArmorItem.Type.HELMET, gear().durability(ArmorItem.Type.HELMET.getDurability(44))));
     public static final DeferredHolder<Item, Item> MD_CHESTPLATE = ITEMS.register("multidimensional_chestplate",
-            () -> new ArmorItem(MultidimensionalArmor.INSTANCE, ArmorItem.Type.CHESTPLATE, gear()));
+            () -> new ArmorItem(ModArmorMaterials.MULTIDIMENSIONAL, ArmorItem.Type.CHESTPLATE, gear().durability(ArmorItem.Type.CHESTPLATE.getDurability(44))));
     public static final DeferredHolder<Item, Item> MD_LEGGINGS = ITEMS.register("multidimensional_leggings",
-            () -> new ArmorItem(MultidimensionalArmor.INSTANCE, ArmorItem.Type.LEGGINGS, gear()));
+            () -> new ArmorItem(ModArmorMaterials.MULTIDIMENSIONAL, ArmorItem.Type.LEGGINGS, gear().durability(ArmorItem.Type.LEGGINGS.getDurability(44))));
     public static final DeferredHolder<Item, Item> MD_BOOTS = ITEMS.register("multidimensional_boots",
-            () -> new ArmorItem(MultidimensionalArmor.INSTANCE, ArmorItem.Type.BOOTS, gear()));
+            () -> new ArmorItem(ModArmorMaterials.MULTIDIMENSIONAL, ArmorItem.Type.BOOTS, gear().durability(ArmorItem.Type.BOOTS.getDurability(44))));
 
     public static final ResourceKey<CreativeModeTab> TAB_KEY = ResourceKey.create(Registries.CREATIVE_MODE_TAB,
-            new net.minecraft.resources.ResourceLocation(OfficeRoomsIds.MOD_ID, "main"));
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "main"));
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.office_rooms"))
             .icon(() -> new ItemStack(GLITCHED_INGOT.get()))
             .displayItems((params, out) -> {
-                for (DeferredHolder<Item, Item> it : ITEMS.getEntries()) {
+                for (DeferredHolder<Item, ? extends Item> it : ITEMS.getEntries()) {
                     out.accept(it.get());
                 }
                 out.accept(de.officerooms.block.ModBlocks.CEILING_PANEL_ITEM.get());

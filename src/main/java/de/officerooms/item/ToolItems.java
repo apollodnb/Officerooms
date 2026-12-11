@@ -43,7 +43,7 @@ public final class ToolItems {
         }
 
         @Override
-        public int getUseDuration(ItemStack s) {
+        public int getUseDuration(ItemStack s, net.minecraft.world.entity.LivingEntity user) {
             return 40;
         }
 
@@ -74,7 +74,7 @@ public final class ToolItems {
         }
 
         @Override
-        public void appendHoverText(ItemStack s, Level l, List<Component> tip, TooltipFlag f) {
+        public void appendHoverText(ItemStack s, net.minecraft.world.item.Item.TooltipContext l, List<Component> tip, TooltipFlag f) {
             desc(this, tip);
         }
     }
@@ -117,14 +117,14 @@ public final class ToolItems {
                 level.setBlock(pos, st, 3);
                 level.playSound(null, pos, SoundEvents.CALCITE_HIT, SoundSource.BLOCKS, 0.6F, 1.6F);
                 if (ctx.getPlayer() != null) {
-                    ctx.getItemInHand().hurtAndBreak(1, ctx.getPlayer(), pl -> pl.broadcastBreakEvent(ctx.getHand()));
+                    ctx.getItemInHand().hurtAndBreak(1, ctx.getPlayer(), net.minecraft.world.entity.LivingEntity.getSlotForHand(ctx.getHand()));
                 }
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
         @Override
-        public void appendHoverText(ItemStack s, Level l, List<Component> tip, TooltipFlag f) {
+        public void appendHoverText(ItemStack s, net.minecraft.world.item.Item.TooltipContext l, List<Component> tip, TooltipFlag f) {
             desc(this, tip);
         }
     }
@@ -136,7 +136,7 @@ public final class ToolItems {
         }
 
         public static boolean isOn(ItemStack s) {
-            return s.getItem() instanceof Flashlight && s.hasTag() && s.getTag().getBoolean("On") && s.getDamageValue() < s.getMaxDamage();
+            return s.getItem() instanceof Flashlight && de.officerooms.core.StackData.get(s).getBoolean("On") && s.getDamageValue() < s.getMaxDamage();
         }
 
         @Override
@@ -144,11 +144,11 @@ public final class ToolItems {
             ItemStack s = player.getItemInHand(hand);
             if (s.getDamageValue() >= s.getMaxDamage()) {
                 player.displayClientMessage(Component.literal("The flashlight is dead. Charge it with a Portable Battery.").withStyle(ChatFormatting.GRAY), true);
-                s.getOrCreateTag().putBoolean("On", false);
+                de.officerooms.core.StackData.edit(s, t -> t.putBoolean("On", false));
                 return InteractionResultHolder.fail(s);
             }
-            boolean on = !s.getOrCreateTag().getBoolean("On");
-            s.getOrCreateTag().putBoolean("On", on);
+            boolean on = !de.officerooms.core.StackData.get(s).getBoolean("On");
+            de.officerooms.core.StackData.edit(s, t -> t.putBoolean("On", on));
             level.playSound(null, player.blockPosition(), SoundEvents.LEVER_CLICK, SoundSource.PLAYERS, 0.5F, on ? 1.6F : 1.2F);
             return InteractionResultHolder.sidedSuccess(s, level.isClientSide);
         }
@@ -164,7 +164,7 @@ public final class ToolItems {
         }
 
         @Override
-        public void appendHoverText(ItemStack s, Level l, List<Component> tip, TooltipFlag f) {
+        public void appendHoverText(ItemStack s, net.minecraft.world.item.Item.TooltipContext l, List<Component> tip, TooltipFlag f) {
             desc(this, tip);
             int pct = Math.round(100F * (s.getMaxDamage() - s.getDamageValue()) / s.getMaxDamage());
             tip.add(Component.literal("Charge: " + pct + " %").withStyle(pct > 20 ? ChatFormatting.AQUA : ChatFormatting.RED));
@@ -232,7 +232,7 @@ public final class ToolItems {
         }
 
         @Override
-        public void appendHoverText(ItemStack s, Level l, List<Component> tip, TooltipFlag f) {
+        public void appendHoverText(ItemStack s, net.minecraft.world.item.Item.TooltipContext l, List<Component> tip, TooltipFlag f) {
             desc(this, tip);
             tip.add(Component.literal("Charges left: " + (s.getMaxDamage() - s.getDamageValue()) + " / " + s.getMaxDamage()).withStyle(ChatFormatting.AQUA));
         }
@@ -245,7 +245,7 @@ public final class ToolItems {
         }
 
         @Override
-        public void appendHoverText(ItemStack s, Level l, List<Component> tip, TooltipFlag f) {
+        public void appendHoverText(ItemStack s, net.minecraft.world.item.Item.TooltipContext l, List<Component> tip, TooltipFlag f) {
             desc(this, tip);
             tip.add(Component.literal("Uses left: " + (s.getMaxDamage() - s.getDamageValue())).withStyle(ChatFormatting.GOLD));
         }

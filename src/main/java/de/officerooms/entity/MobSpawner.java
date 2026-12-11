@@ -218,7 +218,7 @@ public final class MobSpawner {
             // auf dem Bodenbelag stehen (Teppich hat eine flache Kollisionsform)
             net.minecraft.world.phys.shapes.VoxelShape floor = level.getBlockState(pos).getCollisionShape(level, pos);
             double sy = y + (floor.isEmpty() ? 0.0 : floor.max(net.minecraft.core.Direction.Axis.Y));
-            if (sy > y + 0.5 || !level.noCollision(type.getAABB(x + 0.5, sy, z + 0.5)) || !level.getBlockState(pos.below()).isSolid()
+            if (sy > y + 0.5 || !level.noCollision(type.getSpawnAABB(x + 0.5, sy, z + 0.5)) || !level.getBlockState(pos.below()).isSolid()
                     || level.getBlockState(pos.below()).is(de.officerooms.block.ModBlocks.SECURITY_WALL.get())
                     || level.getBlockState(pos.below()).is(de.officerooms.block.ModBlocks.ELEVATOR.get())
                     || level.getBlockState(pos.below()).is(de.officerooms.block.ModBlocks.ELEVATOR_FLOOR.get())) {
@@ -233,7 +233,7 @@ public final class MobSpawner {
                 return;
             }
             mob.moveTo(x + 0.5, sy, z + 0.5, level.random.nextFloat() * 360F, 0F);
-            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
+            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null);
             level.addFreshEntity(mob);
             return;
         }
@@ -292,7 +292,7 @@ public final class MobSpawner {
                 continue;
             }
             if (!level.getBlockState(pos.below()).isSolid() || !level.getFluidState(pos).isEmpty()
-                    || !level.noCollision(type.getAABB(x + 0.5, y, z + 0.5))) {
+                    || !level.noCollision(type.getSpawnAABB(x + 0.5, y, z + 0.5))) {
                 continue;
             }
             Colony c = type.create(level);
@@ -300,7 +300,7 @@ public final class MobSpawner {
                 return;
             }
             c.moveTo(x + 0.5, y, z + 0.5, level.random.nextFloat() * 360F, 0F);
-            c.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
+            c.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null);
             level.addFreshEntity(c);
             return;
         }
@@ -328,7 +328,7 @@ public final class MobSpawner {
                 continue;
             }
             if (!level.getBlockState(pos.below()).isSolid() || !level.getFluidState(pos).isEmpty()
-                    || !level.noCollision(type.getAABB(x + 0.5, y, z + 0.5))) {
+                    || !level.noCollision(type.getSpawnAABB(x + 0.5, y, z + 0.5))) {
                 continue;
             }
             if (where != null && !where.test(pos)) {
@@ -339,7 +339,7 @@ public final class MobSpawner {
                 return;
             }
             mob.moveTo(x + 0.5, y, z + 0.5, level.random.nextFloat() * 360F, 0F);
-            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
+            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null);
             level.addFreshEntity(mob);
             return;
         }
@@ -527,7 +527,7 @@ public final class MobSpawner {
                 continue;
             }
             if (!level.getBlockState(pos.below()).isSolid() || !level.getFluidState(pos).isEmpty()
-                    || !level.noCollision(type.getAABB(x + 0.5, y, z + 0.5))) {
+                    || !level.noCollision(type.getSpawnAABB(x + 0.5, y, z + 0.5))) {
                 continue;
             }
             if (where != null && !where.test(pos)) {
@@ -538,7 +538,7 @@ public final class MobSpawner {
                 return;
             }
             mob.moveTo(x + 0.5, y, z + 0.5, level.random.nextFloat() * 360F, 0F);
-            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
+            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null);
             level.addFreshEntity(mob);
             return;
         }

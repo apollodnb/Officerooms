@@ -22,7 +22,7 @@ public final class UnknownPart extends PartEntity<Unknown> {
     }
 
     @Override
-    protected void defineSynchedData() {
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
     }
 
     @Override

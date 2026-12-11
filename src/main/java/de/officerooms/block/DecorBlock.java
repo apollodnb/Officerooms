@@ -16,6 +16,11 @@ public class DecorBlock extends HorizontalDirectionalBlock {
 
     private final VoxelShape shape;
 
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
+        return null; // not used at runtime (no datagen)
+    }
+
     public DecorBlock(Properties props, VoxelShape shape) {
         super(props);
         this.shape = shape;

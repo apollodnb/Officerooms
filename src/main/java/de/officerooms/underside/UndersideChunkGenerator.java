@@ -27,7 +27,7 @@ import java.util.concurrent.Executor;
 /** 0.19.0: generator of the Underside dimension (see {@link UndersideTerrain}). */
 public final class UndersideChunkGenerator extends ChunkGenerator {
 
-    public static final Codec<UndersideChunkGenerator> CODEC = RecordCodecBuilder.create(i -> i.group(
+    public static final com.mojang.serialization.MapCodec<UndersideChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             BiomeSource.CODEC.fieldOf("biome_source").forGetter(ChunkGenerator::getBiomeSource)
     ).apply(i, UndersideChunkGenerator::new));
 
@@ -36,12 +36,12 @@ public final class UndersideChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    protected Codec<? extends ChunkGenerator> codec() {
+    protected com.mojang.serialization.MapCodec<? extends ChunkGenerator> codec() {
         return CODEC;
     }
 
     @Override
-    public CompletableFuture<ChunkAccess> fillFromNoise(Executor executor, Blender blender, RandomState randomState,
+    public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState randomState,
                                                         StructureManager structureManager, ChunkAccess chunk) {
         BlockState[] col = new BlockState[UndersideTerrain.HEIGHT];
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();

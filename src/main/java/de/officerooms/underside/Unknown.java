@@ -454,7 +454,7 @@ public class Unknown extends Monster {
                 sl.sendParticles(ParticleTypes.SQUID_INK, p.x, p.y + 1.5, p.z, 25, 0.8, 0.8, 0.8, 0.05);
             }
             if (deathTime == 40) {
-                dropExperience();
+                dropExperience(null);
                 UndersideEvents.defeated(sl, this);
             }
         }

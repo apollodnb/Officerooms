@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
  */
 public final class RegionCentrePlacement extends RandomSpreadStructurePlacement {
 
-    public static final Codec<RegionCentrePlacement> CODEC = Codec.unit(RegionCentrePlacement::new);
+    public static final com.mojang.serialization.MapCodec<RegionCentrePlacement> CODEC = com.mojang.serialization.MapCodec.unit(RegionCentrePlacement::new);
     static final int SPACING = 10;
 
     public RegionCentrePlacement() {

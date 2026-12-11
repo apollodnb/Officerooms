@@ -136,7 +136,7 @@ public final class MallBlocks {
     public static final DeferredHolder<Block, Block> FOUNTAIN_SPOUT = reg("mall_fountain_spout", () -> new Spout(props(MapColor.COLOR_LIGHT_GRAY, SoundType.METAL, 3F, 0)));
     public static final DeferredHolder<Block, Block> ESCALATOR_SIDE = full("mall_escalator_side", MapColor.METAL, SoundType.METAL, 3F, 0);
     public static final DeferredHolder<Block, Block> ESCALATOR = reg("mall_escalator",
-            () -> new StairBlock(() -> ESCALATOR_SIDE.get().defaultBlockState(), props(MapColor.METAL, SoundType.METAL, 3F, 0)));
+            () -> new StairBlock(ESCALATOR_SIDE.get().defaultBlockState(), props(MapColor.METAL, SoundType.METAL, 3F, 0)));
     public static final DeferredHolder<Block, Block> NIGHT_GLASS = full("mall_night_glass", MapColor.COLOR_BLACK, SoundType.GLASS, 3F, 0);
     public static final DeferredHolder<Block, Block> STOREFRONT = glass("mall_storefront_glass", MapColor.NONE);
     public static final DeferredHolder<Block, Block> LEASE_GLASS = glass("mall_lease_glass", MapColor.SNOW);

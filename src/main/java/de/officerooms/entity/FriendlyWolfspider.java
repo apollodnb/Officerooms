@@ -10,7 +10,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -48,7 +47,7 @@ public class FriendlyWolfspider extends TamableAnimal {
 
     public FriendlyWolfspider(EntityType<? extends FriendlyWolfspider> type, Level level) {
         super(type, level);
-        setTame(false);
+        setTame(false, false);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -65,7 +64,7 @@ public class FriendlyWolfspider extends TamableAnimal {
         goalSelector.addGoal(2, new SitWhenOrderedToGoal(this));
         goalSelector.addGoal(4, new LeapAtTargetGoal(this, 0.35F));
         goalSelector.addGoal(5, new MeleeAttackGoal(this, 1.1, true));
-        goalSelector.addGoal(6, new FollowOwnerGoal(this, 1.0, 10.0F, 2.0F, false));
+        goalSelector.addGoal(6, new FollowOwnerGoal(this, 1.0, 10.0F, 2.0F));
         goalSelector.addGoal(7, new TemptGoal(this, 1.0, FOOD, false));
         goalSelector.addGoal(8, new WaterAvoidingRandomStrollGoal(this, 0.8));
         goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 8.0F));
@@ -119,7 +118,7 @@ public class FriendlyWolfspider extends TamableAnimal {
         }
         if (food) {
             eat(player, stack);
-            if (random.nextInt(3) == 0 && !net.neoforged.neoforge.event.ForgeEventFactory.onAnimalTame(this, player)) {
+            if (random.nextInt(3) == 0 && !net.neoforged.neoforge.event.EventHooks.onAnimalTame(this, player)) {
                 tame(player);
                 navigation.stop();
                 setTarget(null);
@@ -146,8 +145,8 @@ public class FriendlyWolfspider extends TamableAnimal {
     }
 
     @Override
-    public void setTame(boolean tame) {
-        super.setTame(tame);
+    public void setTame(boolean tame, boolean sideEffects) {
+        super.setTame(tame, sideEffects);
         if (getAttribute(Attributes.MAX_HEALTH) != null) {
             getAttribute(Attributes.MAX_HEALTH).setBaseValue(tame ? 30.0 : 20.0);
             if (tame) {
@@ -171,10 +170,6 @@ public class FriendlyWolfspider extends TamableAnimal {
         return !isTame();
     }
 
-    @Override
-    public MobType getMobType() {
-        return MobType.ARTHROPOD;
-    }
 
     @Override
     protected SoundEvent getAmbientSound() {

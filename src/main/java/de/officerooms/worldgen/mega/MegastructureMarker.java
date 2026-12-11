@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
  */
 public final class MegastructureMarker extends Structure {
 
-    public static final Codec<MegastructureMarker> CODEC = RecordCodecBuilder.create(i -> i.group(
+    public static final com.mojang.serialization.MapCodec<MegastructureMarker> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             settingsCodec(i),
             Codec.STRING.fieldOf("kind").forGetter(s -> s.kind.name().toLowerCase(Locale.ROOT))
     ).apply(i, (st, k) -> new MegastructureMarker(st, Megastructures.Kind.valueOf(k.toUpperCase(Locale.ROOT)))));

@@ -33,7 +33,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
-import net.neoforged.neoforge.event.entity.living.LivingAttackEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.bus.api.EventPriority;
@@ -185,9 +185,9 @@ public final class Level0Events {
 
     /** Emptying the bucket into the narrow hole fills the whole shaft (otherwise the water would only cover the bottom). */
     @SubscribeEvent
-    public static void onBucket(net.neoforged.neoforge.event.entity.player.FillBucketEvent e) {
-        if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != LEVEL_KEY || !e.getEmptyBucket().is(net.minecraft.world.item.Items.WATER_BUCKET)
-                || !(e.getTarget() instanceof net.minecraft.world.phys.BlockHitResult hit) || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) {
+    public static void onBucket(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
+        net.minecraft.world.phys.BlockHitResult hit = e.getHitVec();
+        if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != LEVEL_KEY || !e.getItemStack().is(net.minecraft.world.item.Items.WATER_BUCKET)) {
             return;
         }
         BlockPos top = shaftTop(l.getSeed(), hit.getBlockPos().relative(hit.getDirection()));
@@ -199,8 +199,11 @@ public final class Level0Events {
         }
         l.setBlock(top, net.minecraft.world.level.block.Blocks.WATER.defaultBlockState(), 11);
         l.playSound(null, top, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
-        e.setFilledBucket(new ItemStack(net.minecraft.world.item.Items.BUCKET));
-        e.setResult(net.neoforged.bus.api.Event.Result.ALLOW);
+        if (!e.getEntity().getAbilities().instabuild) {
+            e.getEntity().setItemInHand(e.getHand(), new ItemStack(net.minecraft.world.item.Items.BUCKET));
+        }
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
     }
 
     // --- rules inside -----------------------------------------------------------------------------------------
@@ -251,7 +254,7 @@ public final class Level0Events {
     }
 
     @SubscribeEvent
-    public static void onAttack(LivingAttackEvent e) {
+    public static void onAttack(LivingIncomingDamageEvent e) {
         LivingEntity v = e.getEntity();
         if (v.getTags().contains(IMMORTAL) && !e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             e.setCanceled(true);

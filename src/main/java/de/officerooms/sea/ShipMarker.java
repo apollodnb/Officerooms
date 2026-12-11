@@ -19,7 +19,7 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
  */
 public final class ShipMarker extends Structure {
 
-    public static final Codec<ShipMarker> CODEC = simpleCodec(ShipMarker::new);
+    public static final com.mojang.serialization.MapCodec<ShipMarker> CODEC = simpleCodec(ShipMarker::new);
 
     public ShipMarker(StructureSettings settings) {
         super(settings);
@@ -51,7 +51,7 @@ public final class ShipMarker extends Structure {
 
     /** One candidate chunk per ship cell: the chunk of its embarkation lobby (or the cell centre if the cell is empty). */
     public static final class Placement extends RandomSpreadStructurePlacement {
-        public static final Codec<Placement> CODEC = Codec.unit(Placement::new);
+        public static final com.mojang.serialization.MapCodec<Placement> CODEC = com.mojang.serialization.MapCodec.unit(Placement::new);
         static final int SPACING = Ship.CELL / 16;
 
         public Placement() {

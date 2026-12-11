@@ -108,7 +108,7 @@ public final class UndersideEvents {
 
     // --- per player: the fall, noclip ------------------------------------------------------------------------
     @SubscribeEvent
-    public static void onLivingTick(LivingEvent.LivingTickEvent e) {
+    public static void onLivingTick(net.neoforged.neoforge.event.tick.EntityTickEvent.Pre e) {
         if (e.getEntity() instanceof Player p && noclip(p)) {
             p.noPhysics = true;
         }
@@ -292,8 +292,7 @@ public final class UndersideEvents {
         for (ServerPlayer p : l.players()) {
             double d = p.position().distanceTo(at);
             if (d < radius) {
-                HazardNet.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p),
-                        new HazardNet.Quake(ticks, strength * (float) (1 - 0.6 * d / radius)));
+                de.officerooms.hazard.HazardNet.toPlayer(p, new HazardNet.Quake(ticks, strength * (float) (1 - 0.6 * d / radius)));
             }
         }
     }

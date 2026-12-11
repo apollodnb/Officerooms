@@ -63,7 +63,7 @@ public final class HazardEvents {
     }
 
     public static HazardData data(MinecraftServer srv) {
-        return srv.overworld().getDataStorage().computeIfAbsent(HazardData::load, HazardData::new, "office_rooms_hazard");
+        return srv.overworld().getDataStorage().computeIfAbsent(new net.minecraft.world.level.saveddata.SavedData.Factory<>(HazardData::new, (tag, reg) -> HazardData.load(tag), null), "office_rooms_hazard");
     }
 
     private static long now(MinecraftServer srv) {
@@ -441,7 +441,7 @@ public final class HazardEvents {
                 BlockPos q = new BlockPos(c[0], floors.get(office.getRandom().nextInt(floors.size())), c[1]);
                 office.setBlock(q, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(office.getRandom())), 3);
                 if (office.getBlockEntity(q) instanceof RandomizableContainerBlockEntity be) {
-                    be.setLootTable(ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, c[2] == 1 ? "chests/hazard_core" : "chests/hazard_cache"), office.getRandom().nextLong());
+                    be.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, c[2] == 1 ? "chests/hazard_core" : "chests/hazard_cache")), office.getRandom().nextLong());
                 }
                 d.placed.add(q.asLong());
             }
@@ -477,7 +477,7 @@ public final class HazardEvents {
                 int y = p.getBlockY();
                 BlockPos q = new BlockPos(x, y, z);
                 if (!zone.contains(x + 0.5, y + 0.5, z + 0.5) || !office.isPositionEntityTicking(q)
-                        || !office.getBlockState(q.below()).isSolid() || !office.noCollision(type.getAABB(x + 0.5, y, z + 0.5))) {
+                        || !office.getBlockState(q.below()).isSolid() || !office.noCollision(type.getSpawnAABB(x + 0.5, y, z + 0.5))) {
                     continue;
                 }
                 Mob m = type.create(office);
@@ -485,7 +485,7 @@ public final class HazardEvents {
                     break;
                 }
                 m.moveTo(x + 0.5, y, z + 0.5, office.getRandom().nextFloat() * 360F, 0F);
-                m.finalizeSpawn(office, office.getCurrentDifficultyAt(q), MobSpawnType.EVENT, null, null);
+                m.finalizeSpawn(office, office.getCurrentDifficultyAt(q), MobSpawnType.EVENT, null);
                 m.addTag(MOB_TAG);
                 office.addFreshEntity(m);
                 break;

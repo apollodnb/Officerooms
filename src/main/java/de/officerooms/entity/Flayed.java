@@ -42,7 +42,7 @@ public class Flayed extends Monster implements software.bernie.geckolib.animatab
     private final software.bernie.geckolib.animatable.instance.AnimatableInstanceCache geoCache =
             software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
 
-    private static final UUID PHASE_ID = UUID.fromString("5f0c1d2e-7a41-4c35-9a0e-0ff1ce000013");
+    private static final net.minecraft.resources.ResourceLocation PHASE_ID = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("office_rooms", "phase");
     private static final int SCREAM_TICKS = 32;
     private static final int IDLE = 0;
     private static final int SCREAM = 1;
@@ -55,9 +55,9 @@ public class Flayed extends Monster implements software.bernie.geckolib.animatab
             net.minecraft.network.syncher.SynchedEntityData.defineId(Flayed.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(DATA_HUNT, false);
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_HUNT, false);
     }
 
     public boolean hunting() {
@@ -70,7 +70,7 @@ public class Flayed extends Monster implements software.bernie.geckolib.animatab
     public Flayed(EntityType<? extends Flayed> type, Level level) {
         super(type, level);
         this.xpReward = 40;
-        setMaxUpStep(1.0F);
+        getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.STEP_HEIGHT).setBaseValue(1.0F);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -100,10 +100,10 @@ public class Flayed extends Monster implements software.bernie.geckolib.animatab
 
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
-                                        SpawnGroupData data, CompoundTag tag) {
+                                        SpawnGroupData data) {
         applyConfig();
         setHealth(getMaxHealth());
-        return super.finalizeSpawn(level, difficulty, reason, data, tag);
+        return super.finalizeSpawn(level, difficulty, reason, data);
     }
 
     @Override
@@ -135,7 +135,7 @@ public class Flayed extends Monster implements software.bernie.geckolib.animatab
             default -> 0.0;
         };
         if (mul != 0.0) {
-            speed.addTransientModifier(new AttributeModifier(PHASE_ID, "flayed phase", mul, AttributeModifier.Operation.MULTIPLY_TOTAL));
+            speed.addTransientModifier(new AttributeModifier(PHASE_ID, mul, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
     }
 
@@ -148,8 +148,9 @@ public class Flayed extends Monster implements software.bernie.geckolib.animatab
         super.aiStep();
         if (level().isClientSide) {
             if (hunting()) {
-                net.neoforged.fml.DistExecutor.unsafeRunWhenOn(net.neoforged.api.distmarker.Dist.CLIENT, () -> () ->
-                        de.officerooms.client.MobLoops.hunting(this, ModSounds.FLAYED_HUNT_LOOP.get(), Flayed::hunting));
+                if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+                    de.officerooms.client.MobLoops.hunting(this, ModSounds.FLAYED_HUNT_LOOP.get(), Flayed::hunting);
+                }
             }
             return;
         }
@@ -249,8 +250,7 @@ public class Flayed extends Monster implements software.bernie.geckolib.animatab
                 double d = Math.sqrt(sp.distanceToSqr(this));
                 if (d < 32) {
                     float strength = (float) (0.9 * (1.0 - d / 32.0)) + 0.15F;
-                    de.officerooms.hazard.HazardNet.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> sp),
-                            new de.officerooms.hazard.HazardNet.Quake(SCREAM_TICKS, strength));
+                    de.officerooms.hazard.HazardNet.toPlayer(sp, new de.officerooms.hazard.HazardNet.Quake(SCREAM_TICKS, strength));
                 }
             }
         }

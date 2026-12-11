@@ -31,7 +31,7 @@ public final class HazardItems {
         }
 
         @Override
-        public void appendHoverText(ItemStack s, Level level, List<Component> lines, TooltipFlag flag) {
+        public void appendHoverText(ItemStack s, net.minecraft.world.item.Item.TooltipContext level, List<Component> lines, TooltipFlag flag) {
             lines.add(Component.translatable(key).withStyle(ChatFormatting.GRAY));
         }
     }
@@ -55,7 +55,7 @@ public final class HazardItems {
                 if (!player.getAbilities().instabuild) {
                     s.shrink(1);
                 }
-                level.playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_CHAIN, SoundSource.PLAYERS, 1.0F, 1.3F);
+                level.playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 1.0F, 1.3F);
                 player.displayClientMessage(Component.literal("New filter fitted.").withStyle(ChatFormatting.GREEN), true);
             }
             return InteractionResultHolder.sidedSuccess(s, level.isClientSide);

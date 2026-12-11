@@ -33,6 +33,11 @@ public class ChalkMarkBlock extends HorizontalDirectionalBlock {
     private static final VoxelShape W = Block.box(15, 1, 1, 16, 15, 15);
     private static final VoxelShape E = Block.box(0, 1, 1, 1, 15, 15);
 
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
+        return simpleCodec(ChalkMarkBlock::new);
+    }
+
     public ChalkMarkBlock(Properties props) {
         super(props);
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(MARK, Mark.CROSS));

@@ -14,7 +14,7 @@ public final class ModLoot {
             DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, OfficeRoomsIds.MOD_ID);
 
     public static final DeferredHolder<LootItemConditionType, LootItemConditionType> TIER_CHANCE = CONDITIONS.register("tier_chance",
-            () -> new LootItemConditionType(new TierChance.JsonSerializer()));
+            () -> new LootItemConditionType(TierChance.CODEC));
 
     private ModLoot() {
     }
