@@ -16,7 +16,7 @@ class SpotsDump {
     @Test
     void dump() throws IOException {
         // the settings of the real dimension (they differ from GenSettings.DEFAULT)
-        var json = com.google.gson.JsonParser.parseString(Files.readString(Path.of("src/main/resources/data/office_rooms/dimension/office_rooms.json")))
+        var json = com.google.gson.JsonParser.parseString(Files.readString(Path.of(System.getProperty("officerooms.root", ".") + "/src/main/resources/data/office_rooms/dimension/office_rooms.json")))
                 .getAsJsonObject().getAsJsonObject("generator").get("settings");
         GenSettings g = de.officerooms.worldgen.GenSettingsCodec.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).getOrThrow();
         // the world derives the planner seed from its RandomState (custom generator → dummy noise settings → Xoroshiro)
@@ -114,6 +114,6 @@ class SpotsDump {
         out.add(0, "seed " + seed);
         out.add(1, "check: kind of region -1/0 = " + Megastructures.kindOf(p, -1, 0) + " (world: CINEMA)");
         Files.createDirectories(Path.of("build"));
-        Files.write(Path.of("build/spots.txt"), out);
+        Files.write(Path.of(System.getProperty("officerooms.root", ".") + "/build/spots.txt"), out);
     }
 }

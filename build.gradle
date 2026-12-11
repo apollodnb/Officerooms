@@ -43,7 +43,7 @@ dependencies {
 tasks.named('test', Test).configure {
     useJUnitPlatform()
     maxHeapSize = '2G'
-    workingDir = project.projectDir
+    systemProperty 'officerooms.root', project.projectDir.absolutePath
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
