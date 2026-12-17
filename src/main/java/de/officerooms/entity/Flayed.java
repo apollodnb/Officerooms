@@ -153,6 +153,12 @@ public class Flayed extends Monster implements software.bernie.geckolib.animatab
             }
             return;
         }
+        if (getTags().contains(de.officerooms.megastructure.LightsOutEvents.TAG)) {     // 0.45.0: Lights Out: only the ones who were found
+            LivingEntity lt = getTarget();
+            if (lt != null && !de.officerooms.megastructure.LightsOutEvents.hunts(this, lt)) {
+                setTarget(null);
+            }
+        }
         LivingEntity t = getTarget();
         boolean has = t != null && t.isAlive() && !(t instanceof Player pl && (pl.isCreative() || pl.isSpectator()));
         entityData.set(DATA_HUNT, has);
@@ -209,6 +215,9 @@ public class Flayed extends Monster implements software.bernie.geckolib.animatab
             return false;
         }
         playSound(ModSounds.FLAYED_TEAR.get(), 1.2F, 0.9F + random.nextFloat() * 0.2F);             // 0.18.0
+        if (getTags().contains(de.officerooms.megastructure.LightsOutEvents.TAG) && target instanceof LivingEntity le) {
+            return le.hurt(damageSources().mobAttack(this), 1000.0F);                                  // 0.45.0: found at STOP = dead
+        }
         return super.doHurtTarget(target);
     }
 

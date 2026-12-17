@@ -45,6 +45,11 @@ public record GenSettings(
         return contentVersion >= 3;
     }
 
+    /** 0.45.0: content version 4: Lights Out. */
+    public boolean v4() {
+        return contentVersion >= 4;
+    }
+
     /**
      * Raster.
      *

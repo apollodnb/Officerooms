@@ -49,6 +49,7 @@ minecraft {
         }
 
         server {
+            workingDirectory project.file('run_server')
             jvmArgs '-Xmx1500m', '-XX:+UseSerialGC'
             property 'forge.enabledGameTestNamespaces', mod_id
             property 'mixin.env.remapRefMap', 'true'

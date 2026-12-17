@@ -71,6 +71,10 @@ public final class MegaDecorator {
         if (mall != null) {
             MallDecorator.decorate(p, mall, level, chunk);
         }
+        LightsOut.Site lo = p.lightsOut.site(rx, rz);
+        if (lo != null) {
+            LightsOutDecorator.decorate(p, lo, level, chunk);
+        }
         Cinema.Site cin = p.cinema.site(rx, rz);
         if (cin != null) {
             CinemaBlocks.decorate(p, cin, level, chunk, rx * p.regionBlocks, rz * p.regionBlocks);

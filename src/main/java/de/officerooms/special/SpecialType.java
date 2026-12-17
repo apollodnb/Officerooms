@@ -34,7 +34,9 @@ public enum SpecialType {
     /** 0.42.0: departure gate to the SS Fun =) (content version 2). */
     DEPARTURE_GATE("departure_gate"),
     /** 0.43.0: room lies in the band of the Dead Mall. */
-    MALL("mall");
+    MALL("mall"),
+    /** 0.45.0: room lies in the band of Lights Out. */
+    LIGHTS_OUT("lights_out");
 
     public final String id;
 
@@ -45,7 +47,7 @@ public enum SpecialType {
     /** Spezialräume schließen alle Öffnungen bis auf eine Tür (Villager, Wasser). */
     /** Megastructure placeholder: the room is replaced by the megastructure's own architecture. */
     public boolean isMegastructure() {
-        return this == POOLROOMS || this == NEIGHBOURHOOD || this == MAZE || this == HOTEL || this == INDUSTRIAL || this == LEVEL_FUN || this == CINEMA || this == MALL;
+        return this == POOLROOMS || this == NEIGHBOURHOOD || this == MAZE || this == HOTEL || this == INDUSTRIAL || this == LEVEL_FUN || this == CINEMA || this == MALL || this == LIGHTS_OUT;
     }
 
     public boolean sealsOpenings() {

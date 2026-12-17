@@ -57,6 +57,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.GAUNT.get(), ctx -> new GeoMobRenderer<>(ctx, "gaunt", 0.6F, 1.0F, false, false));
         event.registerEntityRenderer(ModEntities.OBSERVER.get(), ctx -> new GeoMobRenderer<>(ctx, "observer", 0.0F, 1.0F, false, false));
         event.registerEntityRenderer(ModEntities.HOUND.get(), ctx -> new GeoMobRenderer<>(ctx, "hound", 0.5F, 1.0F, false, false));
+        event.registerEntityRenderer(ModEntities.SKINSTEALER.get(), SkinstealerRenderer::new);                       // 0.45.0
         event.registerEntityRenderer(ModEntities.ARANEA.get(), ctx -> new GeoMobRenderer<>(ctx, "aranea_membri", 1.2F, 1.0F, false, false));
         event.registerEntityRenderer(ModEntities.MASCOT.get(), ctx -> new GeoMobRenderer<>(ctx, "mascot", 0.8F, 1.0F, false, false));
         event.registerEntityRenderer(ModEntities.SMILER.get(), ctx -> new GeoMobRenderer<>(ctx, "smiler", 0.0F, 1.0F, false, false));

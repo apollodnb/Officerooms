@@ -43,6 +43,9 @@ public final class SpecialRooms {
         if (p.mall.overlaps(rx, rz, r)) {
             return SpecialType.MALL;
         }
+        if (p.lightsOut.overlaps(rx, rz, r)) {
+            return SpecialType.LIGHTS_OUT;
+        }
         if (r == null || r.kind != Room.Kind.ROOM || r.sealed || r.cells == 0) {
             return SpecialType.NONE;
         }

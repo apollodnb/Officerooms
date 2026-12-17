@@ -39,6 +39,13 @@ public final class ModEntities {
             () -> EntityType.Builder.of(Gaunt::new, MobCategory.MONSTER).sized(0.8F, 1.9F).clientTrackingRange(12)
                     .build(OfficeRoomsIds.MOD_ID + ":gaunt"));
 
+    /** 0.45.0: The Skinstealer. Player-sized while disguised, 0.7 x 2.4 once revealed (see Skinstealer#getDimensions). */
+    public static final RegistryObject<EntityType<Skinstealer>> SKINSTEALER = ENTITIES.register("skinstealer",
+            () -> EntityType.Builder.of(Skinstealer::new, MobCategory.MONSTER).sized(0.6F, 1.8F).clientTrackingRange(12)
+                    .build(OfficeRoomsIds.MOD_ID + ":skinstealer"));
+    public static final RegistryObject<Item> SKINSTEALER_EGG = ITEMS.register("skinstealer_spawn_egg",
+            () -> new ForgeSpawnEggItem(SKINSTEALER, 0x3B8FC2, 0x8E8A7C, new Item.Properties()));
+
     /** 0.13.0: The Flayed. Hitbox 0.7 x 2.9 so it still fits through office doors; the model is taller. */
     public static final RegistryObject<EntityType<Flayed>> FLAYED = ENTITIES.register("flayed",
             () -> EntityType.Builder.of(Flayed::new, MobCategory.MONSTER).sized(0.7F, 2.9F).clientTrackingRange(12)
@@ -141,6 +148,7 @@ public final class ModEntities {
         event.put(FRIENDLY_WOLFSPIDER.get(), FriendlyWolfspider.createAttributes().build());
         event.put(GAUNT.get(), Gaunt.createAttributes().build());
         event.put(FLAYED.get(), Flayed.createAttributes().build());
+        event.put(SKINSTEALER.get(), Skinstealer.createAttributes().build());
         event.put(UNKNOWN.get(), de.officerooms.underside.Unknown.createAttributes().build());
         event.put(PARTYGOER.get(), Partygoer.createAttributes().build());
         event.put(HOUND.get(), Hound.createAttributes().build());
@@ -168,6 +176,7 @@ public final class ModEntities {
             event.accept(COLONY_EGG);
             event.accept(FLAYED_EGG);
             event.accept(PARTYGOER_EGG);
+            event.accept(SKINSTEALER_EGG);
         }
     }
 }

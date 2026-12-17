@@ -99,6 +99,11 @@ public final class MobSpawner {
                 if (level.random.nextDouble() < OfficeRoomsConfig.HOUND_SPAWN_CHANCE.get())
                 spawnAround(level, p, player, ModEntities.HOUND.get(), null, 0, wolfRooms, WOLF_RADIUS, WOLF_STOREYS,
                         OfficeRoomsConfig.HOUND_ROOMS_PER_MOB.get(), OfficeRoomsConfig.HOUND_MAX_NEAR_PLAYER.get(), 24);
+                // 0.45.0: the Skinstealer roams the normal Office Rooms (never the megastructures), at most one per player
+                if (level.random.nextDouble() < OfficeRoomsConfig.SKINSTEALER_SPAWN_CHANCE.get()
+                        && !p.megaContains(player.getBlockX(), player.getBlockY(), player.getBlockZ()))
+                spawnAround(level, p, player, ModEntities.SKINSTEALER.get(), null, 0, wardenRooms, WARDEN_RADIUS, WARDEN_STOREYS,
+                        OfficeRoomsConfig.SKINSTEALER_ROOMS_PER_MOB.get(), 1, Math.max(32, OfficeRoomsConfig.SPAWN_MIN_DISTANCE.get()));
                 // 0.24.0: Deathmoths on dark walls (population like the other mobs, never in Maze/Poolrooms)
                 DeathmothDirector.populateOffice(level, player,
                         p.megaContains(player.getBlockX(), player.getBlockY(), player.getBlockZ()) ? Math.max(70, wolfRooms.size()) : wolfRooms.size());
@@ -547,7 +552,8 @@ public final class MobSpawner {
     private static void despawnFar(ServerLevel level) {
         for (Mob m : level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(Mob.class),
                 e -> e instanceof Wolfspider || e instanceof HeadlessWarden || e instanceof FriendlyWolfspider || e instanceof Gaunt
-                        || e instanceof Hound || e instanceof Smiler || e instanceof Colony || e instanceof Hunter || e instanceof Flayed || e instanceof Partygoer)) {
+                        || e instanceof Hound || e instanceof Smiler || e instanceof Colony || e instanceof Hunter || e instanceof Flayed || e instanceof Partygoer
+                        || e instanceof Skinstealer)) {
             // dauerhafte Mobs (Sculk-Raum-Warden, gezähmte Wolfspider) bleiben
             if (m.isPersistenceRequired() || (m instanceof FriendlyWolfspider f && f.isTame())) {
                 continue;

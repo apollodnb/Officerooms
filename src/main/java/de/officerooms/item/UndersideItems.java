@@ -36,15 +36,19 @@ public final class UndersideItems {
 
     /** Order: Poolrooms, Neighbourhood, Maze, Hotel, Industrial Complex, Level Fun. */
     public static final String[] ARTIFACTS = {"chlorine_pearl", "faded_photograph", "thread_of_the_maze", "room_key_000", "humming_fuse", "party_smile_badge",
-            "you_are_here_pin", "captains_compass"};   // 0.43.0: Dead Mall, SS Fun =)
+            "you_are_here_pin", "captains_compass",   // 0.43.0: Dead Mall, SS Fun =)
+            "main_breaker_handle"};                    // 0.45.0: Lights Out
     public static final List<RegistryObject<Item>> ARTIFACT_ITEMS = new ArrayList<>();
     public static final RegistryObject<Item> UNDERSIDE_KEY;
+    /** 0.45.0: ten artifacts do not fit into one crafting grid: five of them make the blank, the blank and five more the key. */
+    public static final RegistryObject<Item> KEY_BLANK;
     public static final RegistryObject<Item> NOCLIP_SWORD;
 
     static {
         for (String a : ARTIFACTS) {
             ARTIFACT_ITEMS.add(ModItems.ITEMS.register(a, () -> new Lore(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant(), a)));
         }
+        KEY_BLANK = ModItems.ITEMS.register("key_blank", () -> new Lore(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant(), "key_blank"));
         UNDERSIDE_KEY = ModItems.ITEMS.register("underside_key", () -> new Key(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
         NOCLIP_SWORD = ModItems.ITEMS.register("noclip_sword", () -> new NoclipSword(new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
     }

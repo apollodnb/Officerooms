@@ -17,7 +17,7 @@ import net.minecraftforge.event.level.LevelEvent;
  */
 public final class ContentVersion {
 
-    public static final int CURRENT = 3;
+    public static final int CURRENT = 4;              // 0.45.0: Lights Out
     static final int LEGACY = 2;
     private static volatile int cap = Integer.MAX_VALUE;
 

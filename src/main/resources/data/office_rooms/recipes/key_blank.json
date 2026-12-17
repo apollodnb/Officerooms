@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "office_rooms:chlorine_pearl"
+  },
+  {
+   "item": "office_rooms:faded_photograph"
+  },
+  {
+   "item": "office_rooms:thread_of_the_maze"
+  },
+  {
+   "item": "office_rooms:room_key_000"
+  },
+  {
+   "item": "office_rooms:humming_fuse"
+  }
+ ],
+ "result": {
+  "item": "office_rooms:key_blank"
+ }
+}

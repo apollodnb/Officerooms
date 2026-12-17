@@ -558,6 +558,15 @@ public final class ElevatorRides {
                         }
                     }
                     if (c == null) {
+                        de.officerooms.megastructure.LightsOut.Site ls = p.lightsOut.site(rx, rz);
+                        if (ls != null) {
+                            c = new BlockPos(bx + 80, ls.yBase + 1, bz + 5);
+                            s0 = ls.s0;
+                            n = de.officerooms.megastructure.LightsOut.STOREYS;
+                            name = "Lights Out";
+                        }
+                    }
+                    if (c == null) {
                         LevelFun.Site f = p.fun.site(rx, rz);
                         if (f != null) {
                             c = new BlockPos(bx + 80, f.yBase + 1, bz + 80);

@@ -304,10 +304,15 @@ mega = [('poolrooms', 'The Poolrooms', 'Warm water, white tiles, no exits',
          'Something lives above the ceiling tiles. Only in worlds made with 0.43.0 or newer.',
          'you_are_here_pin', 'You Are Here',
          'The red pin of a mall directory. The memo in the mall office says where it went: a stockroom on the top floor, behind the shops. '
-         'In older worlds without malls, one lost-and-found chest of the cinema keeps it.')]
+         'In older worlds without malls, one lost-and-found chest of the cinema keeps it.'),
+        ('lights_out', 'Lights Out', 'Stop means lights out',
+         'A pitch-black industrial yard behind a fence. Loudspeakers call GO, WAIT and STOP. At STOP every lamp goes out and the Flayed come out. '
+         'Read the sign at the gate. Only in worlds made with 0.45.0 or newer.',
+         'main_breaker_handle', 'Main Breaker Handle',
+         'In the wages office of the shift building in the middle of the yard: behind a level 2 security door, together with a level 3 access card.')]
 quest('mega_start', 'Beyond the Floor Plan', 'Megastructures',
       ['Between the endless offices lie whole structures that do not belong there.',
-       'Each one keeps an artifact. The Underside Key needs all eight, and one more from the sea.'],
+       'Each one keeps an artifact. The Underside Key needs all nine, and one more from the sea.'],
       [item('level_1_access_card')], [give('glowstick', 4), xp(60)], deps=['first_day_done'], x=0, y=3.75, shape='hexagon', size=1.5)
 for i, (k, t, sub, d, art, at, ad) in enumerate(mega):
     quest('find_' + k, t, sub, [d], [adv('discover_' + k)], [table('supplies'), xp(150)], deps=['mega_start'], x=2.5, y=i * 1.5, shape='circle')
@@ -331,6 +336,9 @@ quest('mall_top', 'Out of Order', 'Up the escalators',
 quest('mall_dept', 'Closed for Inventory', 'Behind the shops',
       ['The department stores of the mall have no entrance from the concourse. Find the door marked STAFF ONLY and follow the service corridor.'],
       [adv('mall_dept')], [give('office_coin', 4), xp(120)], deps=['find_mall'], x=6.5, y=12, optional=True, icon='mall_clothes_rack')
+quest('lo_survived', 'Nobody Moves', 'Lights Out',
+      ['Stay in the yard of Lights Out through a whole STOP without being found: do not move, hold nothing that shines, stay away from lights.'],
+      [adv('lights_out_survived')], [give('office_coin', 6), xp(200)], deps=['find_lights_out'], x=6.5, y=13.5, optional=True, icon='lights_out_floodlight')
 quest('mall_memo', 'To All Tenants', 'Mall management',
       ['The mall office is on the first floor, next to the food court side. A memo lies on a lectern. Read it.'],
       [check()], [xp(80)], deps=['find_mall'], x=8, y=10.5, optional=True, icon='minecraft:writable_book')
@@ -366,10 +374,14 @@ quest('out_nether', 'Through the Heat', '',
 
 # 7 --------------------------------------------------------------------------------------------
 chapter('underside', 'VII. The Underside', 'Beneath the bedrock', O + 'underside_key')
-quest('key', 'Underside Key', 'Nine artifacts, one key',
-      ['Combine the nine artifacts: one from each megastructure (the cinema ticket and the mall pin count) and the Captain\'s Compass from the SS Fun =).',
+quest('blank', 'Key Blank', 'Five of ten',
+      ['Ten artifacts do not fit into one crafting grid. Combine the first five into a Key Blank:',
+       'Chlorine Pearl, Faded Photograph, Thread of the Maze, Room Key 000 and Humming Fuse.'],
+      [item('key_blank')], [xp(250)], deps=['art_poolrooms', 'art_neighbourhood', 'art_maze', 'art_hotel', 'art_industrial'], x=-2, y=0, shape='diamond')
+quest('key', 'Underside Key', 'Ten artifacts, one key',
+      ['Combine the Key Blank with the other five: Party Smile Badge, Ticket Stub, You Are Here, Captain\'s Compass and Main Breaker Handle.',
        'Use the key on the bedrock beneath the lowest floor of the Office Rooms.'],
-      [item('underside_key')], [xp(500)], deps=['art_' + m[0] for m in mega] + ['art_ship'], x=0, y=0, shape='hexagon', size=1.5)
+      [item('underside_key')], [xp(500)], deps=['blank', 'art_level_fun', 'art_cinema', 'art_mall', 'art_lights_out', 'art_ship'], x=0, y=0, shape='hexagon', size=1.5)
 quest('fall', 'Upside Down', 'Fall through',
       ['Below the bedrock there is only void. Fall into it.', 'You land somewhere with grass on the ceiling.'],
       [dim('underside')], [give('almond_water', 3), give('bandage', 3), xp(200)], deps=['key'], x=2, y=0)
@@ -410,7 +422,8 @@ beasts = [('gaunt', 'The Gaunt', 'Too tall, too thin. Comes with the dark.', 1, 
           ('partygoer', 'Partygoer', 'Hit one and the whole party comes.', 3, 'find_level_fun'),
           ('headless_warden', 'Headless Warden', 'Guards the Sculk Offices. Blind. Listening.', 1, 'first_day_done'),
           ('flayed', 'The Flayed', 'Wire-thin and very, very fast.', 1, 'file'),
-          ('aranea_membri', 'Aranea Membri', 'It nests in the ceiling. If you hear scratching above you, do not stand still.', 1, 'first_day_done')]
+          ('aranea_membri', 'Aranea Membri', 'It nests in the ceiling. If you hear scratching above you, do not stand still.', 1, 'first_day_done'),
+          ('skinstealer', 'The Skinstealer', 'Someone waves at you from the end of the corridor. Do not wave back. Do not let it come close.', 1, 'first_day_done')]
 quest('bestiary', 'Field Notes', 'Know what hunts you',
       ['Every creature of the Office Rooms. Some are worth avoiding more than others.'],
       [check()], [xp(20)], deps=['first_day_done'], x=0, y=3, shape='hexagon', size=1.25)
@@ -559,7 +572,9 @@ HOW = {
     'out_gate': 'Pull the power lever in an outpost, wait out the warnings, press the red button (be within 32 blocks).',
     'out_ancient': 'Echo shards from Ancient City chests.',
     'out_nether': 'Enter the Nether.',
-    'key': 'Craft from the nine artifacts (shapeless): seven megastructures, the mall pin and the Captain\'s Compass.',
+    'key': 'Craft the Key Blank with the other five artifacts (shapeless): Party Smile Badge, Ticket Stub, You Are Here, Captain\'s Compass, Main Breaker Handle.',
+    'blank': 'Craft from five artifacts (shapeless): Chlorine Pearl, Faded Photograph, Thread of the Maze, Room Key 000, Humming Fuse.',
+    'lo_survived': 'During a STOP, stand still inside the fence of Lights Out (not on the covered walkway) until GO.',
     'fall': 'Use the key on the bedrock under the lowest floor of the Office Rooms and fall into the void.',
     'unknown': 'It appears 20 seconds after you arrive in the Underside. Hit it when it surfaces.',
     'noclip': 'Dropped by [Unknown].',
@@ -584,7 +599,7 @@ ICONS = {'find_cinema': O + 'cinema_projector', 'memo': 'minecraft:paper', 'faci
          'l0_flayed': O + 'flayed_spawn_egg', 'l0_manila': O + 'manila_carpet', 'l0_escape': 'minecraft:water_bucket',
          'bestiary': 'minecraft:writable_book', 'observer': 'minecraft:ender_eye', 'req_start': 'minecraft:writable_book',
          'find_poolrooms': O + 'pool_tile', 'find_maze': O + 'maze_wallpaper', 'find_hotel': O + 'hotel_carpet',
-         'find_industrial': O + 'industrial_wall', 'find_neighbourhood': 'minecraft:oak_door', 'find_level_fun': O + 'balloon_red', 'find_mall': O + 'mall_escalator'}
+         'find_industrial': O + 'industrial_wall', 'find_neighbourhood': 'minecraft:oak_door', 'find_level_fun': O + 'balloon_red', 'find_mall': O + 'mall_escalator', 'find_lights_out': O + 'lights_out_sign'}
 
 
 def how(key):

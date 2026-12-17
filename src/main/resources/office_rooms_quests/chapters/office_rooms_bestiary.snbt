@@ -2,9 +2,9 @@
 	images: [
 		{
 			x: 5.0d
-			y: 3.75d
-			width: 18.67d
-			height: 10.5d
+			y: 4.5d
+			width: 21.33d
+			height: 12.0d
 			rotation: 0.0d
 			image: "office_rooms:textures/gui/quests/atrium_3.png"
 			color: 16777215
@@ -408,6 +408,41 @@
 			]
 			x: 8.0d
 			y: 4.5d
+		}
+		{
+			id: "5F6F487F999D7467"
+			title: "The Skinstealer"
+			subtitle: "Kill one"
+			description: [
+				"Someone waves at you from the end of the corridor. Do not wave back. Do not let it come close."
+				""
+				"&6How: &rKill it yourself (where it lives is in the description)."
+			]
+			dependencies: [
+				"7B02A88CFB7C1FF4"
+			]
+			tasks: [
+				{
+					id: "51ED5C33FB9C03C7"
+					type: "kill"
+					entity: "office_rooms:skinstealer"
+					value: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "5C2583F05D599AAD"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "7DE31272A7EE1CA6"
+					type: "random"
+					table_id: 4103091957774285532L
+				}
+			]
+			x: 2.0d
+			y: 7.5d
 		}
 		{
 			id: "5A8A08649AA9203B"

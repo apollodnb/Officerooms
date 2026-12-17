@@ -126,6 +126,25 @@ public final class OfficeRoomsCommands {
                             say(ctx.getSource(), "Office Rooms mob spawns " + (on ? "on" : "off"));
                             return 1;
                         })))
+                .then(Commands.literal("lightsout")                 // 0.45.0: Lights Out test commands
+                        .then(Commands.literal("status").executes(ctx -> {
+                            var l = ctx.getSource().getServer().getLevel(de.officerooms.dimension.OfficeRoomsDimension.LEVEL_KEY);
+                            say(ctx.getSource(), "Lights Out: " + de.officerooms.megastructure.LightsOutEvents.phase() + ", next in "
+                                    + (l == null ? 0 : de.officerooms.megastructure.LightsOutEvents.secondsLeft(l)) + " s");
+                            return 1;
+                        }))
+                        .then(Commands.argument("phase", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.List.of("go", "wait", "stop"), b))
+                                .executes(ctx -> {
+                                    var l = ctx.getSource().getServer().getLevel(de.officerooms.dimension.OfficeRoomsDimension.LEVEL_KEY);
+                                    String ph = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "phase").toUpperCase(java.util.Locale.ROOT);
+                                    if (l == null || !java.util.List.of("GO", "WAIT", "STOP").contains(ph)) {
+                                        return fail(ctx.getSource(), "Use go, wait or stop.");
+                                    }
+                                    de.officerooms.megastructure.LightsOutEvents.force(l, de.officerooms.megastructure.LightsOutEvents.Phase.valueOf(ph));
+                                    say(ctx.getSource(), "Lights Out: " + ph);
+                                    return 1;
+                                })))
                 .then(Commands.literal("blackout")
                         .then(Commands.literal("status").executes(ctx -> {
                             var bd = de.officerooms.hazard.BlackoutEvents.data(ctx.getSource().getServer());
@@ -214,7 +233,7 @@ public final class OfficeRoomsCommands {
                         .then(Commands.argument("type", com.mojang.brigadier.arguments.StringArgumentType.word())
                                 .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                                         java.util.stream.Stream.concat(java.util.Arrays.stream(de.officerooms.furnish.RoomType.values()).map(t -> t.id),
-                                                java.util.stream.Stream.concat(java.util.stream.Stream.of("poolrooms", "poolrooms_maze", "neighbourhood", "maze", "maze_vault", "hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "hideout", "elevator", "secure_storage",
+                                                java.util.stream.Stream.concat(java.util.stream.Stream.of("poolrooms", "poolrooms_maze", "neighbourhood", "maze", "maze_vault", "hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "lights_out", "hideout", "elevator", "secure_storage",
                                                         "fuse_box", "hazard_zone", "outpost", "shrine", "ship"), java.util.Arrays.stream(HIDEOUT_IDS))), b))
                                 .executes(ctx -> gotoType(ctx, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "type")))))
                 .then(Commands.literal("ship")                       // 0.42.0: SS Fun =)
@@ -577,7 +596,7 @@ public final class OfficeRoomsCommands {
             say(src, "Room type poolrooms at " + tx + " " + ty + " " + tz + (maze ? " (maze entrance)" : ""));
             return 1;
         }
-        if (java.util.List.of("hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "hideout", "elevator", "secure_storage").contains(typeId) || hideoutFilter(typeId) >= 0) {
+        if (java.util.List.of("hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "lights_out", "hideout", "elevator", "secure_storage").contains(typeId) || hideoutFilter(typeId) >= 0) {
             BlockPos from = player.level() == level ? player.blockPosition() : BlockPos.ZERO;
             java.util.List<Hit> hits = new java.util.ArrayList<>();
             megaHits(p, typeId, from, 30, hits);
@@ -717,7 +736,7 @@ public final class OfficeRoomsCommands {
     // --- 0.8.4: /officerooms locate <type|all> - list coordinates without teleporting -------------
 
     private static final java.util.List<String> LOCATE_TYPES = java.util.List.of("all", "poolrooms", "neighbourhood", "maze",
-            "maze_vault", "hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "elevator", "secure_storage", "hideout", "villager_outpost", "lush_cave", "water_office", "sculk_office", "abandoned_camp", "oasis", "exit_room",
+            "maze_vault", "hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "lights_out", "elevator", "secure_storage", "hideout", "villager_outpost", "lush_cave", "water_office", "sculk_office", "abandoned_camp", "oasis", "exit_room",
             "maintenance_room", "supply_closet", "forgotten_break_room", "security_office", "research_lab", "concealed_room",
             "cold_storage", "last_meeting", "mail_room", "rain_room", "canteen", "arcade", "departure_gate", "outpost", "shrine", "ship");
 
@@ -808,7 +827,7 @@ public final class OfficeRoomsCommands {
         for (String t : types) {
             java.util.List<Hit> hits = new java.util.ArrayList<>();
             boolean mega = t.equals("poolrooms") || t.equals("neighbourhood") || t.equals("maze") || t.equals("maze_vault")
-                    || t.equals("hotel") || t.equals("hotel_vault") || t.equals("industrial") || t.equals("level_fun") || t.equals("cinema") || t.equals("mall")
+                    || t.equals("hotel") || t.equals("hotel_vault") || t.equals("industrial") || t.equals("level_fun") || t.equals("cinema") || t.equals("mall") || t.equals("lights_out")
                     || t.equals("elevator") || t.equals("secure_storage") || t.equals("hideout") || hideoutFilter(t) >= 0;
             if (mega) {
                 megaHits(p, t, from, all ? 12 : 30, hits);
@@ -897,6 +916,17 @@ public final class OfficeRoomsCommands {
                         y = site.yBase + de.officerooms.megastructure.Poolrooms.FLOOR + 1;
                         st = site.s0;
                         what = "Poolrooms";
+                    }
+                    case "lights_out" -> {
+                        de.officerooms.megastructure.LightsOut.Site site = p.lightsOut.site(rx, rz);
+                        if (site == null) {
+                            continue;
+                        }
+                        x = bx + 80;
+                        z = bz + 5;
+                        y = site.yBase + 1;
+                        st = site.s0;
+                        what = "Lights Out";
                     }
                     case "mall" -> {
                         de.officerooms.megastructure.Mall.Site site = p.mall.site(rx, rz);
