@@ -16,7 +16,7 @@ import de.officerooms.room.Room;
 public final class Megastructures {
 
     public enum Kind {
-        NONE, POOLROOMS, NEIGHBOURHOOD, MAZE, HOTEL, INDUSTRIAL, LEVEL_FUN, CINEMA, MALL
+        NONE, POOLROOMS, NEIGHBOURHOOD, MAZE, HOTEL, INDUSTRIAL, LEVEL_FUN, CINEMA, MALL, LIGHTS_OUT
     }
 
     private Megastructures() {
@@ -52,6 +52,9 @@ public final class Megastructures {
         }
         if (u < 7 * c && p.cfg.v3()) {
             return Kind.MALL;                 // 0.43.0, worlds from 0.43.0 on
+        }
+        if (u < 8 * c && p.cfg.v4()) {
+            return Kind.LIGHTS_OUT;           // 0.45.0, worlds from 0.45.0 on
         }
         return Kind.NONE;
     }
@@ -95,6 +98,10 @@ public final class Megastructures {
             case MALL -> {
                 var s = p.mall.site(rx, rz);
                 return s == null ? null : new int[]{bx + 80, s.yBase + 1, bz + 100};
+            }
+            case LIGHTS_OUT -> {
+                var s = p.lightsOut.site(rx, rz);
+                return s == null ? null : new int[]{bx + 80, s.yBase + 1, bz + 5};
             }
             default -> {
                 return null;

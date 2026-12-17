@@ -2,9 +2,9 @@
 	images: [
 		{
 			x: 4.0d
-			y: 4.5d
-			width: 37.33d
-			height: 21.0d
+			y: 5.25d
+			width: 40.0d
+			height: 22.5d
 			rotation: 0.0d
 			image: "office_rooms:textures/gui/quests/atrium_2.png"
 			color: 16777215
@@ -31,7 +31,7 @@
 			subtitle: "Megastructures"
 			description: [
 				"Between the endless offices lie whole structures that do not belong there."
-				"Each one keeps an artifact. The Underside Key needs all eight, and one more from the sea."
+				"Each one keeps an artifact. The Underside Key needs all nine, and one more from the sea."
 				""
 				"&6How: &rCarry a Level 1 Access Card."
 			]
@@ -656,6 +656,80 @@
 			y: 10.5d
 		}
 		{
+			id: "5568492585D33293"
+			title: "Lights Out"
+			subtitle: "Stop means lights out"
+			description: [
+				"A pitch-black industrial yard behind a fence. Loudspeakers call GO, WAIT and STOP. At STOP every lamp goes out and the Flayed come out. Read the sign at the gate. Only in worlds made with 0.45.0 or newer."
+				""
+				"&6How: &rExplore the Office Rooms: megastructures fill whole regions on certain storeys. Walking into one counts."
+			]
+			dependencies: [
+				"68F15C46402017C3"
+			]
+			shape: "circle"
+			icon: "office_rooms:lights_out_sign"
+			tasks: [
+				{
+					id: "2175B545D9656127"
+					type: "advancement"
+					advancement: "office_rooms:milestones/discover_lights_out"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "6FA3AD087861E7C4"
+					type: "random"
+					table_id: 4103091957774285532L
+				}
+				{
+					id: "78E278373084E881"
+					type: "xp"
+					xp: 150
+				}
+			]
+			x: 2.5d
+			y: 12.0d
+		}
+		{
+			id: "7411DAF7AF6995AF"
+			title: "Main Breaker Handle"
+			subtitle: "Artifact"
+			description: [
+				"In the wages office of the shift building in the middle of the yard: behind a level 2 security door, together with a level 3 access card."
+				""
+				"&8Needed for the Underside Key."
+				""
+				"&6How: &rIn the structure's vault or special chest (see the description)."
+			]
+			dependencies: [
+				"5568492585D33293"
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "18DB36120342FE95"
+					type: "item"
+					item: "office_rooms:main_breaker_handle"
+				}
+			]
+			rewards: [
+				{
+					id: "30B7AC92B10CA389"
+					type: "item"
+					item: "office_rooms:research_file"
+				}
+				{
+					id: "44A8727D1EA1A6D3"
+					type: "xp"
+					xp: 300
+				}
+			]
+			x: 4.5d
+			y: 12.0d
+		}
+		{
 			id: "5A951547E18A999E"
 			title: "Level 2 Access Card"
 			subtitle: "Deeper doors"
@@ -864,6 +938,44 @@
 			]
 			x: 6.5d
 			y: 12.0d
+		}
+		{
+			id: "04532808773DA7D9"
+			title: "Nobody Moves"
+			subtitle: "Lights Out"
+			description: [
+				"Stay in the yard of Lights Out through a whole STOP without being found: do not move, hold nothing that shines, stay away from lights."
+				""
+				"&6How: &rDuring a STOP, stand still inside the fence of Lights Out (not on the covered walkway) until GO."
+			]
+			dependencies: [
+				"5568492585D33293"
+			]
+			optional: true
+			icon: "office_rooms:lights_out_floodlight"
+			tasks: [
+				{
+					id: "22029C4C1B2E2F5D"
+					type: "advancement"
+					advancement: "office_rooms:milestones/lights_out_survived"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "45A926F9B4BDD356"
+					type: "item"
+					item: "office_rooms:office_coin"
+					count: 6
+				}
+				{
+					id: "3194C851D3FBB62B"
+					type: "xp"
+					xp: 200
+				}
+			]
+			x: 6.5d
+			y: 13.5d
 		}
 		{
 			id: "1CF3922AD9A36E5C"

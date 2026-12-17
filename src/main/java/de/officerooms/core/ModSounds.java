@@ -18,6 +18,16 @@ public final class ModSounds {
     /** 0.30.1: the full recordings, looped on the client while a Flayed / Hound hunts. */
     public static final DeferredHolder<SoundEvent, SoundEvent> FLAYED_HUNT_LOOP = reg("entity.flayed.hunt_loop");
     public static final DeferredHolder<SoundEvent, SoundEvent> HOUND_HUNT_LOOP = reg("entity.hound.hunt_loop");
+    // 0.45.0: the Skinstealer and the Lights Out loudspeakers
+    public static final DeferredHolder<SoundEvent, SoundEvent> SKINSTEALER_HUNT_LOOP = reg("entity.skinstealer.hunt_loop");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SKINSTEALER_REVEAL = reg("entity.skinstealer.reveal");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SKINSTEALER_AMBIENT = reg("entity.skinstealer.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SKINSTEALER_HURT = reg("entity.skinstealer.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SKINSTEALER_DEATH = reg("entity.skinstealer.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIGHTS_OUT_GO = reg("ambient.lights_out.go");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIGHTS_OUT_WAIT = reg("ambient.lights_out.wait");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIGHTS_OUT_STOP = reg("ambient.lights_out.stop");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIGHTS_OUT_SWITCH = reg("ambient.lights_out.switch");
     /** 0.31.0: the projector still rattling in an empty auditorium. */
     public static final DeferredHolder<SoundEvent, SoundEvent> CINEMA_PROJECTOR = reg("block.cinema.projector");
     /** 0.43.0: the Dead Mall. */

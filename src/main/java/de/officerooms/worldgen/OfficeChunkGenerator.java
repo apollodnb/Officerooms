@@ -200,6 +200,7 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
             levelFun(sampler, chunk, sections, bx, bz);
             cinema(sampler, chunk, sections, bx, bz);
             mall(sampler, chunk, sections, bx, bz);
+            lightsOut(sampler, chunk, sections, bx, bz);
         } finally {
             for (LevelChunkSection s : sections) {
                 s.release();
@@ -726,6 +727,60 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
                     BlockState st = ps[part.ordinal()];
                     if (part == de.officerooms.megastructure.Mall.Part.RAIL) {
                         st = mallRails[mallRail(lx, lz)];
+                    }
+                    sections[chunk.getSectionIndex(y)].setBlockState(dx, y & 15, dz, st, false);
+                }
+            }
+        }
+    }
+
+    // --- 0.45.0: Lights Out -------------------------------------------------------------------------------------------
+
+    private static BlockState[] loStates;
+    private static BlockState loFenceX;
+    private static BlockState loFenceZ;
+
+    private void lightsOut(BlockSampler sampler, ChunkAccess chunk, LevelChunkSection[] sections, int bx, int bz) {
+        OfficePlanner p = sampler.planner();
+        int rx = p.regionOf(bx);
+        int rz = p.regionOf(bz);
+        de.officerooms.megastructure.LightsOut.Site site = p.lightsOut.site(rx, rz);
+        if (site == null) {
+            return;
+        }
+        BlockState[] ps = loStates;
+        if (ps == null) {
+            de.officerooms.megastructure.LightsOut.Part[] parts = de.officerooms.megastructure.LightsOut.Part.values();
+            ps = new BlockState[parts.length];
+            for (de.officerooms.megastructure.LightsOut.Part part : parts) {
+                ps[part.ordinal()] = de.officerooms.megastructure.LightsOutBlocks.state(part);
+            }
+            loFenceX = de.officerooms.megastructure.LightsOutBlocks.fence(true);
+            loFenceZ = de.officerooms.megastructure.LightsOutBlocks.fence(false);
+            loStates = ps;
+        }
+        int baseX = rx * p.regionBlocks;
+        int baseZ = rz * p.regionBlocks;
+        for (int dx = 0; dx < 16; dx++) {
+            for (int dz = 0; dz < 16; dz++) {
+                int lx = bx + dx - baseX;
+                int lz = bz + dz - baseZ;
+                if (lx == 0 || lz == 0) {
+                    continue;
+                }
+                int side = site.ringSide(lx, lz);
+                int mx = lx <= 80 ? lx : 160 - lx;
+                int mz = lz <= 80 ? lz : 160 - lz;
+                for (int off = 0; off < de.officerooms.megastructure.LightsOut.H; off++) {
+                    int y = site.yBase + off;
+                    boolean door = side >= 0 && off >= 1 && off <= 3 && wallDoor(sampler, p, side, baseX, baseZ, bx + dx, y, bz + dz);
+                    de.officerooms.megastructure.LightsOut.Part part = site.part(lx, off, lz, door);
+                    if (part == de.officerooms.megastructure.LightsOut.Part.OFFICE) {
+                        continue;
+                    }
+                    BlockState st = ps[part.ordinal()];
+                    if (part == de.officerooms.megastructure.LightsOut.Part.FENCE) {
+                        st = mx <= mz ? loFenceZ : loFenceX;               // the fence runs along the side it is on
                     }
                     sections[chunk.getSectionIndex(y)].setBlockState(dx, y & 15, dz, st, false);
                 }

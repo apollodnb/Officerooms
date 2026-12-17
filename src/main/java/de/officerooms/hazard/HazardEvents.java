@@ -217,7 +217,7 @@ public final class HazardEvents {
         return false;
     }
 
-    private static final String[] NAMES = {"", "Poolrooms", "Neighbourhood", "The Maze", "Abandoned Hotel", "Industrial Complex", "Level Fun", "Abandoned Cinema", "Dead Mall"};
+    private static final String[] NAMES = {"", "Poolrooms", "Neighbourhood", "The Maze", "Abandoned Hotel", "Industrial Complex", "Level Fun", "Abandoned Cinema", "Dead Mall", "Lights Out"};
 
     /** {s0, storeys, kind ordinal} of the megastructure in a region, or null. */
     static int[] band(OfficePlanner p, int rx, int rz) {
@@ -280,6 +280,14 @@ public final class HazardEvents {
                 }
                 s0 = s.s0;
                 n = de.officerooms.megastructure.Mall.STOREYS;
+            }
+            case LIGHTS_OUT -> {
+                var s = p.lightsOut.site(rx, rz);
+                if (s == null) {
+                    return null;
+                }
+                s0 = s.s0;
+                n = de.officerooms.megastructure.LightsOut.STOREYS;
             }
             case LEVEL_FUN -> {
                 var s = p.fun.site(rx, rz);

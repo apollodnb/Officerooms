@@ -1,0 +1,18 @@
+{
+ "replace": false,
+ "values": [
+  "office_rooms:glowstick",
+  "office_rooms:emergency_flare",
+  "office_rooms:industrial_flashlight",
+  "minecraft:lava_bucket",
+  "minecraft:glow_berries",
+  "minecraft:glowstone_dust",
+  "minecraft:blaze_rod",
+  "minecraft:blaze_powder",
+  "minecraft:fire_charge",
+  "minecraft:flint_and_steel",
+  "minecraft:spectral_arrow",
+  "minecraft:glow_ink_sac",
+  "minecraft:magma_cream"
+ ]
+}

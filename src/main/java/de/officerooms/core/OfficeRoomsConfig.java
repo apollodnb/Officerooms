@@ -128,6 +128,16 @@ public final class OfficeRoomsConfig {
     public static final ModConfigSpec.IntValue FLAYED_FALTER_SECONDS;
     public static final ModConfigSpec.DoubleValue FLAYED_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue HOUND_SPAWN_CHANCE;
+    // 0.45.0: the Skinstealer and Lights Out
+    public static final ModConfigSpec.DoubleValue SKINSTEALER_DAMAGE;
+    public static final ModConfigSpec.DoubleValue SKINSTEALER_REVEAL_DISTANCE;
+    public static final ModConfigSpec.IntValue SKINSTEALER_ROOMS_PER_MOB;
+    public static final ModConfigSpec.DoubleValue SKINSTEALER_SPAWN_CHANCE;
+    public static final ModConfigSpec.IntValue LIGHTS_OUT_GO_MIN;
+    public static final ModConfigSpec.IntValue LIGHTS_OUT_GO_MAX;
+    public static final ModConfigSpec.IntValue LIGHTS_OUT_WAIT;
+    public static final ModConfigSpec.IntValue LIGHTS_OUT_STOP;
+    public static final ModConfigSpec.IntValue LIGHTS_OUT_FLAYED;
     public static final ModConfigSpec.DoubleValue SMILER_SPAWN_CHANCE;
 
     /** Qualitätsstufen der Loot-Tabellen (Reihenfolge der Werte in {@code [loot]}). */
@@ -381,6 +391,21 @@ public final class OfficeRoomsConfig {
         HOUND_ROOMS_PER_MOB = b.comment("On average one Hound per this many rooms near a player (whole dimension)").defineInRange("roomsPerMob", 45, 1, 100000);
         HOUND_MAX_NEAR_PLAYER = b.comment("At most this many Hounds near one player").defineInRange("maxNearPlayer", 2, 0, 16);
         HOUND_SPAWN_CHANCE = b.comment("Chance per spawn check (every 3 seconds, per player) that a Hound may appear. 0.2 = roughly every 15 seconds while below the limit").defineInRange("spawnChance", 0.2, 0.0, 1.0);
+        b.pop();
+
+        b.comment("0.45.0: The Skinstealer. Looks like another player from afar, waves and walks over. Up close it sheds the skin. Health = the Hound's.").push("skinstealer");
+        SKINSTEALER_DAMAGE = b.defineInRange("damage", 16.0, 0.0, 4096.0);
+        SKINSTEALER_REVEAL_DISTANCE = b.comment("It drops the disguise when a player is this close (or hits it)").defineInRange("revealDistance", 6.0, 1.0, 64.0);
+        SKINSTEALER_ROOMS_PER_MOB = b.comment("On average one Skinstealer per this many rooms near a player (normal Office Rooms only, at most one per player)").defineInRange("roomsPerMob", 120, 1, 100000);
+        SKINSTEALER_SPAWN_CHANCE = b.comment("Chance per spawn check (every 3 seconds, per player) that a Skinstealer may appear. 0.02 = roughly every 2.5 minutes while below the limit").defineInRange("spawnChance", 0.02, 0.0, 1.0);
+        b.pop();
+
+        b.comment("0.45.0: Lights Out. The loudspeakers cycle GO, WAIT and STOP. At STOP the yard goes dark and the Flayed come out for anyone who moves or holds a light.").push("lights_out");
+        LIGHTS_OUT_GO_MIN = b.comment("Shortest GO phase in seconds").defineInRange("goSecondsMin", 45, 5, 3600);
+        LIGHTS_OUT_GO_MAX = b.comment("Longest GO phase in seconds").defineInRange("goSecondsMax", 75, 5, 3600);
+        LIGHTS_OUT_WAIT = b.comment("WAIT phase (the warning) in seconds").defineInRange("waitSeconds", 6, 1, 600);
+        LIGHTS_OUT_STOP = b.comment("STOP phase (lights out) in seconds").defineInRange("stopSeconds", 20, 3, 600);
+        LIGHTS_OUT_FLAYED = b.comment("Flayed that come out per Lights Out yard at STOP").defineInRange("flayedPerStop", 3, 0, 16);
         b.pop();
 
         b.comment("The Smiler: stalks in the dark, kills on touch, vanishes when you hold a torch up to it.").push("smiler");
