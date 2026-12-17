@@ -175,6 +175,7 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
         int bx = chunk.getPos().getMinBlockX();
         int bz = chunk.getPos().getMinBlockZ();
         LevelChunkSection[] sections = chunk.getSections();
+        boolean zones = sampler.planner().cfg.v5();
         for (LevelChunkSection s : sections) {
             s.acquire();
         }
@@ -188,7 +189,11 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
                             continue;
                         }
                         int y = minY + i;
-                        sections[chunk.getSectionIndex(y)].setBlockState(dx, y & 15, dz, st[k], false);
+                        BlockState bs = st[k];
+                        if (k == BlockKind.CARPET && zones) {               // 0.46.0: department carpet colours
+                            bs = de.officerooms.block.RoomKit.carpet(de.officerooms.room.Zones.colour(sampler.planner(), bx + dx, y, bz + dz));
+                        }
+                        sections[chunk.getSectionIndex(y)].setBlockState(dx, y & 15, dz, bs, false);
                     }
                 }
             }

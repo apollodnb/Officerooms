@@ -110,7 +110,7 @@ public final class HomeBlocks {
 
     // --- states -----------------------------------------------------------------------------------------------------
 
-    static BlockState p(RegistryObject<Block> b, Direction f, int part) {
+    public static BlockState p(RegistryObject<Block> b, Direction f, int part) {
         return b.get().defaultBlockState().setValue(DecorBlock.FACING, f).setValue(OfficeFurniture.Piece.PART, part);
     }
 

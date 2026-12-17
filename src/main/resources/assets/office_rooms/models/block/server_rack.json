@@ -2,7 +2,7 @@
  "parent": "minecraft:block/block",
  "textures": {
   "c": "office_rooms:block/equip_casing",
-  "r": "office_rooms:block/rack_front",
+  "r": "office_rooms:block/server_rack_front",
   "particle": "office_rooms:block/equip_casing"
  },
  "elements": [

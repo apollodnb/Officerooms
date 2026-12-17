@@ -29,7 +29,13 @@ public enum RoomType {
     RAIN_ROOM("rain_room"),
     CANTEEN("canteen"),
     ARCADE("arcade"),
-    DEPARTURE_GATE("departure_gate");
+    DEPARTURE_GATE("departure_gate"),
+    LECTURE_HALL("lecture_hall"),
+    PRESENTATION_HALL("presentation_hall"),
+    LAB("lab"),
+    MEETING_SUITE("meeting_suite"),
+    LOBBY("lobby"),
+    SERVER_HALL("server_hall");
 
     public final String id;
 
@@ -54,6 +60,12 @@ public enum RoomType {
             case CANTEEN -> CANTEEN;
             case ARCADE -> ARCADE;
             case DEPARTURE_GATE -> DEPARTURE_GATE;
+            case LECTURE_HALL -> LECTURE_HALL;
+            case PRESENTATION_HALL -> PRESENTATION_HALL;
+            case LAB -> LAB;
+            case MEETING_SUITE -> MEETING_SUITE;
+            case LOBBY -> LOBBY;
+            case SERVER_HALL -> SERVER_HALL;
             default -> EMPTY;
         };
     }

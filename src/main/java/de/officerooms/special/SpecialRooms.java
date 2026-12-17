@@ -113,7 +113,39 @@ public final class SpecialRooms {
                 return SpecialType.DEPARTURE_GATE;
             }
         }
+        // 0.46.0: new room types (content version 5), own hash stream, about a third of the remaining rooms
+        if (p.cfg.v5() && !darkStorey(p, r.bottom) && r.cells >= 6) {
+            double v = Hashing.unit(Hashing.hash(p.seed, rx, rz, 0x5EE, r.index));
+            if (v < NEW_ROOMS) {
+                return newRoom(r, Hashing.unit(Hashing.hash(p.seed, rx, rz, 0x5EF, r.index)));
+            }
+        }
         return SpecialType.NONE;
+    }
+
+    /** 0.46.0: share of ordinary rooms that become one of the new room types. */
+    public static double NEW_ROOMS = 0.33;
+
+    static SpecialType newRoom(Room r, double v) {
+        SpecialType[] t = {SpecialType.LECTURE_HALL, SpecialType.PRESENTATION_HALL, SpecialType.LAB, SpecialType.MEETING_SUITE,
+                SpecialType.LOBBY, SpecialType.SERVER_HALL};
+        int[] w = {r.cells >= 20 && r.clear >= 6 ? 4 : 0, r.cells >= 14 ? 2 : 0, r.cells <= 30 ? 3 : 0, r.cells <= 36 ? 4 : 0,
+                r.cells >= 8 ? 3 : 0, r.cells >= 10 ? 2 : 0};
+        int total = 0;
+        for (int x : w) {
+            total += x;
+        }
+        if (total == 0) {
+            return SpecialType.MEETING_SUITE;
+        }
+        int k = (int) (v * total);
+        for (int i = 0; i < t.length; i++) {
+            k -= w[i];
+            if (k < 0) {
+                return t[i];
+            }
+        }
+        return SpecialType.MEETING_SUITE;
     }
 
     /** 0.42.0: chance per suitable room for a departure gate to the SS Fun =) (config: [ss_fun] gateChance). */

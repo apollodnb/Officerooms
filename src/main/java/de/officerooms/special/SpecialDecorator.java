@@ -155,7 +155,8 @@ public final class SpecialDecorator {
             List<int[]> out = new ArrayList<>();
             for (Room r : l.rooms) {
                 SpecialType st = SpecialRooms.of(p, rx, rz, r);
-                if (st == SpecialType.NONE || st.isMegastructure()) {
+                boolean hump = humpCorridor(rx, rz, r);
+                if (!hump && (st == SpecialType.NONE || st.isMegastructure())) {
                     continue;
                 }
                 int[] b = l.bounds(r, r.bottom);
@@ -165,6 +166,12 @@ public final class SpecialDecorator {
             }
             return out;
         });
+    }
+
+    /** 0.46.0: some corridors of new worlds rise over a hump and come down again (content version 5). */
+    public boolean humpCorridor(int rx, int rz, Room r) {
+        return p.cfg.v5() && r.kind == Room.Kind.CORRIDOR && !r.sealed && r.cells >= 3 && !SpecialRooms.darkStorey(p, r.bottom)
+                && !SpecialRooms.of(p, rx, rz, r).isMegastructure() && Hashing.unit(Hashing.hash(p.seed, rx, rz, 0x4A3, r.index)) < 0.4;
     }
 
     public Plan plan(int rx, int rz, Room r) {
@@ -181,11 +188,14 @@ public final class SpecialDecorator {
             m.set(op.x(), op.y(), op.z());
             BlockState cur = level.getBlockState(m);
             BlockState st = op.state();
+            if (st == null) {
+                continue;
+            }
             if (st.is(Blocks.WATER) && cur.getBlock() instanceof CeilingLightBlock) {
                 level.setBlock(m, cur.setValue(CeilingLightBlock.WATERLOGGED, true), 2);
                 continue;
             }
-            if (op.onlyFree() && !(cur.isAir() || cur.is(Blocks.GRAY_CARPET))) {
+            if (op.onlyFree() && !(cur.isAir() || de.officerooms.block.RoomKit.isOfficeCarpet(cur))) {
                 continue;
             }
             if (op.extra() instanceof OcPlace oc && placeOfficeCraft(level, m, oc)) {
@@ -216,7 +226,7 @@ public final class SpecialDecorator {
                 return false;
             }
             BlockState here = level.getBlockState(pos.offset(c));
-            if (!(here.isAir() || here.is(Blocks.GRAY_CARPET) || here.canBeReplaced())) {
+            if (!(here.isAir() || de.officerooms.block.RoomKit.isOfficeCarpet(here) || here.canBeReplaced())) {
                 return false;
             }
         }
@@ -407,6 +417,10 @@ public final class SpecialDecorator {
         }
 
         Plan build() {
+            if (r.kind == Room.Kind.CORRIDOR) {
+                corridorHump();
+                return new Plan(type, List.copyOf(ops), List.copyOf(spawns));
+            }
             switch (type) {
                 case WATER_OFFICE -> water();
                 case SCULK_OFFICE -> sculk();
@@ -422,6 +436,12 @@ public final class SpecialDecorator {
                 case CANTEEN -> canteen();
                 case ARCADE -> arcade();
                 case DEPARTURE_GATE -> gate();
+                case LECTURE_HALL -> lectureHall();
+                case PRESENTATION_HALL -> presentationHall();
+                case LAB -> lab();
+                case MEETING_SUITE -> meetingSuite();
+                case LOBBY -> lobby();
+                case SERVER_HALL -> serverHall();
                 default -> {
                 }
             }
@@ -642,6 +662,551 @@ public final class SpecialDecorator {
                     break;
                 }
             }
+        }
+
+
+        // --- 0.46.0: new room types ----------------------------------------------------------------------------------
+
+        /** Largest free rectangle {x0, z0, x1, z1} (inclusive) of interior tiles without door fronts, sides >= min, or null. */
+        int[] rect(int min) {
+            int w = g.gw(), d = g.gd();
+            int[] sum = new int[(w + 1) * (d + 1)];
+            for (int z = 0; z < d; z++) {
+                for (int x = 0; x < w; x++) {
+                    int ok = g.in(x, z) && !g.keep(x, z) && free(x, z) ? 1 : 0;
+                    sum[(z + 1) * (w + 1) + x + 1] = ok + sum[z * (w + 1) + x + 1] + sum[(z + 1) * (w + 1) + x] - sum[z * (w + 1) + x];
+                }
+            }
+            int[] best = null;
+            int bestA = 0;
+            for (int z0 = 0; z0 < d; z0++) {
+                for (int x0 = 0; x0 < w; x0++) {
+                    for (int z1 = z0 + min - 1; z1 < d; z1++) {
+                        for (int x1 = x0 + min - 1; x1 < w; x1++) {
+                            int a = (x1 - x0 + 1) * (z1 - z0 + 1);
+                            if (a <= bestA) {
+                                continue;
+                            }
+                            int s = sum[(z1 + 1) * (w + 1) + x1 + 1] - sum[z0 * (w + 1) + x1 + 1] - sum[(z1 + 1) * (w + 1) + x0] + sum[z0 * (w + 1) + x0];
+                            if (s == a) {
+                                bestA = a;
+                                best = new int[]{x0, z0, x1, z1};
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            return best;
+        }
+
+        /** A rectangle seen from its front: tile (a across, b deep) -> grid tile; facing toward the front. */
+        final class Frame {
+            final int[] rc;
+            final boolean alongZ;
+            final boolean flip;
+            final int across;
+            final int depth;
+
+            Frame(int[] rc, boolean alongZ, boolean flip) {
+                this.rc = rc;
+                this.alongZ = alongZ;
+                this.flip = flip;
+                this.across = alongZ ? rc[2] - rc[0] + 1 : rc[3] - rc[1] + 1;
+                this.depth = alongZ ? rc[3] - rc[1] + 1 : rc[2] - rc[0] + 1;
+            }
+
+            int bx(int a, int b) {
+                return alongZ ? rc[0] + a : (flip ? rc[2] - b : rc[0] + b);
+            }
+
+            int bz(int a, int b) {
+                return alongZ ? (flip ? rc[3] - b : rc[1] + b) : rc[1] + a;
+            }
+
+            /** Direction that looks toward the front (b decreasing). */
+            Direction front() {
+                return alongZ ? (flip ? Direction.SOUTH : Direction.NORTH) : (flip ? Direction.EAST : Direction.WEST);
+            }
+
+            Direction back() {
+                return front().getOpposite();
+            }
+
+            void set(int a, int y, int b, BlockState st) {
+                setTile(bx(a, b), y, bz(a, b), st);
+            }
+
+            void claimAll() {
+                for (int b = 0; b < depth; b++) {
+                    for (int a = 0; a < across; a++) {
+                        block(bx(a, b), bz(a, b));
+                    }
+                }
+            }
+        }
+
+        /** The deeper axis of the rectangle runs from the front to the back; the front is the end that lies on a wall. */
+        Frame frame(int[] rc) {
+            int w = rc[2] - rc[0] + 1, d = rc[3] - rc[1] + 1;
+            Frame a = new Frame(rc, d >= w, false);
+            Frame b = new Frame(rc, d >= w, true);
+            int wa = frontWall(a), wb = frontWall(b);
+            if (wa == wb) {
+                return rng.nextDouble() < 0.5 ? a : b;
+            }
+            return wa > wb ? a : b;
+        }
+
+        /** How many tiles of the front row have a wall right in front of them. */
+        int frontWall(Frame f) {
+            int n = 0;
+            for (int a = 0; a < f.across; a++) {
+                if (!g.in(f.bx(a, -1), f.bz(a, -1))) {
+                    n++;
+                }
+            }
+            return n;
+        }
+
+        boolean wallAhead(Frame f, int a) {
+            return !g.in(f.bx(a, -1), f.bz(a, -1));
+        }
+
+        BlockState decor(String id, Direction f) {
+            return de.officerooms.block.RoomDecorBlocks.decor(id, f);
+        }
+
+        /**
+         * Lecture hall: raked seating, each row one block above the one in front, a stair aisle in the middle, a lectern
+         * and a screen at the front and, at the very top, a glass-walled security booth with the camera monitors.
+         */
+        void lectureHall() {
+            int[] rc = rect(5);
+            if (rc == null) {
+                meetingSuite();
+                return;
+            }
+            Frame f = frame(rc);
+            f.claimAll();
+            int clear = topY - floorY;
+            int booth = f.depth >= 12 ? 3 : 0;
+            int tiers = Math.min(clear - 3, (f.depth - 3 - booth) / 2);
+            if (tiers < 1) {
+                booth = 0;
+                tiers = Math.min(clear - 3, (f.depth - 3) / 2);
+            }
+            if (tiers < 1) {
+                presentationRows(f);
+                return;
+            }
+            int aisle = f.across / 2;
+            Direction front = f.front();
+            // the front: lectern, screen, a flipchart
+            f.set(aisle, floorY, 1, de.officerooms.block.RoomKit.f(de.officerooms.block.RoomKit.LECTERN, f.back()));
+            for (int a = Math.max(0, aisle - 1); a <= Math.min(f.across - 1, aisle + 1); a++) {
+                if (!wallAhead(f, a)) {
+                    continue;
+                }
+                f.set(a, floorY + 1, 0, decor("projection_screen", f.back()));
+                if (clear >= 4) {
+                    f.set(a, floorY + 2, 0, decor("projection_screen_top", f.back()));
+                }
+            }
+            if (f.across > 4) {
+                f.set(0, floorY, 0, decor("flipchart", f.back()));
+            }
+            int b = 3;
+            for (int t = 1; t <= tiers; t++) {
+                for (int row = 0; row < 2; row++, b++) {
+                    for (int a = 0; a < f.across; a++) {
+                        for (int y = 0; y < t; y++) {
+                            boolean stairCell = a == aisle && row == 0 && y == t - 1;
+                            f.set(a, floorY + y, b, stairCell ? de.officerooms.block.RoomKit.stairs(de.officerooms.block.RoomKit.RISER_STAIRS, f.back())
+                                    : de.officerooms.block.RoomKit.RISER.get().defaultBlockState());
+                        }
+                        if (row == 0 && a != aisle) {
+                            f.set(a, floorY + t, b, de.officerooms.block.RoomKit.p(de.officerooms.block.RoomKit.LECTURE_SEAT, front, (a & 1)));
+                        }
+                    }
+                }
+            }
+            if (booth == 0) {
+                return;
+            }
+            // the security booth on top: risers up to the top tier, glass front with a door gap at the aisle
+            int top = tiers;
+            int b0 = f.depth - booth;
+            for (int bb = b; bb < f.depth; bb++) {
+                for (int a = 0; a < f.across; a++) {
+                    for (int y = 0; y < top; y++) {
+                        f.set(a, floorY + y, bb, de.officerooms.block.RoomKit.RISER.get().defaultBlockState());
+                    }
+                }
+            }
+            for (int a = 0; a < f.across; a++) {
+                for (int y = 0; y < 2; y++) {
+                    if (a != aisle) {
+                        f.set(a, floorY + top + y, b0, de.officerooms.block.RoomKit.SECURITY_GLASS.get().defaultBlockState());
+                    }
+                }
+            }
+            for (int a = 0; a < f.across; a++) {
+                if (a == aisle) {
+                    continue;
+                }
+                f.set(a, floorY + top, f.depth - 1, de.officerooms.block.ModBlocks.CCTV_BANK.get().defaultBlockState().setValue(de.officerooms.block.DecorBlock.FACING, front));
+                if (clear - top >= 3) {
+                    f.set(a, floorY + top + 1, f.depth - 1, de.officerooms.block.ModBlocks.CCTV_BANK.get().defaultBlockState().setValue(de.officerooms.block.DecorBlock.FACING, front));
+                }
+            }
+            f.set(aisle + (aisle > 0 ? -1 : 1), floorY + top, f.depth - 2, decor("executive_chair", f.back()));
+            int ca = aisle + 1 < f.across ? aisle + 1 : aisle - 1;
+            loot(g.wx(f.bx(ca, f.depth - 2)), floorY + top, g.wz(f.bz(ca, f.depth - 2)), facing(Blocks.CHEST, front), "lecture_security");
+            if (f.across > 4) {
+                int na = aisle >= 2 ? aisle - 2 : aisle + 2;
+                Stories.Book book = HintNotes.ALL[(int) (Hashing.unit(Hashing.hash(p.seed, rx, rz, 0x4170, r.index)) * HintNotes.ALL.length)];
+                ops.add(new Op(g.wx(f.bx(na, f.depth - 2)), floorY + top, g.wz(f.bz(na, f.depth - 2)),
+                        facing(Blocks.LECTERN, f.back()).setValue(net.minecraft.world.level.block.LecternBlock.HAS_BOOK, true), false, null, book));
+            }
+        }
+
+        /** 0.46.0: the longest door-free straight run of a corridor gets a hump: steps up, a raised stretch, steps down. */
+        void corridorHump() {
+            int[] rc = rect(2);
+            if (rc == null) {
+                return;
+            }
+            Frame f = frame(rc);
+            if (f.across > 8 || f.depth < 7) {
+                return;
+            }
+            for (int b = 0; b < f.depth; b++) {                      // the hump must fill the whole width of the corridor
+                if (g.in(f.bx(-1, b), f.bz(-1, b)) || g.in(f.bx(f.across, b), f.bz(f.across, b))) {
+                    return;
+                }
+            }
+            int high = f.depth >= 14 && r.clear >= 6 ? 2 : r.clear >= 4 ? 1 : 0;
+            if (high == 0) {
+                return;
+            }
+            BlockState riser = de.officerooms.block.RoomKit.RISER.get().defaultBlockState();
+            BlockState up = de.officerooms.block.RoomKit.stairs(de.officerooms.block.RoomKit.RISER_STAIRS, f.back());
+            BlockState down = de.officerooms.block.RoomKit.stairs(de.officerooms.block.RoomKit.RISER_STAIRS, f.front());
+            int b0 = 2, b1 = f.depth - 3;
+            for (int a = 0; a < f.across; a++) {
+                for (int b = b0; b <= b1; b++) {
+                    int h = Math.min(high, Math.min(b - b0 + 1, b1 - b + 1));
+                    for (int y = 0; y < h; y++) {
+                        boolean top = y == h - 1;
+                        boolean rising = top && b - b0 + 1 <= high && b - b0 + 1 == h && h <= b1 - b;
+                        boolean falling = top && b1 - b + 1 <= high && b1 - b + 1 == h && h < b - b0 + 1;
+                        f.set(a, floorY + y, b, rising ? up : falling ? down : riser);
+                    }
+                }
+            }
+        }
+
+        /** 0.46.0: a lectern with one of the survivor hint notes on a free wall tile. */
+        void hintNote(double chance) {
+            if (rng.nextDouble() >= chance) {
+                return;
+            }
+            for (int[] w : shuffledWalls()) {
+                if (!claim(w)) {
+                    continue;
+                }
+                Stories.Book book = HintNotes.ALL[(int) (Hashing.unit(Hashing.hash(p.seed, rx, rz, 0x4170, r.index)) * HintNotes.ALL.length)];
+                ops.add(new Op(g.wx(w[0]), floorY, g.wz(w[1]),
+                        facing(Blocks.LECTERN, into(w[2])).setValue(net.minecraft.world.level.block.LecternBlock.HAS_BOOK, true), false, null, book));
+                return;
+            }
+        }
+
+        /** Rows of chairs facing the front (center aisle), used by the presentation hall and small lecture halls. */
+        void presentationRows(Frame f) {
+            int aisle = f.across / 2;
+            for (int b = 4; b < f.depth; b += 2) {
+                for (int a = 0; a < f.across; a++) {
+                    if (a != aisle && (f.across < 7 || (a != 0 && a != f.across - 1))) {
+                        f.set(a, floorY, b, decor("stacking_chair", f.front()));
+                    }
+                }
+            }
+        }
+
+        /** Presentation hall: a raised stage with steps, a lectern, a big screen, a projector and rows of chairs. */
+        void presentationHall() {
+            int[] rc = rect(5);
+            if (rc == null) {
+                meetingSuite();
+                return;
+            }
+            Frame f = frame(rc);
+            f.claimAll();
+            Direction toFront = f.front();
+            for (int a = 0; a < f.across; a++) {
+                for (int b = 0; b < 3; b++) {
+                    boolean step = b == 2 && (a == 0 || a == f.across - 1);
+                    f.set(a, floorY, b, step ? de.officerooms.block.RoomKit.stairs(de.officerooms.block.RoomKit.STAGE_STAIRS, toFront)
+                            : de.officerooms.block.RoomKit.STAGE.get().defaultBlockState());
+                }
+            }
+            int mid = f.across / 2;
+            int clear = topY - floorY;
+            for (int a = 1; a < f.across - 1; a++) {
+                if (!wallAhead(f, a)) {
+                    continue;
+                }
+                f.set(a, floorY + 1, 0, decor("projection_screen", f.back()));
+                if (clear >= 5) {
+                    f.set(a, floorY + 2, 0, decor("projection_screen_top", f.back()));
+                }
+            }
+            f.set(mid + (f.across > 4 ? 2 : 0), floorY + 1, 1, de.officerooms.block.RoomKit.f(de.officerooms.block.RoomKit.LECTERN, f.back()));
+            if (f.depth > 6) {
+                f.set(mid, topY - 1, f.depth / 2 + 1, decor("ceiling_projector", toFront));
+            }
+            presentationRows(f);
+        }
+
+        /** Lab: white floor, bench islands with sinks and glassware, fume hoods and cabinets along the walls, an eyewash. */
+        void lab() {
+            for (int[] t : tiles()) {
+                setTile(t[0], floorY - 1, t[1], de.officerooms.block.RoomKit.LAB_FLOOR.get().defaultBlockState());
+                setFree(g.wx(t[0]), floorY, g.wz(t[1]), Blocks.AIR.defaultBlockState());
+            }
+            wallPairs(1 + rng.nextInt(2), d -> de.officerooms.block.RoomKit.p(de.officerooms.block.RoomKit.FUME_HOOD, d, 0),
+                    d -> de.officerooms.block.RoomKit.p(de.officerooms.block.RoomKit.FUME_HOOD, d, 1));
+            wallPairs(2 + rng.nextInt(2), d -> de.officerooms.block.ModBlocks.LAB_CABINET.get().defaultBlockState().setValue(de.officerooms.block.DecorBlock.FACING, d), null);
+            List<int[]> wash = wallPairs(1, d -> de.officerooms.block.RoomKit.f(de.officerooms.block.RoomKit.EYEWASH, d), null);
+            int[] rc = rect(3);
+            if (rc != null) {
+                Frame f = frame(rc);
+                // bench islands two deep, aisles between
+                for (int b = 1; b + 1 < f.depth; b += 4) {
+                    for (int a = 1; a < f.across - 1; a++) {
+                        for (int row = 0; row < 2 && b + row < f.depth - 1; row++) {
+                            int bx = f.bx(a, b + row), bz = f.bz(a, b + row);
+                            if (!claim(new int[]{bx, bz})) {
+                                continue;
+                            }
+                            int part = rng.nextDouble() < 0.2 ? 1 : rng.nextDouble() < 0.35 ? 2 : 0;
+                            setTile(bx, floorY, bz, de.officerooms.block.RoomKit.p(de.officerooms.block.RoomKit.LAB_BENCH, row == 0 ? f.front() : f.back(), part));
+                            if (part == 0 && rng.nextDouble() < 0.3) {
+                                setTile(bx, floorY + 1, bz, rng.nextDouble() < 0.5
+                                        ? de.officerooms.block.ModBlocks.MICROSCOPE.get().defaultBlockState().setValue(de.officerooms.block.DecorBlock.FACING, f.front())
+                                        : de.officerooms.block.ModBlocks.SPECIMEN_JAR.get().defaultBlockState().setValue(de.officerooms.block.DecorBlock.FACING, f.front()));
+                            }
+                        }
+                    }
+                }
+            }
+            for (int[] w : shuffledWalls()) {
+                if (claim(w)) {
+                    loot(g.wx(w[0]), floorY, g.wz(w[1]), facing(Blocks.CHEST, into(w[2])), "lab");
+                    break;
+                }
+            }
+            hintNote(0.6);
+        }
+
+        /** A table of conference pieces along a line (part 1 has the leg), with chairs on both sides. */
+        void table(Frame f, int a0, int a1, int b, int y, BlockState chair, boolean twoSides) {
+            for (int a = a0; a <= a1; a++) {
+                int part = a == a0 || a == a1 ? 1 : 0;
+                f.set(a, y, b, de.officerooms.block.RoomKit.p(de.officerooms.block.OfficeFurniture.CONFERENCE_TABLE, f.front(), part));
+                if (chair != null) {
+                    f.set(a, y, b - 1, chair.setValue(de.officerooms.block.DecorBlock.FACING, f.back()));
+                    if (twoSides) {
+                        f.set(a, y, b + 1, chair.setValue(de.officerooms.block.DecorBlock.FACING, f.front()));
+                    }
+                }
+            }
+        }
+
+        /** Meeting rooms in three kinds: a boardroom on a raised floor, a glass box, or a huddle corner with sofas. */
+        void meetingSuite() {
+            hintNote(0.3);
+            int[] rc = rect(3);
+            if (rc == null) {
+                return;
+            }
+            Frame f = frame(rc);
+            f.claimAll();
+            double k = rng.nextDouble();
+            if (k < 0.4 && f.across >= 4 && f.depth >= 5) {
+                // boardroom: a platform one block up (steps on the long sides), a long table, executive chairs, a rug
+                for (int a = 0; a < f.across; a++) {
+                    for (int b = 0; b < f.depth; b++) {
+                        boolean edge = a == 0 || a == f.across - 1 || b == 0 || b == f.depth - 1;
+                        if (edge) {
+                            boolean step = (b == 0 || b == f.depth - 1) && a == f.across / 2;
+                            if (step) {
+                                f.set(a, floorY, b, de.officerooms.block.RoomKit.stairs(de.officerooms.block.RoomKit.RISER_STAIRS, b == 0 ? f.back() : f.front()));
+                            }
+                            continue;
+                        }
+                        f.set(a, floorY, b, de.officerooms.block.RoomKit.RISER.get().defaultBlockState());
+                    }
+                }
+                int mid = f.across / 2;
+                BlockState chair = decor("executive_chair", Direction.NORTH);
+                for (int b = 2; b < f.depth - 2; b++) {
+                    f.set(mid, floorY + 1, b, de.officerooms.block.RoomKit.p(de.officerooms.block.OfficeFurniture.CONFERENCE_TABLE, f.front(),
+                            b == 2 || b == f.depth - 3 ? 1 : 0));
+                    if (mid - 1 >= 1) {
+                        f.set(mid - 1, floorY + 1, b, chair.setValue(de.officerooms.block.DecorBlock.FACING, f.alongZ ? Direction.EAST : Direction.SOUTH));
+                    }
+                    if (mid + 1 <= f.across - 2) {
+                        f.set(mid + 1, floorY + 1, b, chair.setValue(de.officerooms.block.DecorBlock.FACING, f.alongZ ? Direction.WEST : Direction.NORTH));
+                    }
+                }
+                f.set(mid, floorY + 1, 1, decor("executive_chair", f.back()));
+                if (f.across > 4) {
+                    f.set(1, floorY + 1, 1, de.officerooms.megastructure.HomeBlocks.p(de.officerooms.megastructure.HomeBlocks.BOOKCASE, f.back(), 0));
+                }
+            } else if (k < 0.7 && f.across >= 5 && f.depth >= 5) {
+                // glass box: glass walls around a table, door gap at the front
+                int mid = f.across / 2;
+                for (int a = 0; a < f.across; a++) {
+                    for (int b = 0; b < f.depth; b++) {
+                        boolean edge = a == 0 || a == f.across - 1 || b == 0 || b == f.depth - 1;
+                        if (!edge || (b == 0 && a == mid)) {
+                            continue;
+                        }
+                        for (int y = 0; y < Math.min(3, topY - floorY); y++) {
+                            f.set(a, floorY + y, b, de.officerooms.block.RoomKit.SECURITY_GLASS.get().defaultBlockState());
+                        }
+                    }
+                }
+                BlockState chair = de.officerooms.block.OfficeFurniture.CHAIR_BLACK.get().defaultBlockState();
+                for (int b = 2; b < f.depth - 2; b++) {
+                    f.set(mid, floorY, b, de.officerooms.block.RoomKit.p(de.officerooms.block.OfficeFurniture.CONFERENCE_TABLE, f.front(), b == 2 || b == f.depth - 3 ? 1 : 0));
+                    if (mid - 1 >= 1) {
+                        f.set(mid - 1, floorY, b, chair.setValue(de.officerooms.block.DecorBlock.FACING, f.alongZ ? Direction.EAST : Direction.SOUTH));
+                    }
+                    if (mid + 1 <= f.across - 2) {
+                        f.set(mid + 1, floorY, b, chair.setValue(de.officerooms.block.DecorBlock.FACING, f.alongZ ? Direction.WEST : Direction.NORTH));
+                    }
+                }
+                f.set(mid, floorY + 1, f.depth - 2, de.officerooms.block.OfficeFurniture.WHITEBOARD.get().defaultBlockState()
+                        .setValue(de.officerooms.block.DecorBlock.FACING, f.front()).setValue(de.officerooms.block.OfficeFurniture.Piece.PART, 4));
+                f.set(mid, floorY, f.depth - 2, de.officerooms.block.OfficeFurniture.WHITEBOARD.get().defaultBlockState()
+                        .setValue(de.officerooms.block.DecorBlock.FACING, f.front()).setValue(de.officerooms.block.OfficeFurniture.Piece.PART, 1));
+            } else {
+                // huddle corner: sofa, armchairs, a coffee table on a rug, plants, a TV on the wall side
+                int a0 = 0, b0 = 0;
+                Direction fr = f.front();
+                f.set(a0 + 1, floorY, b0 + 1, de.officerooms.megastructure.HomeBlocks.RUG.get().defaultBlockState());
+                f.set(a0 + 2, floorY, b0 + 1, de.officerooms.megastructure.HomeBlocks.RUG.get().defaultBlockState());
+                f.set(a0 + 1, floorY, b0 + 2, de.officerooms.megastructure.HomeBlocks.p(de.officerooms.megastructure.HomeBlocks.SOFA, fr, 0));
+                if (f.across > 3) {
+                    f.set(a0 + 2, floorY, b0 + 2, de.officerooms.megastructure.HomeBlocks.p(de.officerooms.megastructure.HomeBlocks.SOFA, fr, 2));
+                }
+                f.set(a0 + 1, floorY, b0 + 1, de.officerooms.megastructure.HomeBlocks.p(de.officerooms.megastructure.HomeBlocks.COFFEE_TABLE, fr, 0));
+                f.set(a0, floorY, b0 + 1, de.officerooms.megastructure.HomeBlocks.p(de.officerooms.megastructure.HomeBlocks.ARMCHAIR,
+                        f.alongZ ? Direction.EAST : Direction.SOUTH, 0));
+                f.set(a0, floorY, b0, decor("office_plant", fr));
+                if (f.across > 3) {
+                    f.set(f.across - 1, floorY, 0, decor("office_plant", fr));
+                }
+                f.set(a0 + 1, floorY, 0, de.officerooms.megastructure.HomeBlocks.p(de.officerooms.megastructure.HomeBlocks.TV_CABINET, f.back(), 0));
+                f.set(a0 + 1, floorY + 1, 0, decor("static_tv", f.back()));
+                if (f.depth >= 6 && f.across >= 4) {
+                    table(f, 1, Math.min(f.across - 2, 3), f.depth - 3, floorY, de.officerooms.block.OfficeFurniture.CHAIR_GRAY.get().defaultBlockState(), true);
+                }
+            }
+        }
+
+        /** Lobby: a reception counter on a raised step, rows of waiting chairs, magazines, plants, a queue display. */
+        void lobby() {
+            int[] rc = rect(4);
+            if (rc == null) {
+                canteen();
+                return;
+            }
+            Frame f = frame(rc);
+            f.claimAll();
+            Direction fr = f.front();
+            // reception platform at the front (2 deep, one block up), steps at both ends
+            for (int a = 0; a < f.across; a++) {
+                for (int b = 0; b < 2; b++) {
+                    boolean step = b == 1 && (a == 0 || a == f.across - 1);
+                    f.set(a, floorY, b, step ? de.officerooms.block.RoomKit.stairs(de.officerooms.block.RoomKit.RISER_STAIRS, fr)
+                            : de.officerooms.block.RoomKit.RISER.get().defaultBlockState());
+                }
+            }
+            for (int a = 1; a < f.across - 1; a++) {
+                f.set(a, floorY + 1, 1, decor("reception_desk", f.back()));
+            }
+            f.set(f.across / 2, floorY + 2, 1, decor("service_bell", f.back()));
+            f.set(Math.max(1, f.across / 2 - 1), floorY + 1, 0, decor("executive_chair", f.back()));
+            f.set(0, floorY + 1, 0, decor("office_plant", f.back()));
+            f.set(f.across - 1, floorY + 1, 0, decor("office_plant", f.back()));
+            // waiting chairs in rows facing the counter, with magazines on a side table
+            for (int b = 4; b < f.depth - 1; b += 3) {
+                for (int a = 1; a < f.across - 1; a++) {
+                    if (a == f.across / 2) {
+                        f.set(a, floorY, b, de.officerooms.megastructure.HomeBlocks.p(de.officerooms.megastructure.HomeBlocks.COFFEE_TABLE, fr, 0));
+                        f.set(a, floorY + 1, b, decor("magazine_stack", fr));
+                        continue;
+                    }
+                    f.set(a, floorY, b, decor("waiting_chair", fr));
+                }
+            }
+            f.set(0, floorY, f.depth - 1, decor("office_plant", fr));
+            f.set(f.across - 1, floorY, f.depth - 1, decor("office_plant", fr));
+            wallPairs(1, d -> decor("queue_display", d), null);
+            wallPairs(1, d -> decor("ticket_dispenser", d), null);
+            wallPairs(1, d -> de.officerooms.block.RoomKit.p(de.officerooms.block.OfficeFurniture.WATER_COOLER, d, 0),
+                    d -> de.officerooms.block.RoomKit.p(de.officerooms.block.OfficeFurniture.WATER_COOLER, d, 1));
+            hintNote(0.5);
+        }
+
+        /** Server hall: raised perforated floor, rows of racks with blinking lights, cooling units, cable trays, a desk. */
+        void serverHall() {
+            for (int[] t : tiles()) {
+                setTile(t[0], floorY - 1, t[1], de.officerooms.block.RoomKit.SERVER_FLOOR.get().defaultBlockState());
+                setFree(g.wx(t[0]), floorY, g.wz(t[1]), Blocks.AIR.defaultBlockState());
+            }
+            wallPairs(2 + rng.nextInt(2), d -> de.officerooms.block.RoomKit.p(de.officerooms.block.RoomKit.COOLING_UNIT, d, 0),
+                    d -> de.officerooms.block.RoomKit.p(de.officerooms.block.RoomKit.COOLING_UNIT, d, 1));
+            int[] rc = rect(4);
+            if (rc != null) {
+                Frame f = frame(rc);
+                int clear = topY - floorY;
+                for (int b = 1; b < f.depth - 1; b += 3) {
+                    for (int row = 0; row < 2 && b + row < f.depth - 1; row++) {
+                        for (int a = 1; a < f.across - 1; a++) {
+                            int bx = f.bx(a, b + row), bz = f.bz(a, b + row);
+                            if (!claim(new int[]{bx, bz})) {
+                                continue;
+                            }
+                            Direction face = row == 0 ? f.front() : f.back();
+                            setTile(bx, floorY, bz, de.officerooms.block.ModBlocks.SERVER_RACK.get().defaultBlockState().setValue(de.officerooms.block.DecorBlock.FACING, face));
+                            setTile(bx, floorY + 1, bz, de.officerooms.block.RoomKit.f(de.officerooms.block.RoomKit.SERVER_RACK_TOP, face));
+                            if (clear >= 4 && row == 0) {
+                                setTile(bx, floorY + 2, bz, de.officerooms.block.RoomKit.p(de.officerooms.block.RoomKit.CABLE_TRAY,
+                                        f.alongZ ? Direction.NORTH : Direction.EAST, 0));
+                            }
+                        }
+                    }
+                }
+            }
+            List<int[]> desk = wallPairs(1, d -> de.officerooms.block.OfficeFurniture.DESK.get().defaultBlockState().setValue(de.officerooms.block.DecorBlock.FACING, d)
+                    .setValue(de.officerooms.block.OfficeFurniture.Piece.PART, 3), null);
+            for (int[] w : desk) {
+                setTile(w[0], floorY + 1, w[1], de.officerooms.block.ModBlocks.CRT_MONITOR.get().defaultBlockState().setValue(de.officerooms.block.DecorBlock.FACING, into(w[2])));
+            }
+            for (int[] w : shuffledWalls()) {
+                if (claim(w)) {
+                    loot(g.wx(w[0]), floorY, g.wz(w[1]), facing(Blocks.CHEST, into(w[2])), "server_hall");
+                    break;
+                }
+            }
+            hintNote(0.3);
         }
 
         /**

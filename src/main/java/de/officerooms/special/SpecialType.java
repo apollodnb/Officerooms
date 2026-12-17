@@ -36,7 +36,14 @@ public enum SpecialType {
     /** 0.43.0: room lies in the band of the Dead Mall. */
     MALL("mall"),
     /** 0.45.0: room lies in the band of Lights Out. */
-    LIGHTS_OUT("lights_out");
+    LIGHTS_OUT("lights_out"),
+    /** 0.46.0 (content version 5): new room types, about a third of the ordinary rooms. */
+    LECTURE_HALL("lecture_hall"),
+    PRESENTATION_HALL("presentation_hall"),
+    LAB("lab"),
+    MEETING_SUITE("meeting_suite"),
+    LOBBY("lobby"),
+    SERVER_HALL("server_hall");
 
     public final String id;
 
