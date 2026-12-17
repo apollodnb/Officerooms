@@ -3,6 +3,13 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.47.2
+
+- **Brighter**: the Office Rooms are about 40 % less dark wherever there is some light. Pitch-black spots (light
+  level 0) are only a little lighter, so blackouts and the STOP of Lights Out stay dark.
+
+---
+
 ## 0.47.1
 
 - **No Peaceful in the Office Rooms.** On Peaceful no creature can appear or hurt you, so the mod felt empty. While a
