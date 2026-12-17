@@ -3,6 +3,52 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.46.0
+
+**More kinds of rooms, a real neighbourhood, and Lights Out deep underground.** New content only appears in new worlds
+(content version 5).
+
+## New rooms (about a third of the ordinary rooms)
+- **Lecture halls** with raked seating: every row one step higher than the one in front, a stair aisle in the middle,
+  a lectern and a screen at the front, and in big halls a glass security booth at the very top with camera monitors.
+- **Presentation halls**: a stage with steps, a lectern, a big screen high on the wall, a projector and rows of chairs.
+- **Labs**: white floors, bench islands with sinks and glassware, fume hoods, cabinets, an eyewash station.
+- **Meeting rooms** in three kinds: a boardroom on a raised floor, a glass box, a huddle corner with sofas.
+- **Lobbies**: a reception counter on a raised step, waiting chairs, magazines, plants, a queue display.
+- **Server halls**: a raised perforated floor, rows of racks with blinking lights, cooling units, cable trays.
+- All built from new blocks of their own (seats, lectern, risers, stage, lab benches, fume hoods, security glass,
+  racks, cooling units and more).
+
+## The office itself
+- **Department carpets**: whole areas share a carpet colour (grey, blue, green, burgundy, teal, beige).
+- **More room heights**: far more rooms with a high ceiling.
+- **Corridors that go up and down**: some corridors rise over a step and come down again.
+- **About 2.5 times as many atria.**
+- **Server racks everywhere** are now real racks with blinking lights instead of observers.
+- **Caution tape** frames the entrances of the hidden rooms in the walls, so you can see where to walk through.
+- **New survivor notes** on lecterns in the new rooms tell how the big places work and where their vaults are.
+  The old books are unchanged.
+
+## The Neighbourhood
+- Natural ground: grass with gentle hills, flowers, ferns, hedges and trees (oak, birch, spruce), a pond in the parks.
+- A winding dirt path leads to every house, with a porch, a doormat, a mailbox and a porch light.
+- Houses in four siding colours with real windows (curtains) and furnished rooms: kitchen, dining table, sofa, TV,
+  bookcase, beds, wardrobes, a bathroom, pictures and lamps. All own furniture.
+- A night ceiling with faint stars and foggy walls.
+
+## Lights Out
+- Now a huge underground cavern, 36 blocks high: a rock ceiling with stalactites, rock pillars, machine halls with
+  conveyor belts and exhaust stacks, a tank farm with catwalks, container stacks, pipes overhead.
+- Dark by design: at GO and WAIT only dim red work lights glow; at STOP it is completely dark.
+- Only the Flayed of the loudspeakers live there now. Every other creature that wanders in is gone. These Flayed are
+  much stronger (400 health, faster, no knockback).
+- Everything happens only for players who are in Lights Out; nobody else notices.
+
+## The Skinstealer
+- Now spawns wherever you are in the Office Rooms, and on the SS Fun =).
+
+---
+
 ## 0.45.0
 
 **A new mob that looks like one of us, and a new place where you must not move.**

@@ -809,9 +809,10 @@ public final class SpecialDecorator {
                 if (!wallAhead(f, a)) {
                     continue;
                 }
-                f.set(a, floorY + 1, 0, decor("projection_screen", f.back()));
+                int sy = clear >= 6 ? floorY + 2 : floorY + 1;          // hung high, above the lectern
+                f.set(a, sy, 0, decor("projection_screen", f.back()));
                 if (clear >= 4) {
-                    f.set(a, floorY + 2, 0, decor("projection_screen_top", f.back()));
+                    f.set(a, sy + 1, 0, decor("projection_screen_top", f.back()));
                 }
             }
             if (f.across > 4) {
@@ -959,9 +960,10 @@ public final class SpecialDecorator {
                 if (!wallAhead(f, a)) {
                     continue;
                 }
-                f.set(a, floorY + 1, 0, decor("projection_screen", f.back()));
+                int sy = clear >= 6 ? floorY + 3 : floorY + 2;          // on the stage, hung above head height
+                f.set(a, sy, 0, decor("projection_screen", f.back()));
                 if (clear >= 5) {
-                    f.set(a, floorY + 2, 0, decor("projection_screen_top", f.back()));
+                    f.set(a, sy + 1, 0, decor("projection_screen_top", f.back()));
                 }
             }
             f.set(mid + (f.across > 4 ? 2 : 0), floorY + 1, 1, de.officerooms.block.RoomKit.f(de.officerooms.block.RoomKit.LECTERN, f.back()));
