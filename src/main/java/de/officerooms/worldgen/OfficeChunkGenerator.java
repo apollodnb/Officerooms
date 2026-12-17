@@ -365,6 +365,7 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
                             .setValue(net.minecraft.world.level.block.DoorBlock.HALF,
                                     net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER);
                     case WARDROBE -> Blocks.SPRUCE_PLANKS.defaultBlockState();
+                    default -> Blocks.AIR.defaultBlockState();                 // 0.46.0 parts: natural Neighbourhood only
                 };
             }
             hoodStates = ps;
@@ -413,7 +414,8 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
                     if (part == de.officerooms.megastructure.Neighbourhood.Part.OFFICE) {
                         continue;
                     }
-                    sections[chunk.getSectionIndex(y)].setBlockState(dx, y & 15, dz, ps[part.ordinal()], false);
+                    BlockState st = site.natural ? de.officerooms.megastructure.HomeBlocks.state(part) : ps[part.ordinal()];
+                    sections[chunk.getSectionIndex(y)].setBlockState(dx, y & 15, dz, st, false);
                 }
             }
         }
@@ -737,6 +739,7 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
     // --- 0.45.0: Lights Out -------------------------------------------------------------------------------------------
 
     private static BlockState[] loStates;
+    private static BlockState[] loCaveStates;
     private static BlockState loFenceX;
     private static BlockState loFenceZ;
 
@@ -759,6 +762,18 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
             loFenceZ = de.officerooms.megastructure.LightsOutBlocks.fence(false);
             loStates = ps;
         }
+        if (site.cave) {                                                  // 0.46.0: the cavern
+            BlockState[] cs = loCaveStates;
+            if (cs == null) {
+                de.officerooms.megastructure.LightsOut.Part[] parts = de.officerooms.megastructure.LightsOut.Part.values();
+                cs = new BlockState[parts.length];
+                for (de.officerooms.megastructure.LightsOut.Part part : parts) {
+                    cs[part.ordinal()] = de.officerooms.megastructure.LightsOutBlocks.state(part, true);
+                }
+                loCaveStates = cs;
+            }
+            ps = cs;
+        }
         int baseX = rx * p.regionBlocks;
         int baseZ = rz * p.regionBlocks;
         for (int dx = 0; dx < 16; dx++) {
@@ -771,7 +786,7 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
                 int side = site.ringSide(lx, lz);
                 int mx = lx <= 80 ? lx : 160 - lx;
                 int mz = lz <= 80 ? lz : 160 - lz;
-                for (int off = 0; off < de.officerooms.megastructure.LightsOut.H; off++) {
+                for (int off = 0; off < site.h; off++) {
                     int y = site.yBase + off;
                     boolean door = side >= 0 && off >= 1 && off <= 3 && wallDoor(sampler, p, side, baseX, baseZ, bx + dx, y, bz + dz);
                     de.officerooms.megastructure.LightsOut.Part part = site.part(lx, off, lz, door);

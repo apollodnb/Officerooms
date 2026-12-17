@@ -139,6 +139,10 @@ public final class SeaEvents {
             }
             Ship s = Ship.at(seed, p.getBlockX(), p.getBlockZ());
             int d = (p.getBlockY() - Ship.fy(0)) / Ship.DH;
+            if (s != null && d >= 0 && d <= 10 && level.random.nextDouble() < OfficeRoomsConfig.SKINSTEALER_SPAWN_CHANCE.get() * 2
+                    && level.getEntitiesOfClass(de.officerooms.entity.Skinstealer.class, new AABB(p.blockPosition()).inflate(96, 24, 96)).isEmpty()) {
+                spawnSkinstealer(level, p, d);                          // 0.46.0: a passenger who waves back
+            }
             if (s == null || d < 0 || d > 10 || level.random.nextDouble() >= OfficeRoomsConfig.MASCOT_CHANCE.get()) {
                 continue;
             }
@@ -152,6 +156,31 @@ public final class SeaEvents {
                 spawnInVent(level, p, d);
             }
         }
+    }
+
+    /** 0.46.0: a Skinstealer somewhere down the corridor (out of sight), disguised as another passenger. */
+    public static boolean spawnSkinstealer(ServerLevel level, ServerPlayer p, int d) {
+        for (int k = 0; k < 12; k++) {
+            double ang = level.random.nextDouble() * Math.PI * 2;
+            int dist = 24 + level.random.nextInt(20);
+            BlockPos q = BlockPos.containing(p.getX() + Math.cos(ang) * dist, Ship.fy(d) + 1, p.getZ() + Math.sin(ang) * dist);
+            if (!level.isLoaded(q) || !level.getBlockState(q).isAir() || !level.getBlockState(q.above()).isAir()
+                    || !level.getBlockState(q.below()).isSolid()) {
+                continue;
+            }
+            de.officerooms.entity.Skinstealer m = de.officerooms.entity.ModEntities.SKINSTEALER.get().create(level);
+            if (m == null) {
+                return false;
+            }
+            m.moveTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, level.random.nextFloat() * 360, 0);
+            if (p.hasLineOfSight(m)) {
+                continue;
+            }
+            m.finalizeSpawn(level, level.getCurrentDifficultyAt(q), MobSpawnType.EVENT, null, null);
+            level.addFreshEntity(m);
+            return true;
+        }
+        return false;
     }
 
     /** Test command: a Mascot in a vent near the player. */

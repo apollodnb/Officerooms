@@ -131,6 +131,9 @@ public final class LightsOutEvents {
                 countdown(level, pl);
             }
         }
+        if (now % 40 == 13) {
+            onlyFlayed(level, p, inside);
+        }
         if (now % 100 == 7) {
             syncLamps(level, p, inside, false);
         }
@@ -196,6 +199,44 @@ public final class LightsOutEvents {
         }
     }
 
+    /** 0.46.0: only the Flayed of the loudspeakers live in Lights Out; every other creature that wanders in is gone. */
+    private static void onlyFlayed(ServerLevel level, OfficePlanner p, List<ServerPlayer> inside) {
+        Set<LightsOut.Site> sites = new HashSet<>();
+        for (ServerPlayer pl : inside) {
+            sites.add(p.lightsOut.at(pl.getBlockX(), pl.getBlockY(), pl.getBlockZ()));
+        }
+        for (LightsOut.Site s : sites) {
+            int bx = s.rx * p.regionBlocks;
+            int bz = s.rz * p.regionBlocks;
+            net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(bx + 1, s.yBase, bz + 1, bx + p.regionBlocks, s.yBase + s.h, bz + p.regionBlocks);
+            for (net.minecraft.world.entity.Mob m : level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, box,
+                    e -> e instanceof net.minecraft.world.entity.monster.Enemy && !e.getTags().contains(TAG))) {
+                m.discard();
+            }
+        }
+    }
+
+    /** 0.46.0: the Flayed of the loudspeakers are much stronger than the ones in the offices. */
+    static void empower(Flayed f) {
+        var hp = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if (hp != null) {
+            hp.setBaseValue(400);
+            f.setHealth(400);
+        }
+        var sp = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        if (sp != null) {
+            sp.setBaseValue(sp.getBaseValue() * 1.5);
+        }
+        var kb = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
+        if (kb != null) {
+            kb.setBaseValue(1.0);
+        }
+        var ar = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+        if (ar != null) {
+            ar.setBaseValue(20);
+        }
+    }
+
     // --- lamps -----------------------------------------------------------------------------------------------------------
 
     private static void syncLamps(ServerLevel level, OfficePlanner p, List<ServerPlayer> inside, boolean force) {
@@ -216,7 +257,7 @@ public final class LightsOutEvents {
                     continue;
                 }
                 BlockState st = level.getBlockState(m);
-                if (st.is(LightsOutBlocks.FLOODLIGHT.get()) && st.getValue(ShipBlocks.Lamp.LIT) != lit) {
+                if ((st.is(LightsOutBlocks.FLOODLIGHT.get()) || st.is(LightsOutBlocks.RED_LAMP.get())) && st.getValue(ShipBlocks.Lamp.LIT) != lit) {
                     level.setBlock(m, st.setValue(ShipBlocks.Lamp.LIT, lit), 2);
                 }
             }
@@ -391,6 +432,7 @@ public final class LightsOutEvents {
             f.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, level.random.nextFloat() * 360F, 0F);
             f.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null, null);
             f.addTag(TAG);
+            empower(f);
             level.addFreshEntity(f);
             return f;
         }

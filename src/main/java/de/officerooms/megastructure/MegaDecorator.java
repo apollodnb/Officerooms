@@ -117,7 +117,7 @@ public final class MegaDecorator {
     private static void neighbourhood(OfficePlanner p, Neighbourhood.Site s, WorldGenLevel level, ChunkAccess chunk, int rx, int rz) {
         int baseX = rx * p.regionBlocks;
         int baseZ = rz * p.regionBlocks;
-        if (s.modern) {
+        if (s.modern && !s.natural) {
             MegaFurniture.swap(level, chunk, baseX, baseZ, s.yBase, s.h, (lx, off, lz) -> MegaFurniture.hood(s, lx, off, lz));
         }
         for (int h = 0; h < Neighbourhood.houseCount(); h++) {

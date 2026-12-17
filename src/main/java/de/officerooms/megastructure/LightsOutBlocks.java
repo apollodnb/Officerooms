@@ -73,7 +73,48 @@ public final class LightsOutBlocks {
     public static final RegistryObject<Block> SWITCHBOARD = reg("lights_out_switchboard",
             () -> new CinemaBlocks.Turned(props(MapColor.COLOR_GRAY, SoundType.METAL, 3F, 2).noOcclusion(), 0, 0, 10, 16, 16, 16));
 
+    // --- 0.46.0: the cavern ---------------------------------------------------------------------------------------------
+    /** Red working light of the cavern: dim red at GO and WAIT, out at STOP. */
+    public static final RegistryObject<Block> RED_LAMP = reg("lights_out_red_lamp",
+            () -> new ShipBlocks.Lamp(props(MapColor.COLOR_RED, SoundType.METAL, 2F, 0).lightLevel(s -> s.getValue(ShipBlocks.Lamp.LIT) ? 7 : 0)));
+    /** Dim caged light of the walkway in the cavern (never goes out). */
+    public static final RegistryObject<Block> DIM_CAGE = reg("lights_out_dim_cage", () -> new Block(props(MapColor.COLOR_ORANGE, SoundType.METAL, 2F, 8)));
+    public static final RegistryObject<Block> MACHINE = reg("lights_out_machine", () -> new Block(props(MapColor.COLOR_GRAY, SoundType.METAL, 4F, 0)));
+    public static final RegistryObject<Block> VENT = reg("lights_out_vent", () -> new Block(props(MapColor.COLOR_GRAY, SoundType.METAL, 4F, 0)));
+    public static final RegistryObject<Block> GAUGES = reg("lights_out_gauges", () -> new Block(props(MapColor.COLOR_GRAY, SoundType.METAL, 4F, 1)));
+    public static final RegistryObject<Block> CONVEYOR = reg("lights_out_conveyor",
+            () -> new DecorBlock(props(MapColor.COLOR_BLACK, SoundType.METAL, 3F, 0).noOcclusion(), Block.box(0, 0, 0, 16, 11, 16)));
+    public static final RegistryObject<Block> TANK = reg("lights_out_tank", () -> new Block(props(MapColor.COLOR_LIGHT_GRAY, SoundType.METAL, 4F, 0)));
+    public static final RegistryObject<Block> TANK_BAND = reg("lights_out_tank_band", () -> new Block(props(MapColor.COLOR_YELLOW, SoundType.METAL, 4F, 0)));
+    public static final RegistryObject<Block> CONT_RED = reg("lights_out_container_red", () -> new Block(props(MapColor.COLOR_RED, SoundType.METAL, 4F, 0)));
+    public static final RegistryObject<Block> CONT_BLUE = reg("lights_out_container_blue", () -> new Block(props(MapColor.COLOR_BLUE, SoundType.METAL, 4F, 0)));
+    public static final RegistryObject<Block> CONT_GREEN = reg("lights_out_container_green", () -> new Block(props(MapColor.COLOR_GREEN, SoundType.METAL, 4F, 0)));
+    public static final RegistryObject<Block> CONT_ORANGE = reg("lights_out_container_orange", () -> new Block(props(MapColor.COLOR_ORANGE, SoundType.METAL, 4F, 0)));
+    public static final RegistryObject<Block> CONT_GRAY = reg("lights_out_container_gray", () -> new Block(props(MapColor.COLOR_GRAY, SoundType.METAL, 4F, 0)));
+
     public static void init() {
+    }
+
+    /** 0.46.0: block of a part in the cavern (cave = true) or the old yard. */
+    public static BlockState state(LightsOut.Part part, boolean cave) {
+        if (!cave) {
+            return state(part);
+        }
+        return switch (part) {
+            case SOLID, VOID_CEIL, RING, CAVE_SOLID -> Blocks.DEEPSLATE.defaultBlockState();
+            case LAMP -> RED_LAMP.get().defaultBlockState();
+            case PERIM_LAMP -> DIM_CAGE.get().defaultBlockState();
+            case PERIM_CEIL -> ShipBlocks.STEEL_FRAME.get().defaultBlockState();
+            case CONT_RED -> CONT_RED.get().defaultBlockState();
+            case CONT_BLUE -> CONT_BLUE.get().defaultBlockState();
+            case CONT_GREEN -> CONT_GREEN.get().defaultBlockState();
+            case CONT_ORANGE -> CONT_ORANGE.get().defaultBlockState();
+            case CONT_GRAY -> CONT_GRAY.get().defaultBlockState();
+            case TANK -> TANK.get().defaultBlockState();
+            case BUILDING_FLOOR -> ModBlocks.INDUSTRIAL_FLOOR.get().defaultBlockState();
+            case STEEL, POLE -> MACHINE.get().defaultBlockState();
+            default -> state(part);
+        };
     }
 
     public static BlockState sign(int part, Direction front) {
@@ -115,6 +156,23 @@ public final class LightsOutBlocks {
             case CONT_GRAY -> Blocks.CYAN_TERRACOTTA.defaultBlockState();
             case TANK -> Blocks.WHITE_TERRACOTTA.defaultBlockState();
             case PIPE -> Blocks.WAXED_EXPOSED_COPPER.defaultBlockState();
+            case ROCK, CAVE_SOLID -> Blocks.DEEPSLATE.defaultBlockState();
+            case ROCK_DARK -> Blocks.COBBLED_DEEPSLATE.defaultBlockState();
+            case ROCK_TUFF -> Blocks.TUFF.defaultBlockState();
+            case RUBBLE -> Blocks.GRAVEL.defaultBlockState();
+            case PUDDLE -> Blocks.WATER.defaultBlockState();
+            case PLATE -> ModBlocks.INDUSTRIAL_FLOOR.get().defaultBlockState();
+            case HAZARD -> de.officerooms.outpost.OutpostBlocks.HAZARD_FLOOR.get().defaultBlockState();
+            case MACHINE -> MACHINE.get().defaultBlockState();
+            case VENT -> VENT.get().defaultBlockState();
+            case GAUGES -> GAUGES.get().defaultBlockState();
+            case CONVEYOR -> CONVEYOR.get().defaultBlockState().setValue(DecorBlock.FACING, Direction.NORTH);
+            case TANK_BAND -> TANK_BAND.get().defaultBlockState();
+            case CATWALK -> ModBlocks.GRATE.get().defaultBlockState();
+            case RAILING -> Blocks.IRON_BARS.defaultBlockState();
+            case STEEL -> ShipBlocks.STEEL_FRAME.get().defaultBlockState();
+            case PIPES -> ShipBlocks.PIPES.get().defaultBlockState();
+            case CHAIN -> Blocks.CHAIN.defaultBlockState();
         };
     }
 

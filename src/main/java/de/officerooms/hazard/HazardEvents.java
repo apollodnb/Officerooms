@@ -287,7 +287,7 @@ public final class HazardEvents {
                     return null;
                 }
                 s0 = s.s0;
-                n = de.officerooms.megastructure.LightsOut.STOREYS;
+                n = s.storeys;
             }
             case LEVEL_FUN -> {
                 var s = p.fun.site(rx, rz);

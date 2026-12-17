@@ -17,7 +17,7 @@ import net.minecraftforge.event.level.LevelEvent;
  */
 public final class ContentVersion {
 
-    public static final int CURRENT = 4;              // 0.45.0: Lights Out
+    public static final int CURRENT = 5;              // 0.46.0: natural Neighbourhood, Lights Out cavern, new rooms
     static final int LEGACY = 2;
     private static volatile int cap = Integer.MAX_VALUE;
 

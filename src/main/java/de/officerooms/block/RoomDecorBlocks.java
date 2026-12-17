@@ -173,6 +173,16 @@ public final class RoomDecorBlocks {
         return DECOR.get(index).get().defaultBlockState().setValue(DecorBlock.FACING, front);
     }
 
+    /** 0.46.0: a decor piece by its id path (e.g. "office_plant"), facing {@code front}. */
+    public static BlockState decor(String name, Direction front) {
+        for (RegistryObject<Block> r : DECOR) {
+            if (r.getId().getPath().equals(name)) {
+                return r.get().defaultBlockState().setValue(DecorBlock.FACING, front);
+            }
+        }
+        throw new IllegalArgumentException(name);
+    }
+
     public static boolean isCover(BlockState s) {
         return s.is(FLOOR_TILE.get()) || s.is(RUG.get()) || s.is(DOORMAT.get());
     }

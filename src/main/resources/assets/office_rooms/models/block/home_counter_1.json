@@ -1,0 +1,79 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "b": "office_rooms:block/home_enamel",
+  "f": "office_rooms:block/home_counter_front",
+  "t": "office_rooms:block/home_countertop",
+  "o": "office_rooms:block/home_oven_front",
+  "s": "office_rooms:block/home_stove_top",
+  "k": "office_rooms:block/home_sink_top",
+  "m": "office_rooms:block/home_steel",
+  "particle": "office_rooms:block/home_enamel"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    16,
+    14,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#o"
+    },
+    "south": {
+     "texture": "#b"
+    },
+    "east": {
+     "texture": "#b"
+    },
+    "west": {
+     "texture": "#b"
+    },
+    "up": {
+     "texture": "#b"
+    },
+    "down": {
+     "texture": "#b"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    14,
+    0
+   ],
+   "to": [
+    16,
+    15.5,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b"
+    },
+    "south": {
+     "texture": "#b"
+    },
+    "east": {
+     "texture": "#b"
+    },
+    "west": {
+     "texture": "#b"
+    },
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#b"
+    }
+   }
+  }
+ ]
+}

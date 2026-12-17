@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "office_rooms:block/lights_out_machine",
+  "top": "office_rooms:block/lights_out_machine_top",
+  "bottom": "office_rooms:block/lights_out_machine_top"
+ }
+}

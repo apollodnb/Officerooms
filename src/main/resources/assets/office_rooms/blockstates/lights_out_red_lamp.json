@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=true": {
+   "model": "office_rooms:block/lights_out_red_lamp_on"
+  },
+  "lit=false": {
+   "model": "office_rooms:block/lights_out_red_lamp_off"
+  }
+ }
+}

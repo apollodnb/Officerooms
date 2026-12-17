@@ -57,8 +57,15 @@ public final class LightsOut {
     public enum Part {
         AIR, OFFICE, RING, SOLID, PERIM_FLOOR, PERIM_CEIL, PERIM_LAMP, FENCE, ASPHALT, LINE, LOT, CRACK, VOID_CEIL,
         POLE, LAMP, BRICK, BUILDING_FLOOR, WINDOW, STAIRS, VAULT_WALL, SHED_WALL, SHED_ROOF, SHED_FLOOR, CRATE, RACK, SHELF,
-        CONT_RED, CONT_BLUE, CONT_GREEN, CONT_ORANGE, CONT_GRAY, TANK, PIPE
+        CONT_RED, CONT_BLUE, CONT_GREEN, CONT_ORANGE, CONT_GRAY, TANK, PIPE,
+        // 0.46.0: the cavern
+        ROCK, ROCK_DARK, ROCK_TUFF, RUBBLE, PUDDLE, PLATE, HAZARD, MACHINE, VENT, GAUGES, CONVEYOR, TANK_BAND, CATWALK, RAILING,
+        STEEL, PIPES, CHAIN, CAVE_SOLID
     }
+
+    /** 0.46.0: the cavern is six storeys high. */
+    public static final int CAVE_STOREYS = 6;
+    public static final int CAVE_H = CAVE_STOREYS * 6;
 
     static int mirror(int v) {
         return v <= 80 ? v : W - v;
@@ -71,8 +78,16 @@ public final class LightsOut {
         public final int yBase;
         final long seed;
         private List<int[]> lamps;
+        /** 0.46.0: a huge underground cavern with machines (content version 5) instead of the open yard. */
+        public final boolean cave;
+        /** Height in blocks (24, or 36 for the cavern). */
+        public final int h;
+        public final int storeys;
 
-        Site(int rx, int rz, int s0, int yBase, long seed) {
+        Site(int rx, int rz, int s0, int yBase, long seed, boolean cave) {
+            this.cave = cave;
+            this.storeys = cave ? CAVE_STOREYS : STOREYS;
+            this.h = storeys * 6;
             this.rx = rx;
             this.rz = rz;
             this.s0 = s0;
@@ -81,7 +96,7 @@ public final class LightsOut {
         }
 
         public boolean inBand(int y) {
-            return y >= yBase && y < yBase + H;
+            return y >= yBase && y < yBase + h;
         }
 
         public double h(int salt, int a, int b) {
@@ -165,6 +180,9 @@ public final class LightsOut {
                     return gate ? Part.AIR : Part.FENCE;
                 }
                 return Part.SOLID;
+            }
+            if (cave) {
+                return cavePart(lx, off, lz, mx, mz);
             }
             // the yard
             if (off == H - 1) {
@@ -389,6 +407,214 @@ public final class LightsOut {
             return Part.AIR;
         }
 
+
+        // --- 0.46.0: the cavern ---------------------------------------------------------------------------------------
+
+        private double corner(int gx, int gz, int salt) {
+            return Hashing.unit(Hashing.hash(seed, rx * 7919L + rz, 0xB400 + salt, gx, gz));
+        }
+
+        /** Smooth value noise 0..1 on a grid of {@code g} blocks. */
+        double noise(int lx, int lz, int g, int salt) {
+            int gx = Math.floorDiv(lx, g);
+            int gz = Math.floorDiv(lz, g);
+            double fx = (lx - gx * g) / (double) g;
+            double fz = (lz - gz * g) / (double) g;
+            fx = fx * fx * (3 - 2 * fx);
+            fz = fz * fz * (3 - 2 * fz);
+            double a = corner(gx, gz, salt) + (corner(gx + 1, gz, salt) - corner(gx, gz, salt)) * fx;
+            double b = corner(gx, gz + 1, salt) + (corner(gx + 1, gz + 1, salt) - corner(gx, gz + 1, salt)) * fx;
+            return a + (b - a) * fz;
+        }
+
+        /** Lowest rock offset of the cavern ceiling over (lx, lz). */
+        int ceilingBottom(int lx, int lz, int mx, int mz) {
+            int m = Math.min(mx, mz);
+            double depth = 3 + noise(lx, lz, 9, 1) * 6 + noise(lx, lz, 4, 2) * 2;
+            depth += Math.max(0, 17 - m) * 1.6;                               // the cave walls slope down to the fence
+            int bottom = h - 1 - (int) depth;
+            double u = h(0xB401, lx, lz);
+            if (u < 0.025 && m > 14) {                                        // stalactites
+                bottom -= 2 + (int) (h(0xB402, lx, lz) * 6);
+            }
+            boolean central = mx >= OFFICE0 - 4 && mz >= OFFICE0 - 4;
+            return Math.max(bottom, central ? OFFICE_ROOF + 6 : 25);
+        }
+
+        private Part rock(int lx, int off, int lz) {
+            double v = noise(lx + off * 3, lz - off * 2, 6, 3);
+            return v < 0.33 ? Part.ROCK_DARK : v < 0.66 ? Part.ROCK : Part.ROCK_TUFF;
+        }
+
+        /** Rock pillars from the floor to the ceiling (mirrored spots, away from the machines). */
+        private boolean pillar(int off, int mx, int mz) {
+            int[][] spots = {{64, 24}, {24, 64}, {64, 48}, {48, 64}, {13, 38}, {38, 13}};
+            for (int[] c : spots) {
+                double r = 2.4 + 0.7 * Math.sin(off * 0.45 + c[0]) + Math.max(0, 3 - off) * 0.8 + Math.max(0, off - (h - 6)) * 0.9;
+                double dx = mx - c[0];
+                double dz = mz - c[1];
+                if (dx * dx + dz * dz <= r * r) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        Part cavePart(int lx, int off, int lz, int mx, int mz) {
+            if (off >= ceilingBottom(lx, lz, mx, mz)) {
+                return rock(lx, off, lz);
+            }
+            if (pillar(off, mx, mz)) {
+                return rock(lx, off, lz);
+            }
+            if (mx >= OFFICE0 && mz >= OFFICE0) {
+                return office(lx, off, lz, mx, mz);
+            }
+            boolean road = mx >= ROAD0 || mz >= ROAD0;
+            if (road) {
+                if (off == 0) {
+                    if (mx >= ROAD0 && mz >= ROAD0) {
+                        return Part.PLATE;
+                    }
+                    int across = mx >= ROAD0 ? mx : mz;
+                    return across == ROAD0 ? Part.HAZARD : Part.PLATE;
+                }
+                Part pl = pole(lx, off, lz, mx, mz, true);
+                return pl == Part.POLE ? Part.STEEL : pl;
+            }
+            int q = quarterOf(lx, lz);
+            int kind = quarter(q);
+            Part p = kind == WAREHOUSE ? machines(lx, off, lz, mx, mz) : kind == CONTAINERS ? containers(off, mx, mz, q) : caveTanks(off, mx, mz);
+            if (off == 0) {
+                if (p != Part.AIR) {
+                    return p;
+                }
+                double u = h(0xB410, lx, lz);
+                if (u < 0.015) {
+                    return Part.PUDDLE;
+                }
+                return u < 0.25 ? Part.RUBBLE : rock(lx, 0, lz);
+            }
+            if (p != Part.AIR) {
+                return p;
+            }
+            // rock mounds on free floor, chains and cables hanging from the ceiling
+            if (off <= 2 && cavePartFree(lx, lz, mx, mz, q, kind)) {
+                double v = noise(lx, lz, 5, 4);
+                int mound = v > 0.8 ? 2 : v > 0.64 ? 1 : 0;
+                if (off <= mound) {
+                    return off == mound && h(0xB411, lx, lz) < 0.3 ? Part.RUBBLE : rock(lx, off, lz);
+                }
+            }
+            int cb = ceilingBottom(lx, lz, mx, mz);
+            if (h(0xB412, lx, lz) < 0.012 && off >= cb - 1 - (int) (h(0xB413, lx, lz) * 7)) {
+                return Part.CHAIN;
+            }
+            return pole(lx, off, lz, mx, mz, false) == Part.LAMP ? Part.LAMP : pole(lx, off, lz, mx, mz, false) == Part.POLE ? Part.STEEL : Part.AIR;
+        }
+
+        private boolean cavePartFree(int lx, int lz, int mx, int mz, int q, int kind) {
+            for (int o = 1; o <= 3; o++) {
+                Part p = kind == WAREHOUSE ? machines(lx, o, lz, mx, mz) : kind == CONTAINERS ? containers(o, mx, mz, q) : caveTanks(o, mx, mz);
+                if (p != Part.AIR) {
+                    return false;
+                }
+            }
+            return pole(lx, 1, lz, mx, mz, false) == Part.AIR;
+        }
+
+        static final int[] MACHINE_X = {20, 33, 46, 59};
+        static final int[] MACHINE_Z = {20, 33, 46, 59};
+
+        /** The machine hall: rows of big machines joined by conveyors, with pipes overhead. */
+        private Part machines(int lx, int off, int lz, int mx, int mz) {
+            for (int i = 0; i < MACHINE_X.length; i++) {
+                for (int j = 0; j < MACHINE_Z.length; j++) {
+                    int a = mx - MACHINE_X[i];
+                    int b = mz - MACHINE_Z[j];
+                    int id = i * 4 + j;
+                    int hgt = 5 + (int) (h(0xB420, id, quarterOf(lx, lz)) * 4);
+                    if (Math.abs(a) <= 3 && Math.abs(b) <= 2) {
+                        boolean edge = Math.abs(a) == 3 || Math.abs(b) == 2;
+                        if (off == 0) {
+                            return Part.HAZARD;
+                        }
+                        if (off < hgt) {
+                            if (edge && Math.abs(b) == 2 && (off == 2 || off == 3) && Math.abs(a) <= 1) {
+                                return Part.GAUGES;
+                            }
+                            return Part.MACHINE;
+                        }
+                        if (off == hgt) {
+                            if (a == 0 && b == 0) {
+                                return Part.LAMP;                          // the red warning light on top
+                            }
+                            return !edge && (a + b) % 2 == 0 ? Part.VENT : edge ? Part.RAILING : Part.AIR;
+                        }
+                        if (a == 2 && b == 1 && off <= hgt + 7) {
+                            return Part.STEEL;                             // exhaust stack
+                        }
+                        return Part.AIR;
+                    }
+                    // conveyor from this machine to the next one along x
+                    if (b == 0 && a > 3 && a < 10 && i < MACHINE_X.length - 1 && off == 1) {
+                        return Part.CONVEYOR;
+                    }
+                    if (b == 0 && a > 3 && a < 10 && i < MACHINE_X.length - 1 && off == 0) {
+                        return Part.HAZARD;
+                    }
+                }
+            }
+            // overhead pipe bundles along both axes, on steel supports
+            boolean pipeRow = (mz - 26) % 13 == 0 && mz >= 26 && mz <= 52 && mx >= 14 && mx <= 64;
+            boolean pipeCol = (mx - 26) % 13 == 0 && mx >= 26 && mx <= 52 && mz >= 14 && mz <= 64;
+            if ((pipeRow || pipeCol) && off == 11) {
+                return Part.PIPES;
+            }
+            if (pipeRow && pipeCol && off >= 1 && off < 11) {
+                return Part.STEEL;
+            }
+            return Part.AIR;
+        }
+
+        /** The tank farm: four big riveted tanks with a catwalk ring, joined by pipes. */
+        private Part caveTanks(int off, int mx, int mz) {
+            int[][] centres = {{26, 26}, {26, 50}, {50, 26}, {50, 50}};
+            for (int[] c : centres) {
+                int dx = mx - c[0];
+                int dz = mz - c[1];
+                int d2 = dx * dx + dz * dz;
+                if (d2 <= 49 && off <= 18) {
+                    if (off == 0) {
+                        return Part.HAZARD;
+                    }
+                    return off == 3 || off == 13 ? Part.TANK_BAND : Part.TANK;
+                }
+                if (off == 19 && d2 <= 30) {
+                    return dx == 0 && dz == 0 ? Part.TANK : Part.TANK;
+                }
+                if (off == 20 && d2 <= 9) {
+                    return dx == 0 && dz == 0 ? Part.LAMP : Part.TANK;
+                }
+                if (off == 11 && d2 > 49 && d2 <= 72) {
+                    return Part.CATWALK;
+                }
+                if (off == 12 && d2 > 64 && d2 <= 80) {
+                    return Part.RAILING;
+                }
+                if (off >= 1 && off <= 10 && (d2 == 65 || d2 == 68) && (dx == 0 || dz == 0 || Math.abs(dx) == Math.abs(dz) + 1)) {
+                    return Part.STEEL;                                     // catwalk supports
+                }
+            }
+            if (off == 6 && ((mx == 26 || mx == 50) && mz >= 26 && mz <= 50 || (mz == 26 || mz == 50) && mx >= 26 && mx <= 50)) {
+                return Part.PIPES;
+            }
+            if (off >= 1 && off <= 5 && (mx == 38 && mz % 12 == 2 && mz >= 26 && mz <= 50 || mz == 38 && mx % 12 == 2 && mx >= 26 && mx <= 50)) {
+                return Part.STEEL;
+            }
+            return Part.AIR;
+        }
+
         /** World positions of every lamp of the yard (the ones that go out at STOP). Computed once. */
         public synchronized List<int[]> lamps(int regionBlocks) {
             if (lamps != null) {
@@ -399,7 +625,7 @@ public final class LightsOut {
             int bz = rz * regionBlocks;
             for (int lx = YARD0; lx <= W - YARD0; lx++) {
                 for (int lz = YARD0; lz <= W - YARD0; lz++) {
-                    for (int off = 1; off < H - 1; off++) {
+                    for (int off = 1; off < h - 1; off++) {
                         if (part(lx, off, lz, false) == Part.LAMP) {
                             out.add(new int[]{bx + lx, yBase + off, bz + lz});
                         }
@@ -427,13 +653,14 @@ public final class LightsOut {
     }
 
     private Site build(int rx, int rz) {
-        int[] range = Megastructures.storeyRange(p, STOREYS);
+        boolean cave = p.cfg.v5();
+        int[] range = Megastructures.storeyRange(p, cave ? CAVE_STOREYS : STOREYS);
         if (range[1] <= range[0]) {
             return null;
         }
         Hashing.Rng rng = new Hashing.Rng(Hashing.hash(p.seed, rx, rz, 0xB000, 0));
         int s0 = rng.range(range[0], range[1]);
-        return new Site(rx, rz, s0, p.floorY(s0), p.seed);
+        return new Site(rx, rz, s0, p.floorY(s0), p.seed, cave);
     }
 
     public boolean overlaps(int rx, int rz, Room r) {
@@ -441,7 +668,7 @@ public final class LightsOut {
             return false;
         }
         Site s = site(rx, rz);
-        return s != null && Megastructures.overlapsBand(r, s.s0, STOREYS);
+        return s != null && Megastructures.overlapsBand(r, s.s0, s.storeys);
     }
 
     public boolean contains(int x, int y, int z) {

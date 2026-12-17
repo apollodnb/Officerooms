@@ -320,7 +320,7 @@
     "light_spacing": 7,
     "dim_light_spacing": 11
    },
-   "content_version": 4,
+   "content_version": 5,
    "special_rooms": {
     "outpost_chance": 0.012,
     "hideout_attempts": 12,

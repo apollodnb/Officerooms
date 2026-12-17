@@ -37,6 +37,7 @@ public final class OfficeRooms {
         de.officerooms.megastructure.CinemaBlocks.init();
         de.officerooms.megastructure.MallBlocks.init();
         de.officerooms.megastructure.LightsOutBlocks.init();              // 0.45.0
+        de.officerooms.megastructure.HomeBlocks.init();                   // 0.46.0
         de.officerooms.megastructure.LightsOutEvents.register();
         de.officerooms.block.OfficeFurniture.init();
         de.officerooms.worldgen.ContentVersion.register();
