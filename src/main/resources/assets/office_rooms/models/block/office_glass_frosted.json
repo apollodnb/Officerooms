@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "office_rooms:block/office_glass_frosted"
+ },
+ "render_type": "minecraft:translucent"
+}

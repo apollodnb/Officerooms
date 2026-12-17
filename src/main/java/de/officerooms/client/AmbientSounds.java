@@ -40,7 +40,8 @@ public final class AmbientSounds {
             new Entry(ModSounds.AMB_VOICES, 4, false), new Entry(ModSounds.AMB_WHISPER, 1, true),
             new Entry(ModSounds.AMB_WIND, 8, false), new Entry(ModSounds.AMB_BEHIND, 2, true),
             new Entry(ModSounds.AMB_BUZZ, 14, false), new Entry(ModSounds.AMB_VENT, 7, false),       // 0.18.0
-            new Entry(ModSounds.AMB_PIPE, 7, false), new Entry(ModSounds.AMB_DISTANT, 3, false)};
+            new Entry(ModSounds.AMB_PIPE, 7, false), new Entry(ModSounds.AMB_DISTANT, 3, false),
+            new Entry(ModSounds.AMB_PHONE, 2, false)};                                                  // 0.47.0
     private static final Entry[] LUSH = {
             new Entry(ModSounds.AMB_RUSTLE, 18, false), new Entry(ModSounds.AMB_DRIP, 14, false),
             new Entry(ModSounds.AMB_WIND, 10, false), new Entry(ModSounds.AMB_CREAK, 6, false),

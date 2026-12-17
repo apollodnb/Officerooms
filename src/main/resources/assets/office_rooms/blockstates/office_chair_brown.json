@@ -4,7 +4,7 @@
    "model": "office_rooms:block/office_chair_brown_0"
   },
   "facing=north,part=1": {
-   "model": "office_rooms:block/office_chair_brown_0"
+   "model": "office_rooms:block/office_chair_brown_1"
   },
   "facing=north,part=2": {
    "model": "office_rooms:block/office_chair_brown_0"
@@ -23,7 +23,7 @@
    "y": 90
   },
   "facing=east,part=1": {
-   "model": "office_rooms:block/office_chair_brown_0",
+   "model": "office_rooms:block/office_chair_brown_1",
    "y": 90
   },
   "facing=east,part=2": {
@@ -47,7 +47,7 @@
    "y": 180
   },
   "facing=south,part=1": {
-   "model": "office_rooms:block/office_chair_brown_0",
+   "model": "office_rooms:block/office_chair_brown_1",
    "y": 180
   },
   "facing=south,part=2": {
@@ -71,7 +71,7 @@
    "y": 270
   },
   "facing=west,part=1": {
-   "model": "office_rooms:block/office_chair_brown_0",
+   "model": "office_rooms:block/office_chair_brown_1",
    "y": 270
   },
   "facing=west,part=2": {

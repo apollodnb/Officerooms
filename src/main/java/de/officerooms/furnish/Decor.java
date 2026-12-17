@@ -32,6 +32,18 @@ public final class Decor {
     public static final int HOTEL_SCONCE = 27;
     /** 0.35.0: a water slide opening (right click: slide into the Poolrooms). */
     public static final int SLIDE_ENTRANCE = 28;
+    /** 0.47.0: wall details (new worlds, placed sparsely). */
+    public static final int POSTER_TEAMWORK = 29;
+    public static final int POSTER_SYNERGY = 30;
+    public static final int POSTER_SAFETY = 31;
+    public static final int NOTICE_BOARD = 32;
+    public static final int EXTINGUISHER = 33;
+    public static final int EXIT_SIGN = 34;
+    public static final int LIGHT_SWITCH = 35;
+    public static final int THERMOSTAT = 36;
+    public static final int VENT_GRILLE = 37;
+    public static final int AREA_MAP = 38;
+    public static final int HANGING_CABLES = 39;
 
     private Decor() {
     }

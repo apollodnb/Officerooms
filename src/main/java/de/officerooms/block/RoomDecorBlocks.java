@@ -32,7 +32,7 @@ import java.util.List;
  */
 public final class RoomDecorBlocks {
 
-    enum Fx { NONE, DRIP, TICK, BELL, PHONE, STATIC, HUM, SLIDE }
+    enum Fx { NONE, DRIP, TICK, BELL, PHONE, STATIC, HUM, SLIDE, FAN }
 
     /** Facing decoration with a shape that turns with the block (models face north). */
     public static class Piece extends DecorBlock {
@@ -85,6 +85,9 @@ public final class RoomDecorBlocks {
                 if (rnd.nextInt(6) == 0) {
                     level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.12F, 1.8F, false);
                 }
+            } else if (fx == Fx.FAN && rnd.nextInt(50) == 0) {           // 0.47.0: a fan somewhere behind the grille
+                level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, de.officerooms.core.ModSounds.VENT_FAN.get(),
+                        SoundSource.BLOCKS, 0.5F, 0.9F + rnd.nextFloat() * 0.2F, false);
             } else if (fx == Fx.HUM && rnd.nextInt(60) == 0) {
                 level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 0.18F, 1.7F, false);
             } else if (fx == Fx.BELL && rnd.nextInt(900) == 0) {
@@ -167,6 +170,18 @@ public final class RoomDecorBlocks {
         piece("hotel_sconce", MapColor.GOLD, SoundType.GLASS, 9, Fx.NONE, 5, 4, 11, 11, 13, 16);
         // 0.35.0: the opening of a water slide in an office wall
         piece("slide_entrance", MapColor.SNOW, SoundType.STONE, 3, Fx.SLIDE, 0, 0, 11, 16, 16, 16);
+        // 0.47.0: wall details, all flat against the wall (back at z 16)
+        piece("poster_teamwork", MapColor.SNOW, SoundType.WOOL, 0, Fx.NONE, 2, 1, 15, 14, 15, 16);
+        piece("poster_synergy", MapColor.SNOW, SoundType.WOOL, 0, Fx.NONE, 2, 1, 15, 14, 15, 16);
+        piece("poster_safety", MapColor.SNOW, SoundType.WOOL, 0, Fx.NONE, 2, 1, 15, 14, 15, 16);
+        piece("notice_board", MapColor.WOOD, SoundType.WOOD, 0, Fx.NONE, 0, 2, 15, 16, 14, 16);
+        piece("extinguisher_cabinet", MapColor.COLOR_RED, SoundType.METAL, 0, Fx.NONE, 3, 0, 12, 13, 14, 16);
+        piece("exit_sign", MapColor.COLOR_GREEN, SoundType.GLASS, 6, Fx.NONE, 3, 9, 14, 13, 14, 16);
+        piece("light_switch", MapColor.SNOW, SoundType.STONE, 0, Fx.NONE, 6, 5, 15, 10, 11, 16);
+        piece("thermostat", MapColor.SNOW, SoundType.STONE, 0, Fx.NONE, 5, 5, 15, 11, 11, 16);
+        piece("vent_grille", MapColor.COLOR_GRAY, SoundType.METAL, 0, Fx.FAN, 2, 2, 15, 14, 14, 16);
+        piece("area_map", MapColor.SNOW, SoundType.WOOD, 0, Fx.NONE, 1, 2, 15, 15, 14, 16);
+        piece("hanging_cables", MapColor.COLOR_BLACK, SoundType.WOOL, 0, Fx.NONE, 4, 0, 4, 12, 16, 12);
     }
 
     public static BlockState decor(int index, Direction front) {
