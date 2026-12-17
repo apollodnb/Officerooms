@@ -3,6 +3,13 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.47.3
+
+- **Brighter again**: now about 50 % less dark than 0.47.1 wherever there is light; pitch-black spots 20 % lighter.
+  Blackouts and the STOP of Lights Out stay dark.
+
+---
+
 ## 0.47.2
 
 - **Brighter**: the Office Rooms are about 40 % less dark wherever there is some light. Pitch-black spots (light
