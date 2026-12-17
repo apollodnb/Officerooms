@@ -3,6 +3,44 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.45.0
+
+**A new mob that looks like one of us, and a new place where you must not move.**
+
+## The Skinstealer
+- From far away it looks like a normal player: a default skin, clothes and a name tag. It waves at you and walks
+  towards you like someone who is happy to see another survivor.
+- When it gets close (or when you hit it), the skin tears open and it shows what it is: a tall, thin creature with
+  long arms and a split head. Then it is fast and hits very hard (16 damage by default).
+- It dies as easily as a Hound. If it finds no one for a while, it puts the skin back on.
+- It roams the normal Office Rooms (not the megastructures), at most one per player.
+- Config: `skinstealer` section (damage, reveal distance, spawn chance, rooms per mob).
+
+## Lights Out (new megastructure)
+- A pitch-black industrial yard inside the office: warehouses with racks, container stacks, tanks, roads with pole
+  lamps and a two-storey shift office. The walkway around it is lit, the yard is fenced off.
+- An old works sign at the gate: *Listen to the loudspeakers. GO - WAIT - STOP. Stop means lights out. Whoever moves
+  will be found. Hold nothing that shines.*
+- The loudspeakers switch between **GO**, **WAIT** and **STOP**. At STOP every lamp goes out. Only your own torches
+  and lamps still glow, and that is exactly what draws the Flayed.
+- At STOP: do not move and hold nothing that glows. Anyone who does is found, and the Flayed's attack is deadly.
+- Surviving a STOP in the yard gives an advancement.
+- **Wages Office vault** in the shift office: security door level 2. Inside: the **Main Breaker Handle** (a new key
+  part) and a Level 3 access card.
+- `/officerooms locate lights_out`, `/officerooms goto lights_out`, `/officerooms lightsout status|go|wait|stop`.
+- Config: `lights_out` section (phase lengths, Flayed per STOP).
+
+## Key
+- The key now needs ten things. Because a crafting grid has only nine slots, it is made in two steps:
+  - **Key Blank**: pearl, photo, thread, room key 000 and humming fuse.
+  - **Underside Key**: Key Blank, badge, ticket, pin, compass and the new Main Breaker Handle.
+- The quest book and Okafor's note ("The Ten Things") were updated.
+
+## Notes
+- New content only appears in new worlds (content version 4).
+
+---
+
 ## 0.44.0
 
 **Office Rooms now brings its own office furniture. OfficeCraft is no longer needed or used.**
