@@ -93,6 +93,9 @@ public final class Hideouts {
         long seed = Hashing.hash(p.seed, baseX + h.x0(), baseZ + h.z0(), h.s(), 0x9304);
         Ctx c = new Ctx(level, chunk, baseX + h.x0(), p.floorY(h.s()) + 1, baseZ + h.z0(), RandomSource.create(seed), p.seed);
         door(c, h);
+        if (p.cfg.v5()) {
+            tape(c, h);                                             // 0.46.0: caution tape marks the entrance
+        }
         dust(c, h);
         if (h.empty()) {
             return;
@@ -141,6 +144,20 @@ public final class Hideouts {
                 c.set(ix, 0, iz, ModBlocks.LOOSE_PANEL.get().defaultBlockState());
                 c.set(ix, 1, iz, ModBlocks.LOOSE_PANEL.get().defaultBlockState());
             }
+        }
+    }
+
+    /** 0.46.0: caution tape on the office side of the entrance: both sides and over the top, crossed at the corners. */
+    private static void tape(Ctx c, Extras.Hideout h) {
+        int ix = h.w() / 2;
+        int iz = h.d();                                            // the office floor just outside the south wall
+        int[][] cells = {{ix - 1, 0, 2}, {ix - 1, 1, 2}, {ix + 1, 0, 1}, {ix + 1, 1, 1}, {ix, 2, 0}, {ix - 1, 2, 4}, {ix + 1, 2, 3}};
+        for (int[] t : cells) {
+            BlockPos pos = c.at(t[0], t[1], iz);
+            if (!c.mine(pos) || !c.level.getBlockState(pos).isAir()) {
+                continue;
+            }
+            c.level.setBlock(pos, de.officerooms.block.RoomKit.p(de.officerooms.block.RoomKit.CAUTION_TAPE, Direction.SOUTH, t[2]), 2);
         }
     }
 

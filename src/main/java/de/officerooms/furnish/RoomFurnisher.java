@@ -532,7 +532,8 @@ public final class RoomFurnisher {
     private Result specialRoom(de.officerooms.special.SpecialType special, boolean dark) {
         RoomType type = RoomType.of(special);
         String lighting = switch (special) {
-            case VILLAGER_OUTPOST, OASIS, CANTEEN, DEPARTURE_GATE -> "normal";
+            case VILLAGER_OUTPOST, OASIS, CANTEEN, DEPARTURE_GATE, LECTURE_HALL, PRESENTATION_HALL, LAB, MEETING_SUITE, LOBBY -> "normal";
+            case SERVER_HALL -> "dim";
             case COLD_STORAGE, MAIL_ROOM, RAIN_ROOM -> "dim";
             case LAST_MEETING -> "partial";
             case WATER_OFFICE -> "dim";

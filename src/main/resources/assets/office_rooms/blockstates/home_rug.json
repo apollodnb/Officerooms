@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "office_rooms:block/home_rug"
+  },
+  "facing=east": {
+   "model": "office_rooms:block/home_rug"
+  },
+  "facing=south": {
+   "model": "office_rooms:block/home_rug"
+  },
+  "facing=west": {
+   "model": "office_rooms:block/home_rug"
+  }
+ }
+}

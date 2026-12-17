@@ -1,0 +1,45 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "w": "office_rooms:block/home_wood_dark",
+  "p0": "office_rooms:block/home_picture_0",
+  "p1": "office_rooms:block/home_picture_1",
+  "p2": "office_rooms:block/home_picture_2",
+  "p3": "office_rooms:block/home_picture_3",
+  "particle": "office_rooms:block/home_wood_dark"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    2,
+    15
+   ],
+   "to": [
+    15,
+    14,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#p3"
+    },
+    "south": {
+     "texture": "#w"
+    },
+    "east": {
+     "texture": "#w"
+    },
+    "west": {
+     "texture": "#w"
+    },
+    "up": {
+     "texture": "#w"
+    },
+    "down": {
+     "texture": "#w"
+    }
+   }
+  }
+ ]
+}

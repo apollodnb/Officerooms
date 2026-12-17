@@ -40,7 +40,7 @@ public final class AtriumPlanner {
         if (totalWeight <= 0) {
             return out;
         }
-        int attempts = (int) Math.round(storeys * a.density());
+        int attempts = (int) Math.round(storeys * a.density() * (cfg.v5() ? 3.4 : 1.0));   // 0.46.0: about 2.5x as many atria in new worlds (overlaps drop some)
         for (int i = 0; i < attempts; i++) {
             GenSettings.AtriumClass c = pick(a.classes(), totalWeight, rng);
             int w = rng.range(c.minW(), c.maxW());

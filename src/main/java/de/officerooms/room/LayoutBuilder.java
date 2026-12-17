@@ -65,7 +65,7 @@ public final class LayoutBuilder {
         this.own = new int[storeys * ru * ru];
         Arrays.fill(own, -1);
         this.mustWalk = new BitSet(own.length);
-        for (GenSettings.HeightBand b : cfg.roomHeights()) {
+        for (GenSettings.HeightBand b : heights()) {
             heightTotalWeight += Math.max(0, b.weight());
         }
         for (GenSettings.RoomSize t : cfg.roomSizes()) {
@@ -386,6 +386,14 @@ public final class LayoutBuilder {
         return cfg.roomSizes().get(0);
     }
 
+    /** 0.46.0: new worlds get far more rooms with a high ceiling. */
+    private static final List<GenSettings.HeightBand> V5_HEIGHTS = List.of(new GenSettings.HeightBand(4, 4, 60),
+            new GenSettings.HeightBand(5, 8, 27), new GenSettings.HeightBand(9, 16, 10), new GenSettings.HeightBand(17, 28, 3));
+
+    private List<GenSettings.HeightBand> heights() {
+        return cfg.v5() && cfg.roomHeights().equals(GenSettings.DEFAULT.roomHeights()) ? V5_HEIGHTS : cfg.roomHeights();
+    }
+
     private int drawHeight(Rng rng) {
         if (pendingTall > 0) {
             int h = pendingTall;
@@ -393,7 +401,7 @@ public final class LayoutBuilder {
             return h;
         }
         int r = rng.nextInt(Math.max(1, heightTotalWeight));
-        for (GenSettings.HeightBand b : cfg.roomHeights()) {
+        for (GenSettings.HeightBand b : heights()) {
             r -= Math.max(0, b.weight());
             if (r < 0) {
                 return Math.max(3, rng.range(b.min(), b.max()));

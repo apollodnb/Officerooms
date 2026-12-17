@@ -738,7 +738,8 @@ public final class OfficeRoomsCommands {
     private static final java.util.List<String> LOCATE_TYPES = java.util.List.of("all", "poolrooms", "neighbourhood", "maze",
             "maze_vault", "hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "lights_out", "elevator", "secure_storage", "hideout", "villager_outpost", "lush_cave", "water_office", "sculk_office", "abandoned_camp", "oasis", "exit_room",
             "maintenance_room", "supply_closet", "forgotten_break_room", "security_office", "research_lab", "concealed_room",
-            "cold_storage", "last_meeting", "mail_room", "rain_room", "canteen", "arcade", "departure_gate", "outpost", "shrine", "ship");
+            "cold_storage", "last_meeting", "mail_room", "rain_room", "canteen", "arcade", "departure_gate", "outpost", "shrine", "ship",
+            "lecture_hall", "presentation_hall", "lab", "meeting_suite", "lobby", "server_hall", "corridor_hump");
 
     private record Hit(String what, int x, int y, int z, int storey, double dist) {
     }
@@ -826,10 +827,33 @@ public final class OfficeRoomsCommands {
         int total = 0;
         for (String t : types) {
             java.util.List<Hit> hits = new java.util.ArrayList<>();
+            if (t.equals("corridor_hump")) {                         // 0.46.0
+                de.officerooms.special.SpecialDecorator sd = ((OfficeChunkGenerator) level.getChunkSource().getGenerator()).specials(s);
+                int rx0 = p.regionOf(from.getX());
+                int rz0 = p.regionOf(from.getZ());
+                int ps = p.storeyOf(from.getY());
+                for (int rx = rx0 - 1; rx <= rx0 + 1; rx++) {
+                    for (int rz = rz0 - 1; rz <= rz0 + 1; rz++) {
+                        for (de.officerooms.room.Room r : p.layout(rx, rz).rooms) {
+                            if (Math.abs(r.bottom - ps) > 3 || !sd.humpCorridor(rx, rz, r)) {
+                                continue;
+                            }
+                            var ops = sd.plan(rx, rz, r).ops();
+                            if (!ops.isEmpty()) {
+                                var o = ops.get(ops.size() / 2);
+                                double d = Math.sqrt(Math.pow(o.x() - from.getX(), 2) + Math.pow(o.z() - from.getZ(), 2) + Math.pow(o.y() - from.getY(), 2));
+                                hits.add(new Hit("Corridor hump", o.x(), o.y(), o.z(), r.bottom, d));
+                            }
+                        }
+                    }
+                }
+            }
             boolean mega = t.equals("poolrooms") || t.equals("neighbourhood") || t.equals("maze") || t.equals("maze_vault")
                     || t.equals("hotel") || t.equals("hotel_vault") || t.equals("industrial") || t.equals("level_fun") || t.equals("cinema") || t.equals("mall") || t.equals("lights_out")
                     || t.equals("elevator") || t.equals("secure_storage") || t.equals("hideout") || hideoutFilter(t) >= 0;
-            if (mega) {
+            if (t.equals("corridor_hump")) {
+                // collected above
+            } else if (mega) {
                 megaHits(p, t, from, all ? 12 : 30, hits);
             } else {
                 specialHits(p, level, s, t, from, hits, all ? 1 : 2);   // 0.41.0: "all" plans fewer regions (server watchdog)

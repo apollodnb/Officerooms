@@ -46,7 +46,7 @@ class LightsOutLayoutTest {
     @Test
     void layoutHolds() {
         for (long seed = 1; seed <= 6; seed++) {
-            LightsOut.Site s = new LightsOut.Site(3, -2, 20, 100, seed * 7919);
+            LightsOut.Site s = new LightsOut.Site(3, -2, 20, 100, seed * 7919, false);
             // gates in all four sides
             for (int a = LightsOut.GATE0; a < LightsOut.GATE1; a++) {
                 assertEquals(AIR, s.part(LightsOut.FENCE, 1, a, false));

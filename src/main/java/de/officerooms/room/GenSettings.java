@@ -50,6 +50,11 @@ public record GenSettings(
         return contentVersion >= 4;
     }
 
+    /** 0.46.0: content version 5: natural Neighbourhood, Lights Out cavern, new room types. */
+    public boolean v5() {
+        return contentVersion >= 5;
+    }
+
     /**
      * Raster.
      *

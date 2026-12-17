@@ -6,6 +6,7 @@ import de.officerooms.furnish.Item;
 import de.officerooms.furnish.Placement;
 import de.officerooms.furnish.RoomFurnisher;
 import net.minecraft.core.BlockPos;
+import de.officerooms.block.DecorBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -152,7 +153,7 @@ public final class FurnitureBuilder {
 
     private static boolean free(WorldGenLevel level, BlockPos p) {
         BlockState s = level.getBlockState(p);
-        return s.isAir() || s.is(Blocks.GRAY_CARPET) || s.is(Blocks.MOSS_CARPET) || de.officerooms.block.RoomDecorBlocks.isCover(s)
+        return s.isAir() || de.officerooms.block.RoomKit.isOfficeCarpet(s) || s.is(Blocks.MOSS_CARPET) || de.officerooms.block.RoomDecorBlocks.isCover(s)
                 || (s.is(Blocks.WATER) && s.getFluidState().isSource());
     }
 
@@ -214,7 +215,7 @@ public final class FurnitureBuilder {
     private static boolean surface(WorldGenLevel level, Placement pl, BlockPos pos) {
         if (pl.item() == Item.FLOOR_COVER) {
             BlockState here = level.getBlockState(pos);
-            boolean carpet = here.is(Blocks.GRAY_CARPET);
+            boolean carpet = de.officerooms.block.RoomKit.isOfficeCarpet(here);
             if (pl.variant() == 0) {
                 // tiles replace the grey wool floor (the ceiling of the storey below stays untouched)
                 if (level.getBlockState(pos.below()).is(Blocks.GRAY_WOOL) && (carpet || here.isAir())) {
@@ -455,10 +456,9 @@ public final class FurnitureBuilder {
                 set(level, pos, de.officerooms.block.RoomDecorBlocks.decor(pl.variant(), front));
                 return 1;
             }
-            case RACK -> {
-                BlockState o = Blocks.OBSERVER.defaultBlockState().setValue(BlockStateProperties.FACING, front);
-                set(level, pos, o);
-                set(level, pos.above(), o);
+            case RACK -> {                                           // 0.46.0: real server racks with blinking lights
+                set(level, pos, de.officerooms.block.ModBlocks.SERVER_RACK.get().defaultBlockState().setValue(DecorBlock.FACING, front));
+                set(level, pos.above(), de.officerooms.block.RoomKit.f(de.officerooms.block.RoomKit.SERVER_RACK_TOP, front));
                 return 2;
             }
             default -> {

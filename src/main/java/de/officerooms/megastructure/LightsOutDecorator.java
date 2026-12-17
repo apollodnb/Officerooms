@@ -163,6 +163,10 @@ public final class LightsOutDecorator {
                 }
                 int mx = LightsOut.Site.SHED0 + a;
                 int mz = LightsOut.Site.SHED0 + b;
+                if (s.cave) {                                          // 0.46.0: crates in front of the machines
+                    mx = LightsOut.Site.MACHINE_X[(int) (s.h(0xB042, q, k) * 4)];
+                    mz = LightsOut.Site.MACHINE_Z[(int) (s.h(0xB043, q, k) * 4)] + 3;
+                }
                 int lx = (q & 1) == 0 ? mx : 160 - mx;
                 int lz = (q & 2) == 0 ? mz : 160 - mz;
                 int x = bx + lx;
