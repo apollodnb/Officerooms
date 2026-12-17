@@ -128,7 +128,8 @@ public final class FurnitureBuilder {
     public static void placeWorldgenLight(WorldGenLevel level, Placement pl) {
         BlockPos pos = new BlockPos(pl.x(), pl.y(), pl.z());
         boolean strip = pl.item() == Item.LIGHT_BAR;
-        Block b = (strip ? de.officerooms.block.ModBlocks.CEILING_STRIP : de.officerooms.block.ModBlocks.CEILING_PANEL).get();
+        Block b = (strip ? de.officerooms.block.ModBlocks.CEILING_STRIP : pl.variant() == 2 ? de.officerooms.block.Atmos.CEILING_PANEL_WARM
+                : de.officerooms.block.ModBlocks.CEILING_PANEL).get();
         Direction.Axis axis = ((pl.facing() + 1) % 2 == 0) ? Direction.Axis.X : Direction.Axis.Z;
         BlockState base = b.defaultBlockState()
                 .setValue(de.officerooms.block.CeilingLightBlock.LIT, pl.lit())
@@ -236,7 +237,7 @@ public final class FurnitureBuilder {
         boolean any = false;
         BlockState tile = de.officerooms.block.RoomDecorBlocks.decor(de.officerooms.furnish.Decor.WALL_TILE, dir(pl.facing()));
         for (int h = 0; h < pl.variant(); h++) {
-            if (level.getBlockState(pos.above(h)).is(Blocks.QUARTZ_BLOCK)) {
+            if (de.officerooms.block.Atmos.isOfficeWall(level.getBlockState(pos.above(h)))) {
                 set(level, pos.above(h), tile);
                 any = true;
             }

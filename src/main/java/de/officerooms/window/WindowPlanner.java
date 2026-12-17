@@ -95,6 +95,9 @@ public final class WindowPlanner {
      */
     private static int planOfficeWindows(GenSettings cfg, long seed, RegionLayout layout, byte[] edges) {
         double chance = cfg.windows().officePairChance();
+        if (cfg.v6()) {
+            chance = Math.max(chance, 0.25);                           // 0.47.0: windows between rooms are common in new worlds
+        }
         if (chance <= 0) {
             return 0;
         }

@@ -110,6 +110,9 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> AMB_VENT = reg("ambient.liminal.vent");
     public static final DeferredHolder<SoundEvent, SoundEvent> AMB_PIPE = reg("ambient.liminal.pipe");
     public static final DeferredHolder<SoundEvent, SoundEvent> AMB_DISTANT = reg("ambient.liminal.distant");
+    /** 0.47.0: a phone ringing far away; a vent fan. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> AMB_PHONE = reg("ambient.liminal.phone");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VENT_FAN = reg("block.vent_fan");
     public static final DeferredHolder<SoundEvent, SoundEvent> AMB_MACHINE = reg("ambient.industrial.machine");
     public static final DeferredHolder<SoundEvent, SoundEvent> AMB_STEAM = reg("ambient.industrial.steam");
     public static final DeferredHolder<SoundEvent, SoundEvent> AMB_LAB = reg("ambient.lab.hum");

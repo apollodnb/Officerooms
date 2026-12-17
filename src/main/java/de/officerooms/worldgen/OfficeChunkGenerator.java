@@ -166,6 +166,122 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
         }
     }
 
+    /**
+     * 0.47.0 (content version 6): wall coverings by department zone (wainscot at the bottom, aged spots), ceiling
+     * variants (stained tiles that drip, open tiles with ducts and hanging cables, sagging tiles, exposed ceilings over
+     * high rooms, coffered ceilings over executive offices), soffits along the walls of some rooms, office glass.
+     */
+    private static final class Surfaces {
+        final BlockSampler sampler;
+        final OfficePlanner p;
+        final de.officerooms.furnish.FurnishingPlanner fp;
+        final java.util.Map<de.officerooms.room.Room, Integer> zone = new java.util.IdentityHashMap<>();
+        final java.util.Map<de.officerooms.room.Room, Integer> ceil = new java.util.IdentityHashMap<>();
+        boolean cables;
+
+        Surfaces(BlockSampler sampler, de.officerooms.furnish.FurnishingPlanner fp) {
+            this.sampler = sampler;
+            this.p = sampler.planner();
+            this.fp = fp;
+        }
+
+        double h(int x, int y, int z, int salt) {
+            return de.officerooms.core.Hashing.unit(de.officerooms.core.Hashing.hash(p.seed, x, y, z, salt));
+        }
+
+        int zoneNear(int x, int y, int z) {
+            int[][] d = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+            for (int[] o : d) {
+                de.officerooms.room.Room r = de.officerooms.room.Zones.roomAt(p, x + o[0], y, z + o[1]);
+                if (r != null && sampler.kind(x + o[0], y, z + o[1]) != BlockKind.WALL) {
+                    final int xx = x + o[0], zz = z + o[1];
+                    return zone.computeIfAbsent(r, q -> de.officerooms.room.Zones.colourOf(p, xx, zz, q));
+                }
+            }
+            return 0;
+        }
+
+        /** Replacement state for kind k at (x, y, z), or null to keep the default. */
+        BlockState state(byte k, int x, int y, int z, byte below) {
+            cables = false;
+            if (k == BlockKind.WALL) {
+                int s = p.storeyOf(y);
+                boolean low = y == p.floorY(s) + 1;
+                double depth = 1.0 - Math.max(0, Math.min(1, s / (double) Math.max(1, p.storeys)));
+                boolean stained = h(x, y, z, 0x4701) < 0.008 + 0.03 * depth;
+                return de.officerooms.block.Atmos.wall(zoneNear(x, y, z), low, stained);
+            }
+            if (k == BlockKind.CEILING) {
+                de.officerooms.room.Room r = de.officerooms.room.Zones.roomAt(p, x, y - 1, z);
+                if (r == null) {
+                    return null;
+                }
+                int c = ceil.computeIfAbsent(r, q -> ceilingKind(x, z, q));
+                if (c == 1) {
+                    return de.officerooms.block.Atmos.CEIL_EXPOSED.get().defaultBlockState();
+                }
+                if (c == 2) {
+                    return de.officerooms.block.Atmos.CEIL_COFFERED.get().defaultBlockState();
+                }
+                if (r.kind == de.officerooms.room.Room.Kind.ATRIUM || below != BlockKind.AIR) {
+                    return null;
+                }
+                int s = p.storeyOf(y - 1);
+                double depth = 1.0 - Math.max(0, Math.min(1, s / (double) Math.max(1, p.storeys)));
+                double u = h(x, y, z, 0x4702);
+                double k1 = 0.004 + 0.008 * depth;
+                if (u < k1) {
+                    cables = h(x, y, z, 0x4703) < 0.5;
+                    return de.officerooms.block.Atmos.CEIL_OPEN.get().defaultBlockState();
+                }
+                if (u < k1 + 0.012 + 0.02 * depth) {
+                    return de.officerooms.block.Atmos.CEIL_STAINED.get().defaultBlockState();
+                }
+                if (u < k1 + 0.018 + 0.025 * depth) {
+                    return de.officerooms.block.Atmos.CEIL_SAGGING.get().defaultBlockState();
+                }
+                return null;
+            }
+            if (k == BlockKind.GLASS) {
+                int s = p.storeyOf(y);
+                return h(Math.floorDiv(x, p.unit), s, Math.floorDiv(z, p.unit), 0x4704) < 0.35
+                        ? de.officerooms.block.Atmos.GLASS_FROSTED.get().defaultBlockState() : de.officerooms.block.Atmos.GLASS.get().defaultBlockState();
+            }
+            return null;
+        }
+
+        /** 0 normal tiles, 1 exposed (high rooms), 2 coffered (executive offices). */
+        int ceilingKind(int x, int z, de.officerooms.room.Room r) {
+            if (r.kind != de.officerooms.room.Room.Kind.ROOM) {
+                return 0;
+            }
+            if (r.clear >= 9) {
+                return 1;
+            }
+            int rx = p.regionOf(x);
+            int rz = p.regionOf(z);
+            if (de.officerooms.special.SpecialRooms.of(p, rx, rz, r) == de.officerooms.special.SpecialType.NONE
+                    && de.officerooms.furnish.RoomFurnisher.executive(p, rx, rz, r)) {
+                return 2;
+            }
+            return 0;
+        }
+
+        /** A soffit block in the top air layer along the walls of some rooms (y = the layer under the ceiling). */
+        BlockState soffit(int x, int y, int z) {
+            de.officerooms.room.Room r = de.officerooms.room.Zones.roomAt(p, x, y, z);
+            if (r == null || r.kind != de.officerooms.room.Room.Kind.ROOM || r.clear < 5
+                    || de.officerooms.core.Hashing.unit(de.officerooms.core.Hashing.hash(p.seed, r.index, r.bottom, 0x4705, p.regionOf(x) * 31 + p.regionOf(z))) >= 0.3) {
+                return null;
+            }
+            if (sampler.kind(x + 1, y, z) == BlockKind.WALL || sampler.kind(x - 1, y, z) == BlockKind.WALL
+                    || sampler.kind(x, y, z + 1) == BlockKind.WALL || sampler.kind(x, y, z - 1) == BlockKind.WALL) {
+                return de.officerooms.block.Atmos.SOFFIT.get().defaultBlockState();
+            }
+            return null;
+        }
+    }
+
     private ChunkAccess fill0(RandomState randomState, ChunkAccess chunk) {
         BlockSampler sampler = sampler(randomState, chunk);
         BlockState[] st = states();
@@ -176,6 +292,7 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
         int bz = chunk.getPos().getMinBlockZ();
         LevelChunkSection[] sections = chunk.getSections();
         boolean zones = sampler.planner().cfg.v5();
+        Surfaces surfaces = sampler.planner().cfg.v6() ? new Surfaces(sampler, furnishing(sampler)) : null;
         for (LevelChunkSection s : sections) {
             s.acquire();
         }
@@ -192,8 +309,25 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
                         BlockState bs = st[k];
                         if (k == BlockKind.CARPET && zones) {               // 0.46.0: department carpet colours
                             bs = de.officerooms.block.RoomKit.carpet(de.officerooms.room.Zones.colour(sampler.planner(), bx + dx, y, bz + dz));
+                        } else if (surfaces != null) {                     // 0.47.0: walls, ceilings, glass
+                            BlockState alt = surfaces.state(k, bx + dx, y, bz + dz, i > 0 ? col[i - 1] : BlockKind.AIR);
+                            if (alt != null) {
+                                bs = alt;
+                                if (surfaces.cables && i > 0 && col[i - 1] == BlockKind.AIR) {
+                                    int yb = y - 1;
+                                    sections[chunk.getSectionIndex(yb)].setBlockState(dx, yb & 15, dz,
+                                            de.officerooms.block.RoomDecorBlocks.decor(de.officerooms.furnish.Decor.HANGING_CABLES, Direction.NORTH), false);
+                                }
+                            }
                         }
                         sections[chunk.getSectionIndex(y)].setBlockState(dx, y & 15, dz, bs, false);
+                        if (surfaces != null && k == BlockKind.CEILING && i > 0 && col[i - 1] == BlockKind.AIR) {
+                            BlockState sof = surfaces.soffit(bx + dx, y - 1, bz + dz);
+                            if (sof != null) {
+                                int yb = y - 1;
+                                sections[chunk.getSectionIndex(yb)].setBlockState(dx, yb & 15, dz, sof, false);
+                            }
+                        }
                     }
                 }
             }

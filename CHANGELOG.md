@@ -3,6 +3,32 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.47.0
+
+**Walls, ceilings and atmosphere.** New content only appears in new worlds (content version 6).
+
+## Walls
+- **Wallpaper by department**: grey-blue, mint and beige pinstripe, some areas with a wooden wainscot and a chair rail.
+  The colours follow the carpet zones of 0.46.0; the grey areas keep the classic white walls.
+- **Ageing**: water stains and peeling corners now and then, more the deeper you go.
+- **Wall details, placed sparingly**: posters (TEAMWORK, SYNERGY, SAFETY FIRST), notice boards, fire extinguisher
+  cabinets, glowing EXIT signs, light switches, thermostats, humming vent grilles and floor maps that say YOU ARE HERE.
+- **Windows between rooms are much more common**, in clear or frosted office glass.
+
+## Ceilings
+- **Broken drop ceilings**: stained tiles that drip, missing tiles with ducts and cables behind them (sometimes cables
+  hanging down), sagging tiles. More of them on the lower storeys.
+- **Different ceilings**: exposed concrete with steel beams and pipes over high rooms and server halls, acoustic panels
+  in lecture and presentation halls, coffered wooden ceilings in executive offices.
+- **Soffits**: some rooms have a lowered ceiling edge along their walls.
+- **Light**: some rooms have warm white panels; a few panels are faulty and spark and buzz; dust drifts in the light.
+
+## Atmosphere
+- A phone rings somewhere far away. Vent fans hum behind their grilles.
+- Traces of people: now and then a coat over an office chair, a screen saver still running.
+
+---
+
 ## 0.46.0
 
 **More kinds of rooms, a real neighbourhood, and Lights Out deep underground.** New content only appears in new worlds

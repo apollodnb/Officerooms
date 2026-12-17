@@ -55,6 +55,11 @@ public record GenSettings(
         return contentVersion >= 5;
     }
 
+    /** 0.47.0: content version 6: wallpapers, broken ceilings, soffits, office glass, wall details, more interior windows. */
+    public boolean v6() {
+        return contentVersion >= 6;
+    }
+
     /**
      * Raster.
      *

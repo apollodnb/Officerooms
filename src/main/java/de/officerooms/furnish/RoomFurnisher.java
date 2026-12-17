@@ -165,6 +165,9 @@ public final class RoomFurnisher {
             if (rng.chance(f.waterCoolerChance()) && !lightsOnly) {
                 waterCooler();
             }
+            if (!lightsOnly && !dark && p.cfg.v6()) {
+                corridorDetails();                                       // 0.47.0
+            }
             if (!dark) {
                 corridorLights(lighting);
             }
@@ -214,6 +217,9 @@ public final class RoomFurnisher {
         if (!lightsOnly && !dark && type != RoomType.EMPTY && rng.chance(0.15)) {
             hazardMonitor();
         }
+        if (!lightsOnly && !dark && p.cfg.v6()) {
+            wallDetails(type);                                           // 0.47.0
+        }
         if (!lightsOnly && p.cfg.modern() && rng.chance(0.004)) {
             onWall(Decor.SLIDE_ENTRANCE, 0);                             // 0.35.0: rare
         }
@@ -229,6 +235,15 @@ public final class RoomFurnisher {
      * The new standard rooms are rolled with their own random stream, so every room that does not become
      * one of them keeps exactly the layout it had before (also in existing worlds).
      */
+    /** 0.47.0: cheap check (no furnishing) whether an ordinary room becomes an executive office. */
+    public static boolean executive(OfficePlanner p, int rx, int rz, Room r) {
+        if (r.sealed || r.cells == 0 || r.cells > 30 || r.kind != Room.Kind.ROOM) {
+            return false;
+        }
+        int x = new Rng(Hashing.hash(p.seed, rx, rz, 0xFC, r.index)).nextInt(1000);
+        return r.cells <= 9 ? x >= 25 && x < 85 : x >= 20 && x < 70;
+    }
+
     private RoomType extraType() {
         int x = new Rng(Hashing.hash(p.seed, rx, rz, 0xFC, r.index)).nextInt(1000);
         if (r.cells <= 9) {
@@ -1226,7 +1241,84 @@ public final class RoomFurnisher {
         if (!lightAllowed(bx, bz)) {
             return;
         }
-        out.add(new Placement(it, wx(bx), topY, wz(bz), facing, lit ? 1 : 0, null));
+        // 0.47.0: some rooms have warm white panels (variant 2)
+        boolean warm = lit && it == Item.LIGHT && p.cfg.v6() && Hashing.unit(Hashing.hash(p.seed, rx, rz, 0x4706, r.index)) < 0.3;
+        out.add(new Placement(it, wx(bx), topY, wz(bz), facing, lit ? (warm ? 2 : 1) : 0, null));
+    }
+
+    // -------------------------------------------------------------------------------------------
+    // 0.47.0: sparse wall details (new worlds)
+    // -------------------------------------------------------------------------------------------
+
+    /** One wall detail on a random free wall tile. */
+    private boolean wallDetail(Rng d, int kind, int dy) {
+        List<int[]> walls = wallTiles();
+        for (int t = 0; t < 8 && !walls.isEmpty(); t++) {
+            int[] w = walls.get(d.nextInt(walls.size()));
+            if (place(null, deco(w[0], w[1], w[2], dy, kind))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void wallDetails(RoomType type) {
+        Rng d = new Rng(Hashing.hash(p.seed, rx, rz, 0x4707, r.index));
+        int[] poster = {Decor.POSTER_TEAMWORK, Decor.POSTER_SYNERGY, Decor.POSTER_SAFETY};
+        int high = wallY(2);
+        List<int[]> pick = new ArrayList<>();                            // {kind, dy, chance in %}
+        switch (type) {
+            case STANDARD_OFFICE, OPEN_OFFICE -> {
+                pick.add(new int[]{poster[d.nextInt(3)], 1, 30});
+                pick.add(new int[]{Decor.NOTICE_BOARD, 1, 20});
+                pick.add(new int[]{Decor.LIGHT_SWITCH, 1, 35});
+                pick.add(new int[]{Decor.THERMOSTAT, 1, 20});
+                pick.add(new int[]{Decor.VENT_GRILLE, high, 15});
+            }
+            case MEETING_ROOM, TRAINING_ROOM -> {
+                pick.add(new int[]{poster[d.nextInt(3)], 1, 30});
+                pick.add(new int[]{Decor.THERMOSTAT, 1, 30});
+                pick.add(new int[]{Decor.VENT_GRILLE, high, 20});
+            }
+            case BREAK_ROOM -> {
+                pick.add(new int[]{Decor.NOTICE_BOARD, 1, 45});
+                pick.add(new int[]{poster[d.nextInt(3)], 1, 25});
+            }
+            case SERVER_ROOM -> {
+                pick.add(new int[]{Decor.VENT_GRILLE, high, 60});
+                pick.add(new int[]{Decor.EXTINGUISHER, 0, 50});
+            }
+            case ARCHIVE -> pick.add(new int[]{Decor.EXTINGUISHER, 0, 30});
+            case RECEPTION -> {
+                pick.add(new int[]{Decor.AREA_MAP, 1, 40});
+                pick.add(new int[]{poster[d.nextInt(3)], 1, 30});
+            }
+            default -> pick.add(new int[]{Decor.VENT_GRILLE, high, 20});
+        }
+        int placed = 0;
+        for (int[] k : pick) {
+            if (placed >= 2) {
+                break;
+            }
+            if (d.nextInt(100) < k[2] && wallDetail(d, k[0], k[1])) {
+                placed++;
+            }
+        }
+    }
+
+    private void corridorDetails() {
+        Rng d = new Rng(Hashing.hash(p.seed, rx, rz, 0x4708, r.index));
+        int high = wallY(2);
+        int[][] pick = {{Decor.EXTINGUISHER, 0, 6}, {Decor.EXIT_SIGN, high, 6}, {Decor.AREA_MAP, 1, 4}, {Decor.VENT_GRILLE, high, 8}};
+        int placed = 0;
+        for (int[] k : pick) {
+            if (placed >= 1) {
+                break;
+            }
+            if (d.nextInt(100) < k[2] && wallDetail(d, k[0], k[1])) {
+                placed++;
+            }
+        }
     }
 
     /**

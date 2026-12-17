@@ -17,22 +17,32 @@ public final class Zones {
 
     /** Carpet colour (0 grey … 5 beige) of the room at walk level {@code y}, or 0. */
     public static int colour(OfficePlanner p, int x, int y, int z) {
+        Room r = roomAt(p, x, y, z);
+        return r == null ? 0 : colourOf(p, x, z, r);
+    }
+
+    /** 0.47.0: the room whose grid cell contains (x, y, z), or null. */
+    public static Room roomAt(OfficePlanner p, int x, int y, int z) {
         int s = p.storeyOf(y);
         int rx = p.regionOf(x);
         int rz = p.regionOf(z);
         RegionLayout l = p.layout(rx, rz);
         if (s < 0 || s >= l.storeys) {
-            return 0;
+            return null;
         }
         int ux = Math.floorMod(x, p.regionBlocks) / p.unit;
         int uz = Math.floorMod(z, p.regionBlocks) / p.unit;
         if (ux >= l.ru || uz >= l.ru) {
-            return 0;
+            return null;
         }
-        Room r = l.room(s, ux, uz);
-        if (r == null) {
-            return 0;
-        }
+        return l.room(s, ux, uz);
+    }
+
+    /** 0.47.0: zone colour of room {@code r} of the region that contains (x, z). */
+    public static int colourOf(OfficePlanner p, int x, int z, Room r) {
+        int rx = p.regionOf(x);
+        int rz = p.regionOf(z);
+        RegionLayout l = p.layout(rx, rz);
         int[] b = l.bounds(r, r.bottom);
         long cx = (long) rx * l.ru + (b[0] + b[2]) / 2;
         long cz = (long) rz * l.ru + (b[1] + b[3]) / 2;

@@ -1,0 +1,47 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "p": "office_rooms:block/exit_sign",
+  "f": "office_rooms:block/exit_sign",
+  "particle": "office_rooms:block/exit_sign"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    9,
+    14
+   ],
+   "to": [
+    13,
+    14,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#p"
+    },
+    "south": {
+     "texture": "#p"
+    },
+    "east": {
+     "texture": "#f"
+    },
+    "west": {
+     "texture": "#f"
+    },
+    "up": {
+     "texture": "#f"
+    },
+    "down": {
+     "texture": "#f"
+    }
+   },
+   "neoforge_data": {
+    "block_light": 12,
+    "sky_light": 12
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

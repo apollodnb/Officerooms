@@ -191,6 +191,12 @@ public final class SpecialDecorator {
             if (st == null) {
                 continue;
             }
+            if ("CEIL".equals(op.extra()) && !de.officerooms.block.Atmos.isOfficeCeiling(cur)) {
+                continue;                                               // 0.47.0: only over plain ceiling tiles
+            }
+            if ("WALL".equals(op.extra()) && !de.officerooms.block.Atmos.isOfficeWall(cur)) {
+                continue;
+            }
             if (st.is(Blocks.WATER) && cur.getBlock() instanceof CeilingLightBlock) {
                 level.setBlock(m, cur.setValue(CeilingLightBlock.WATERLOGGED, true), 2);
                 continue;
@@ -782,6 +788,7 @@ public final class SpecialDecorator {
          * and a screen at the front and, at the very top, a glass-walled security booth with the camera monitors.
          */
         void lectureHall() {
+            ceiling(de.officerooms.block.Atmos.CEIL_ACOUSTIC.get().defaultBlockState());
             int[] rc = rect(5);
             if (rc == null) {
                 meetingSuite();
@@ -872,6 +879,33 @@ public final class SpecialDecorator {
             }
         }
 
+        /** 0.47.0 (content version 6): ceiling tiles over the whole room (only where the plain ceiling is). */
+        void ceiling(BlockState st) {
+            if (!p.cfg.v6()) {
+                return;
+            }
+            for (int[] t : tiles()) {
+                ops.add(new Op(g.wx(t[0]), topY + 1, g.wz(t[1]), st, false, null, "CEIL"));
+            }
+        }
+
+        /** 0.47.0: the inner faces of the room's walls (only where the plain office wall is). */
+        void walls(BlockState st) {
+            if (!p.cfg.v6()) {
+                return;
+            }
+            for (int[] t : tiles()) {
+                for (int d = 0; d < 4; d++) {
+                    if (g.in(t[0] + DX[d], t[1] + DZ[d])) {
+                        continue;
+                    }
+                    for (int y = floorY; y <= topY; y++) {
+                        ops.add(new Op(g.wx(t[0] + DX[d]), y, g.wz(t[1] + DZ[d]), st, false, null, "WALL"));
+                    }
+                }
+            }
+        }
+
         /** 0.46.0: the longest door-free straight run of a corridor gets a hump: steps up, a raised stretch, steps down. */
         void corridorHump() {
             int[] rc = rect(2);
@@ -938,6 +972,7 @@ public final class SpecialDecorator {
 
         /** Presentation hall: a raised stage with steps, a lectern, a big screen, a projector and rows of chairs. */
         void presentationHall() {
+            ceiling(de.officerooms.block.Atmos.CEIL_ACOUSTIC.get().defaultBlockState());
             int[] rc = rect(5);
             if (rc == null) {
                 meetingSuite();
@@ -1168,6 +1203,7 @@ public final class SpecialDecorator {
 
         /** Server hall: raised perforated floor, rows of racks with blinking lights, cooling units, cable trays, a desk. */
         void serverHall() {
+            ceiling(de.officerooms.block.Atmos.CEIL_EXPOSED.get().defaultBlockState());
             for (int[] t : tiles()) {
                 setTile(t[0], floorY - 1, t[1], de.officerooms.block.RoomKit.SERVER_FLOOR.get().defaultBlockState());
                 setFree(g.wx(t[0]), floorY, g.wz(t[1]), Blocks.AIR.defaultBlockState());

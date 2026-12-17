@@ -122,7 +122,7 @@ public final class OfficeFurniture {
                     s.put(at(f, w, 1, 0), p(PARTITION, side, 0));
                     s.put(at(f, w, 1, 1), p(PARTITION, side, 1));
                 }
-                s.put(at(f, 0, 1, 0), p(chair(hash(master, 3)), f.getOpposite(), 0));
+                s.put(at(f, 0, 1, 0), p(chair(hash(master, 3)), f.getOpposite(), hash(master, 4) % 25 == 0 ? 1 : 0));   // 0.47.0: now and then a coat over the chair
                 s.put(at(f, 0, 1, 1), Blocks.AIR.defaultBlockState());
             }
             case "cubicle_partitions", "glass_partition" -> {
@@ -177,7 +177,7 @@ public final class OfficeFurniture {
         s.put(at(f, -1, d, 0), p(DESK, f, 0));
         s.put(at(f, 0, d, 0), p(DESK, f, 1));
         s.put(at(f, 1, d, 0), p(DESK, f, 2));
-        s.put(at(f, 0, d, 1), p(COMPUTER, f, 0));
+        s.put(at(f, 0, d, 1), p(COMPUTER, f, hash(master, 5) % 14 == 0 ? 1 : 0));   // 0.47.0: a screen saver still running
         BlockState left = switch (hash(master, 1) % 5) {
             case 0 -> p(PHONE, f, 0);
             case 1 -> p(PAPERS, f, 0);
