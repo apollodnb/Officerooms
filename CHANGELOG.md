@@ -3,6 +3,14 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.47.1
+
+- **No Peaceful in the Office Rooms.** On Peaceful no creature can appear or hurt you, so the mod felt empty. While a
+  player is in one of the mod's dimensions, Peaceful is raised to Easy and everyone gets a message. Config
+  `[difficulty] allowPeaceful` (default false) and `peacefulReplacement` (Easy, Normal or Hard).
+
+---
+
 ## 0.47.0
 
 **Walls, ceilings and atmosphere.** New content only appears in new worlds (content version 6).

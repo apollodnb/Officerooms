@@ -65,6 +65,7 @@ public final class OfficeRooms {
         de.officerooms.world.Atmosphere.register();
         de.officerooms.world.Elevators.register();
         de.officerooms.world.ElevatorRides.register();
+        de.officerooms.world.NoPeace.register();                            // 0.47.1
         de.officerooms.world.SlideTravel.register();
         de.officerooms.sea.SeaEvents.register();
         de.officerooms.world.OfficeSleep.register();

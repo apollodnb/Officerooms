@@ -130,6 +130,8 @@ public final class OfficeRoomsConfig {
     public static final ModConfigSpec.DoubleValue HOUND_SPAWN_CHANCE;
     // 0.45.0: the Skinstealer and Lights Out
     public static final ModConfigSpec.DoubleValue SKINSTEALER_DAMAGE;
+    public static final ModConfigSpec.BooleanValue ALLOW_PEACEFUL;
+    public static final ModConfigSpec.EnumValue<net.minecraft.world.Difficulty> PEACEFUL_REPLACEMENT;
     public static final ModConfigSpec.DoubleValue SKINSTEALER_REVEAL_DISTANCE;
     public static final ModConfigSpec.IntValue SKINSTEALER_ROOMS_PER_MOB;
     public static final ModConfigSpec.DoubleValue SKINSTEALER_SPAWN_CHANCE;
@@ -391,6 +393,13 @@ public final class OfficeRoomsConfig {
         HOUND_ROOMS_PER_MOB = b.comment("On average one Hound per this many rooms near a player (whole dimension)").defineInRange("roomsPerMob", 45, 1, 100000);
         HOUND_MAX_NEAR_PLAYER = b.comment("At most this many Hounds near one player").defineInRange("maxNearPlayer", 2, 0, 16);
         HOUND_SPAWN_CHANCE = b.comment("Chance per spawn check (every 3 seconds, per player) that a Hound may appear. 0.2 = roughly every 15 seconds while below the limit").defineInRange("spawnChance", 0.2, 0.0, 1.0);
+        b.pop();
+
+        b.comment("0.47.1: Difficulty. On Peaceful no creature can appear or hurt you, so the Office Rooms raise it.").push("difficulty");
+        ALLOW_PEACEFUL = b.comment("Allow Peaceful in the Office Rooms (false = raise the difficulty while a player is in one of the mod's dimensions)")
+                .define("allowPeaceful", false);
+        PEACEFUL_REPLACEMENT = b.comment("Difficulty used instead of Peaceful").defineEnum("peacefulReplacement", net.minecraft.world.Difficulty.EASY,
+                net.minecraft.world.Difficulty.EASY, net.minecraft.world.Difficulty.NORMAL, net.minecraft.world.Difficulty.HARD);
         b.pop();
 
         b.comment("0.45.0: The Skinstealer. Looks like another player from afar, waves and walks over. Up close it sheds the skin. Health = the Hound's.").push("skinstealer");
