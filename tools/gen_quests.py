@@ -313,7 +313,12 @@ mega = [('poolrooms', 'The Poolrooms', 'Warm water, white tiles, no exits',
 quest('mega_start', 'Beyond the Floor Plan', 'Megastructures',
       ['Between the endless offices lie whole structures that do not belong there.',
        'Each one keeps an artifact. The Underside Key needs all nine, and one more from the sea.'],
-      [item('level_1_access_card')], [give('glowstick', 4), xp(60)], deps=['first_day_done'], x=0, y=3.75, shape='hexagon', size=1.5)
+      [item('level_1_access_card')], [give('glowstick', 4), give('wayfinder'), xp(60)], deps=['first_day_done'], x=0, y=3.75, shape='hexagon', size=1.5)
+quest('wayfinder', 'The Wayfinder', 'Which way to the strange places',
+      ['A little device with a round green screen. Its needle points to the nearest megastructure of the kind you choose.',
+       'Sneak and use it to choose the next place. Use it to search again from where you stand. Held in your hand, it tells you how far and how many floors up or down.',
+       'Server halls keep spares in their chests.'],
+      [item('wayfinder')], [xp(40)], deps=['mega_start'], x=0, y=6, icon='wayfinder')
 for i, (k, t, sub, d, art, at, ad) in enumerate(mega):
     quest('find_' + k, t, sub, [d], [adv('discover_' + k)], [table('supplies'), xp(150)], deps=['mega_start'], x=2.5, y=i * 1.5, shape='circle')
     quest('art_' + k, at, 'Artifact', [ad, '', '&8Needed for the Underside Key.'], [item(art)], [give('research_file'), xp(300)],
@@ -567,6 +572,7 @@ HOW = {
     'card3': 'Poolrooms and Maze vaults, hotel vault, concealed hidden rooms, secure storage level 2, Hazard Zone cores.',
     'master': 'Vaults, maintenance and concealed hidden rooms, secure storage level 3.',
     'watch': 'Maze vault, concealed hidden rooms, secure storage level 2 and 3, rare office loot.',
+    'wayfinder': 'Reward of "Beyond the Floor Plan", and the chests of server halls.',
     'weapon_': 'Maze vault, rare and special office loot (Liquid Pain: hidden labs, uncommon loot).',
     'out_start': 'Just tick the checkmark.',
     'out_gate': 'Pull the power lever in an outpost, wait out the warnings, press the red button (be within 32 blocks).',

@@ -38,8 +38,26 @@ public final class PlanCache<T> {
         return k;
     }
 
+    /** 0.49.0: a small per-thread memory of the last hits, so repeated lookups skip the lock (worldgen asks millions of times). */
+    private static final int LOCAL = 8;
+    private final ThreadLocal<Object[]> local = ThreadLocal.withInitial(() -> new Object[LOCAL * 2]);
+
+    @SuppressWarnings("unchecked")
     public T get(long rawKey, Supplier<T> compute) {
         long key = mix(rawKey);
+        Object[] mem = local.get();
+        int slot = (int) (key & (LOCAL - 1)) * 2;
+        Object k0 = mem[slot];
+        if (k0 != null && (Long) k0 == key) {
+            return (T) mem[slot + 1];
+        }
+        T v = get0(key, compute);
+        mem[slot] = key;
+        mem[slot + 1] = v;
+        return v;
+    }
+
+    private T get0(long key, Supplier<T> compute) {
         CompletableFuture<T> f;
         boolean owner = false;
         synchronized (map) {

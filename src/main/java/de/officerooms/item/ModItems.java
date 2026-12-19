@@ -84,6 +84,10 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> TEMPORAL_WATCH = ITEMS.register("temporal_watch",
             () -> new TemporalWatchItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
+    /** 0.49.0: points to the nearest megastructure of the chosen kind. */
+    public static final DeferredHolder<Item, Item> WAYFINDER = ITEMS.register("wayfinder",
+            () -> new WayfinderItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
     /** Signal grows the closer a creature comes; never tells which one. */
     public static final DeferredHolder<Item, Item> ANOMALY_DETECTOR = ITEMS.register("anomaly_detector",
             () -> new AnomalyDetectorItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));

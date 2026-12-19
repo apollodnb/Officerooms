@@ -47,7 +47,17 @@ public final class BlockKind {
     public static final byte ELEV_LIGHT = 19;
     public static final byte ELEV_PANEL_E = 20;
 
-    public static final int COUNT = 24;
+    /** 0.49.0: escalator steps (facing E, S, W, N), the slab of a ramp, the glass balustrade between two escalators, stair light. */
+    public static final byte ESC_E = 24;
+    public static final byte ESC_S = 25;
+    public static final byte ESC_W = 26;
+    public static final byte ESC_N = 27;
+    public static final byte RAMP_SLAB = 28;
+    public static final byte BALUSTRADE_X = 29;
+    public static final byte BALUSTRADE_Z = 30;
+    public static final byte STAIR_LIGHT = 31;
+
+    public static final int COUNT = 32;
 
     private BlockKind() {
     }

@@ -690,5 +690,14 @@
  "block.office_rooms.ceiling_panel_warm": "Warm Ceiling Light",
  "block.office_rooms.pool_skylight": "Skylight",
  "block.office_rooms.pool_tile_aged": "Aged Pool Tile",
- "block.office_rooms.pool_light_beam": "Light Beam"
+ "block.office_rooms.pool_light_beam": "Light Beam",
+ "block.office_rooms.escalator_plate": "Escalator Plate",
+ "block.office_rooms.escalator_step": "Escalator Step",
+ "block.office_rooms.escalator_balustrade": "Escalator Balustrade",
+ "item.office_rooms.wayfinder": "Wayfinder",
+ "block.office_rooms.scrawl_tally": "Tally Marks",
+ "block.office_rooms.scrawl_arrow": "Scrawled Arrow",
+ "block.office_rooms.scrawl_warning": "Scrawled Warning",
+ "block.office_rooms.blood_hand": "Dried Handprint",
+ "block.office_rooms.blood_streak": "Dried Streak"
 }

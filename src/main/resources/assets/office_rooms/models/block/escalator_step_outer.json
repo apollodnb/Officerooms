@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "bottom": "office_rooms:block/escalator_plate_side",
+  "top": "office_rooms:block/escalator_plate",
+  "side": "office_rooms:block/escalator_plate_side"
+ }
+}

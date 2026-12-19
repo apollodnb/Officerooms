@@ -70,6 +70,7 @@ public final class OfficeRoomsCommands {
                         .then(Commands.literal("stop").executes(ctx -> hazard(ctx.getSource(), "stop"))))
                 .then(Commands.literal("info").executes(OfficeRoomsCommands::info))
                 .then(Commands.literal("stats").executes(OfficeRoomsCommands::stats))
+                .then(Commands.literal("blockentities").executes(OfficeRoomsCommands::blockEntities))
                 .then(Commands.literal("furniture").executes(OfficeRoomsCommands::furniture)
                         .then(Commands.literal("showcase").executes(ctx -> {
                             // 0.44.0: every piece of office furniture in a row in front of the player (for screenshots)
@@ -407,6 +408,26 @@ public final class OfficeRoomsCommands {
         return 1;
     }
 
+    /** 0.49.0 (debug): block entities by type in the loaded chunks around the player (radius 8 chunks). */
+    private static int blockEntities(CommandContext<CommandSourceStack> ctx) {
+        ServerLevel level = ctx.getSource().getLevel();
+        BlockPos c = BlockPos.containing(ctx.getSource().getPosition());
+        Map<String, Integer> n = new java.util.TreeMap<>();
+        for (int dx = -8; dx <= 8; dx++) {
+            for (int dz = -8; dz <= 8; dz++) {
+                net.minecraft.world.level.chunk.LevelChunk ch = level.getChunkSource().getChunkNow((c.getX() >> 4) + dx, (c.getZ() >> 4) + dz);
+                if (ch != null) {
+                    for (var be : ch.getBlockEntities().values()) {
+                        String key = String.valueOf(net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(be.getType()));
+                        n.merge(key, 1, Integer::sum);
+                    }
+                }
+            }
+        }
+        ctx.getSource().sendSuccess(() -> Component.literal("Block entities: " + n), false);
+        return 1;
+    }
+
     private static int stats(CommandContext<CommandSourceStack> ctx) {
         CommandSourceStack src = ctx.getSource();
         BlockSampler s = sampler(src.getLevel());
@@ -527,6 +548,7 @@ public final class OfficeRoomsCommands {
             return fail(src, "No shrine found within 100 chunks.");
         }
         BlockPos p = found.getFirst();
+        ow.getChunk(p.getX() >> 4, p.getZ() >> 4);                      // 0.49.0: load it first, else the height is the world bottom
         int y = ow.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getX(), p.getZ());
         player.teleportTo(ow, p.getX() + 0.5, y, p.getZ() + 0.5, player.getYRot(), player.getXRot());
         say(src, "Abandoned Office Shrine at " + p.getX() + " " + y + " " + p.getZ());

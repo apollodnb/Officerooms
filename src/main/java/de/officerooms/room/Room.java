@@ -48,6 +48,16 @@ public final class Room {
     public int stairLength;
     public int lowEdgeKey = -1;
     public int highEdgeKey = -1;
+    /** 0.49.0: stair style (0 classic, 1 wide open stair, 2 pair of escalators, 3 ramp), width in cells, second door pair. */
+    public int stairStyle;
+    public int stairWidth = 1;
+    public int lowEdgeKey2 = -1;
+    public int highEdgeKey2 = -1;
+
+    /** 0.49.0: an edge where this stair room is entered (bottom or top, both rows of a wide one). */
+    public boolean stairEdge(int key) {
+        return key >= 0 && (key == lowEdgeKey || key == highEdgeKey || key == lowEdgeKey2 || key == highEdgeKey2);
+    }
 
     // Atrium
     public Atrium atrium;

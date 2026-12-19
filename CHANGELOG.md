@@ -3,6 +3,34 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.49.0
+
+**Ways up, a way to find things, and a building that feels inhabited.** New structures and rooms only appear in new
+worlds (content version 8). Sounds, fog, the Wayfinder and the faster generation work everywhere.
+
+- **Three times as many ways between storeys:** besides the classic stairwells there are now wide open staircases,
+  pairs of stopped escalators with a glass balustrade, and long ramps. The new ones are lit.
+- **The Wayfinder:** a little device with a round green screen. Its needle points to the nearest megastructure of the
+  kind you choose (sneak + use for the next kind, use to search again). Held in your hand it tells you how far and how
+  many floors up or down. Reward of the quest "Beyond the Floor Plan", and in the chests of server halls.
+- **Atmosphere:**
+  - Each kind of place hums in its own way: fans in server rooms, the pump of the Poolrooms, machines, the hotel's air.
+  - Sometimes you hear someone walk past, far off, out of sight. The steps stop.
+  - A light haze: long halls and atria fade into dusty grey.
+  - Marks on the walls: tallies, arrows, a crossed warning, now and then a dried handprint. More the deeper you go.
+  - Decay grows with depth: the top floors are almost clean, the bottom ones badly stained, with open and sagging ceilings.
+  - An elevator nearby sometimes arrives by itself. The chime, the doors. Nobody gets out.
+  - Creatures make their sound when they appear, so you hear them before you see them.
+  - The first time you arrive, a note waits for you on a lectern: Orientation.
+- **Safe rooms:** a warm break room (warm light, chairs, a rug) and the camps of other survivors (a fire, bedrolls,
+  barrels). Nothing appears while you are inside one.
+- **Performance:** office generation about 10-15 % faster (plan lookups without locking, wall colours computed once per
+  wall, special rooms only touch their own chunks).
+- **Fix:** `/officerooms goto shrine` no longer drops you out of the world.
+- New blocks: Escalator Step, Escalator Plate, Escalator Balustrade, wall marks.
+
+---
+
 ## 0.48.0
 
 **The Poolrooms update.** New halls only appear in new worlds (content version 7). Everything that was there stays:

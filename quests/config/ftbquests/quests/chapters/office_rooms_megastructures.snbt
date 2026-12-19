@@ -56,12 +56,49 @@
 				}
 				{
 					id: "5D7DAC48CEA17633"
+					type: "item"
+					item: "office_rooms:wayfinder"
+				}
+				{
+					id: "4AB834070B02C9EB"
 					type: "xp"
 					xp: 60
 				}
 			]
 			x: 0.0d
 			y: 3.75d
+		}
+		{
+			id: "3F01BF236565D6E3"
+			title: "The Wayfinder"
+			subtitle: "Which way to the strange places"
+			description: [
+				"A little device with a round green screen. Its needle points to the nearest megastructure of the kind you choose."
+				"Sneak and use it to choose the next place. Use it to search again from where you stand. Held in your hand, it tells you how far and how many floors up or down."
+				"Server halls keep spares in their chests."
+				""
+				"&6How: &rReward of \"Beyond the Floor Plan\", and the chests of server halls."
+			]
+			dependencies: [
+				"68F15C46402017C3"
+			]
+			icon: "office_rooms:wayfinder"
+			tasks: [
+				{
+					id: "01073523795B4D7D"
+					type: "item"
+					item: "office_rooms:wayfinder"
+				}
+			]
+			rewards: [
+				{
+					id: "7242312DA9E9E52B"
+					type: "xp"
+					xp: 40
+				}
+			]
+			x: 0.0d
+			y: 6.0d
 		}
 		{
 			id: "5C173F715D65D5D6"

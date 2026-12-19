@@ -142,6 +142,14 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> DEATHMOTH_ATTACK = reg("entity.deathmoth.attack");
     public static final DeferredHolder<SoundEvent, SoundEvent> DEATHMOTH_HURT = reg("entity.deathmoth.hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> DEATHMOTH_DEATH = reg("entity.deathmoth.death");
+    /** 0.49.0: room hums (loops), a single distant footstep, the elevator that arrives by itself. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> HUM_SERVER = reg("ambient.hum.server");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HUM_POOL = reg("ambient.hum.pool");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HUM_MACHINE = reg("ambient.hum.machine");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HUM_HOTEL = reg("ambient.hum.hotel");
+    public static final DeferredHolder<SoundEvent, SoundEvent> AMB_FOOTSTEP = reg("ambient.liminal.footstep");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ELEVATOR_DING = reg("ambient.liminal.elevator_ding");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ELEVATOR_DOORS = reg("ambient.liminal.elevator_doors");
 
     private ModSounds() {
     }

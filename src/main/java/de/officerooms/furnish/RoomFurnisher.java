@@ -544,10 +544,13 @@ public final class RoomFurnisher {
      * in Spielernähe gesetzt werden. Wasser, Pflanzen, Sculk, Betten usw. setzt
      * {@code SpecialDecorator} bei der Generierung.
      */
+    private boolean forceWarm;
+
     private Result specialRoom(de.officerooms.special.SpecialType special, boolean dark) {
         RoomType type = RoomType.of(special);
+        forceWarm = special == de.officerooms.special.SpecialType.SAFE_ROOM;      // 0.49.0: the safe room is lit warm
         String lighting = switch (special) {
-            case VILLAGER_OUTPOST, OASIS, CANTEEN, DEPARTURE_GATE, LECTURE_HALL, PRESENTATION_HALL, LAB, MEETING_SUITE, LOBBY -> "normal";
+            case VILLAGER_OUTPOST, OASIS, CANTEEN, DEPARTURE_GATE, LECTURE_HALL, PRESENTATION_HALL, LAB, MEETING_SUITE, LOBBY, SAFE_ROOM -> "normal";
             case SERVER_HALL -> "dim";
             case COLD_STORAGE, MAIL_ROOM, RAIN_ROOM -> "dim";
             case LAST_MEETING -> "partial";
@@ -859,14 +862,19 @@ public final class RoomFurnisher {
             return true;
         }
         boolean[] seen = new boolean[interior.length];
-        ArrayDeque<Integer> q = new ArrayDeque<>();
-        q.add(start);
+        int[] q = new int[interior.length];                                // 0.49.0: no boxing
+        int head = 0;
+        int tail = 0;
+        q[tail++] = start;
         seen[start] = true;
         int found = 0;
-        while (!q.isEmpty()) {
-            int i = q.poll();
+        while (head < tail) {
+            int i = q[head++];
             if (keep[i]) {
                 found++;
+                if (found == need) {
+                    return true;
+                }
             }
             int bx = i % gw;
             int bz = i / gw;
@@ -874,7 +882,7 @@ public final class RoomFurnisher {
                 int j = idx(bx + DX[d], bz + DZ[d]);
                 if (j >= 0 && !seen[j] && interior[j] && !occupied[j]) {
                     seen[j] = true;
-                    q.add(j);
+                    q[tail++] = j;
                 }
             }
         }
@@ -1242,7 +1250,7 @@ public final class RoomFurnisher {
             return;
         }
         // 0.47.0: some rooms have warm white panels (variant 2)
-        boolean warm = lit && it == Item.LIGHT && p.cfg.v6() && Hashing.unit(Hashing.hash(p.seed, rx, rz, 0x4706, r.index)) < 0.3;
+        boolean warm = lit && it == Item.LIGHT && p.cfg.v6() && (forceWarm || Hashing.unit(Hashing.hash(p.seed, rx, rz, 0x4706, r.index)) < 0.3);
         out.add(new Placement(it, wx(bx), topY, wz(bz), facing, lit ? (warm ? 2 : 1) : 0, null));
     }
 
@@ -1304,6 +1312,24 @@ public final class RoomFurnisher {
                 placed++;
             }
         }
+        marks(1.0);
+    }
+
+    /** 0.49.0: marks on the walls: tallies, arrows, a warning, now and then dried blood. More of them the deeper you go. */
+    private void marks(double scale) {
+        if (!p.cfg.v8()) {
+            return;
+        }
+        Rng d = new Rng(Hashing.hash(p.seed, rx, rz, 0x4909, r.index));
+        double depth = 1.0 - Math.max(0, Math.min(1, s / (double) Math.max(1, p.storeys)));
+        double k = scale * (0.6 + 1.8 * depth * depth);
+        int[][] pick = {{Decor.SCRAWL_TALLY, 5}, {Decor.SCRAWL_ARROW, 4}, {Decor.SCRAWL_WARNING, 2}, {Decor.BLOOD_HAND, 1}, {Decor.BLOOD_STREAK, 1}};
+        for (int[] m : pick) {
+            if (d.nextDouble() * 100 < m[1] * k) {
+                wallDetail(d, m[0], 1);
+                return;
+            }
+        }
     }
 
     private void corridorDetails() {
@@ -1319,6 +1345,7 @@ public final class RoomFurnisher {
                 placed++;
             }
         }
+        marks(1.5);
     }
 
     /**

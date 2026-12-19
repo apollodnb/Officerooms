@@ -159,6 +159,7 @@ public final class ClientAudio {
                 mc.getSoundManager().play(hum);
             }
             AmbientSounds.tick(mc, ticks, musicPlaying(mc));
+            RoomHum.tick(mc, audible(mc, SoundSource.AMBIENT));                // 0.49.0
         } else {
             // Verlassen: Musiklogik zurücksetzen (beim nächsten Betreten startet die Musik wieder sofort)
             entered = false;
@@ -176,6 +177,7 @@ public final class ClientAudio {
                 hum = null;
             }
             AmbientSounds.reset();
+            RoomHum.stop();
         }
         if (office) {
             heartbeat(mc);

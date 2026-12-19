@@ -45,7 +45,7 @@ public final class ConnectionPlanner {
             case CORRIDOR:
                 return s == r.bottom ? r.index : -1;
             case STAIRS:
-                return (edgeKey == r.lowEdgeKey || edgeKey == r.highEdgeKey) ? r.index : -1;
+                return r.stairEdge(edgeKey) ? r.index : -1;
             case ATRIUM: {
                 Atrium a = r.atrium;
                 if (s == a.s0) {
@@ -192,8 +192,7 @@ public final class ConnectionPlanner {
             order.add(p);
         }
         p.edges.add(key);
-        if ((a.kind == Room.Kind.STAIRS && (key == a.lowEdgeKey || key == a.highEdgeKey))
-                || (b.kind == Room.Kind.STAIRS && (key == b.lowEdgeKey || key == b.highEdgeKey))) {
+        if ((a.kind == Room.Kind.STAIRS && a.stairEdge(key)) || (b.kind == Room.Kind.STAIRS && b.stairEdge(key))) {
             p.stairs = true;
         }
     }

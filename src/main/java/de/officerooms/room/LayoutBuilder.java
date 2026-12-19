@@ -170,25 +170,37 @@ public final class LayoutBuilder {
         if (s + 1 >= storeys) {
             return;
         }
-        int len = cfg.stairCells();
-        int target = Math.max(0, cfg.stairsPerStorey());
+        int baseLen = cfg.stairCells();
+        boolean v8 = cfg.v8();
+        int target = Math.max(0, cfg.stairsPerStorey()) * (v8 ? 3 : 1);     // 0.49.0: three times as many ways up
         int placed = 0;
         for (int attempt = 0; attempt < target * 12 && placed < target; attempt++) {
             int d = rng.nextInt(4);
-            int sx = rng.range(1, ru - 2);
-            int sz = rng.range(1, ru - 2);
-            int lowX = sx - DX[d];
-            int lowZ = sz - DZ[d];
-            int hiX = sx + DX[d] * len;
-            int hiZ = sz + DZ[d] * len;
-            if (!in(lowX, lowZ) || !in(hiX, hiZ)) {
-                continue;
+            // 0.49.0: classic stairwell, wide open stair, pair of escalators or a long ramp
+            int style = 0;
+            if (v8) {
+                int u = rng.nextInt(100);
+                style = u < 45 ? 0 : u < 65 ? 1 : u < 85 ? 2 : 3;
             }
-            boolean ok = free(s, lowX, lowZ) && free(s + 1, hiX, hiZ);
-            for (int i = 0; i < len && ok; i++) {
-                int cx = sx + DX[d] * i;
-                int cz = sz + DZ[d] * i;
-                ok = freeStrict(s, cx, cz) && freeStrict(s + 1, cx, cz);
+            int u = cfg.grid().unitSize();
+            int len = style == 3 ? Math.max(baseLen + 1, (2 * (pitch + 1) + 4 + u - 1) / u) : baseLen;   // a ramp needs 2 blocks per block of rise
+            int width = style == 1 || style == 2 ? 2 : 1;
+            int px = DZ[d] != 0 ? 1 : 0;                                       // the second row lies toward +x or +z
+            int pz = DX[d] != 0 ? 1 : 0;
+            int sx = rng.range(1, ru - 2 - (width > 1 ? px : 0));         // old worlds: exactly the former draws
+            int sz = rng.range(1, ru - 2 - (width > 1 ? pz : 0));
+            boolean ok = true;
+            for (int w = 0; w < width && ok; w++) {
+                int lowX = sx + px * w - DX[d];
+                int lowZ = sz + pz * w - DZ[d];
+                int hiX = sx + px * w + DX[d] * len;
+                int hiZ = sz + pz * w + DZ[d] * len;
+                ok = in(lowX, lowZ) && in(hiX, hiZ) && free(s, lowX, lowZ) && free(s + 1, hiX, hiZ);
+                for (int i = 0; i < len && ok; i++) {
+                    int cx = sx + px * w + DX[d] * i;
+                    int cz = sz + pz * w + DZ[d] * i;
+                    ok = freeStrict(s, cx, cz) && freeStrict(s + 1, cx, cz);
+                }
             }
             if (!ok) {
                 continue;
@@ -199,19 +211,34 @@ public final class LayoutBuilder {
             r.stairZ = sz;
             r.stairDir = d;
             r.stairLength = len;
-            r.cells = len;
-            for (int i = 0; i < len; i++) {
-                int cx = sx + DX[d] * i;
-                int cz = sz + DZ[d] * i;
-                own[idx(s, cx, cz)] = r.index + 1;
-                own[idx(s + 1, cx, cz)] = r.index + 1;
+            r.stairStyle = style;
+            r.stairWidth = width;
+            r.cells = len * width;
+            for (int w = 0; w < width; w++) {
+                int ox = sx + px * w;
+                int oz = sz + pz * w;
+                for (int i = 0; i < len; i++) {
+                    int cx = ox + DX[d] * i;
+                    int cz = oz + DZ[d] * i;
+                    own[idx(s, cx, cz)] = r.index + 1;
+                    own[idx(s + 1, cx, cz)] = r.index + 1;
+                }
+                int lowX = ox - DX[d];
+                int lowZ = oz - DZ[d];
+                int hiX = ox + DX[d] * len;
+                int hiZ = oz + DZ[d] * len;
+                mustWalk.set(idx(s, lowX, lowZ));
+                mustWalk.set(idx(s + 1, hiX, hiZ));
+                int lowKey = edgeBetween(s, lowX, lowZ, ox, oz);
+                int highKey = edgeBetween(s + 1, ox + DX[d] * (len - 1), oz + DZ[d] * (len - 1), hiX, hiZ);
+                if (w == 0) {
+                    r.lowEdgeKey = lowKey;
+                    r.highEdgeKey = highKey;
+                } else {
+                    r.lowEdgeKey2 = lowKey;
+                    r.highEdgeKey2 = highKey;
+                }
             }
-            mustWalk.set(idx(s, lowX, lowZ));
-            mustWalk.set(idx(s + 1, hiX, hiZ));
-            r.lowEdgeKey = edgeBetween(s, lowX, lowZ, sx, sz);
-            int lastX = sx + DX[d] * (len - 1);
-            int lastZ = sz + DZ[d] * (len - 1);
-            r.highEdgeKey = edgeBetween(s + 1, lastX, lastZ, hiX, hiZ);
             placed++;
         }
     }

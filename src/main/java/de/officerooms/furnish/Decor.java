@@ -44,6 +44,12 @@ public final class Decor {
     public static final int VENT_GRILLE = 37;
     public static final int AREA_MAP = 38;
     public static final int HANGING_CABLES = 39;
+    /** 0.49.0: wall marks. */
+    public static final int SCRAWL_TALLY = 40;
+    public static final int SCRAWL_ARROW = 41;
+    public static final int SCRAWL_WARNING = 42;
+    public static final int BLOOD_HAND = 43;
+    public static final int BLOOD_STREAK = 44;
 
     private Decor() {
     }

@@ -1,0 +1,206 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "office_rooms:item/wayfinder_16"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "angle": 0.0
+   },
+   "model": "office_rooms:item/wayfinder_16"
+  },
+  {
+   "predicate": {
+    "angle": 0.015625
+   },
+   "model": "office_rooms:item/wayfinder_17"
+  },
+  {
+   "predicate": {
+    "angle": 0.046875
+   },
+   "model": "office_rooms:item/wayfinder_18"
+  },
+  {
+   "predicate": {
+    "angle": 0.078125
+   },
+   "model": "office_rooms:item/wayfinder_19"
+  },
+  {
+   "predicate": {
+    "angle": 0.109375
+   },
+   "model": "office_rooms:item/wayfinder_20"
+  },
+  {
+   "predicate": {
+    "angle": 0.140625
+   },
+   "model": "office_rooms:item/wayfinder_21"
+  },
+  {
+   "predicate": {
+    "angle": 0.171875
+   },
+   "model": "office_rooms:item/wayfinder_22"
+  },
+  {
+   "predicate": {
+    "angle": 0.203125
+   },
+   "model": "office_rooms:item/wayfinder_23"
+  },
+  {
+   "predicate": {
+    "angle": 0.234375
+   },
+   "model": "office_rooms:item/wayfinder_24"
+  },
+  {
+   "predicate": {
+    "angle": 0.265625
+   },
+   "model": "office_rooms:item/wayfinder_25"
+  },
+  {
+   "predicate": {
+    "angle": 0.296875
+   },
+   "model": "office_rooms:item/wayfinder_26"
+  },
+  {
+   "predicate": {
+    "angle": 0.328125
+   },
+   "model": "office_rooms:item/wayfinder_27"
+  },
+  {
+   "predicate": {
+    "angle": 0.359375
+   },
+   "model": "office_rooms:item/wayfinder_28"
+  },
+  {
+   "predicate": {
+    "angle": 0.390625
+   },
+   "model": "office_rooms:item/wayfinder_29"
+  },
+  {
+   "predicate": {
+    "angle": 0.421875
+   },
+   "model": "office_rooms:item/wayfinder_30"
+  },
+  {
+   "predicate": {
+    "angle": 0.453125
+   },
+   "model": "office_rooms:item/wayfinder_31"
+  },
+  {
+   "predicate": {
+    "angle": 0.484375
+   },
+   "model": "office_rooms:item/wayfinder_00"
+  },
+  {
+   "predicate": {
+    "angle": 0.515625
+   },
+   "model": "office_rooms:item/wayfinder_01"
+  },
+  {
+   "predicate": {
+    "angle": 0.546875
+   },
+   "model": "office_rooms:item/wayfinder_02"
+  },
+  {
+   "predicate": {
+    "angle": 0.578125
+   },
+   "model": "office_rooms:item/wayfinder_03"
+  },
+  {
+   "predicate": {
+    "angle": 0.609375
+   },
+   "model": "office_rooms:item/wayfinder_04"
+  },
+  {
+   "predicate": {
+    "angle": 0.640625
+   },
+   "model": "office_rooms:item/wayfinder_05"
+  },
+  {
+   "predicate": {
+    "angle": 0.671875
+   },
+   "model": "office_rooms:item/wayfinder_06"
+  },
+  {
+   "predicate": {
+    "angle": 0.703125
+   },
+   "model": "office_rooms:item/wayfinder_07"
+  },
+  {
+   "predicate": {
+    "angle": 0.734375
+   },
+   "model": "office_rooms:item/wayfinder_08"
+  },
+  {
+   "predicate": {
+    "angle": 0.765625
+   },
+   "model": "office_rooms:item/wayfinder_09"
+  },
+  {
+   "predicate": {
+    "angle": 0.796875
+   },
+   "model": "office_rooms:item/wayfinder_10"
+  },
+  {
+   "predicate": {
+    "angle": 0.828125
+   },
+   "model": "office_rooms:item/wayfinder_11"
+  },
+  {
+   "predicate": {
+    "angle": 0.859375
+   },
+   "model": "office_rooms:item/wayfinder_12"
+  },
+  {
+   "predicate": {
+    "angle": 0.890625
+   },
+   "model": "office_rooms:item/wayfinder_13"
+  },
+  {
+   "predicate": {
+    "angle": 0.921875
+   },
+   "model": "office_rooms:item/wayfinder_14"
+  },
+  {
+   "predicate": {
+    "angle": 0.953125
+   },
+   "model": "office_rooms:item/wayfinder_15"
+  },
+  {
+   "predicate": {
+    "angle": 0.984375
+   },
+   "model": "office_rooms:item/wayfinder_16"
+  }
+ ]
+}
