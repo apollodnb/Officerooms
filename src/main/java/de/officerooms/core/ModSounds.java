@@ -113,6 +113,14 @@ public final class ModSounds {
     /** 0.47.0: a phone ringing far away; a vent fan. */
     public static final RegistryObject<SoundEvent> AMB_PHONE = reg("ambient.liminal.phone");
     public static final RegistryObject<SoundEvent> VENT_FAN = reg("block.vent_fan");
+    /** 0.49.0: room hums (loops), a single distant footstep, the elevator that arrives by itself. */
+    public static final RegistryObject<SoundEvent> HUM_SERVER = reg("ambient.hum.server");
+    public static final RegistryObject<SoundEvent> HUM_POOL = reg("ambient.hum.pool");
+    public static final RegistryObject<SoundEvent> HUM_MACHINE = reg("ambient.hum.machine");
+    public static final RegistryObject<SoundEvent> HUM_HOTEL = reg("ambient.hum.hotel");
+    public static final RegistryObject<SoundEvent> AMB_FOOTSTEP = reg("ambient.liminal.footstep");
+    public static final RegistryObject<SoundEvent> ELEVATOR_DING = reg("ambient.liminal.elevator_ding");
+    public static final RegistryObject<SoundEvent> ELEVATOR_DOORS = reg("ambient.liminal.elevator_doors");
     public static final RegistryObject<SoundEvent> AMB_MACHINE = reg("ambient.industrial.machine");
     public static final RegistryObject<SoundEvent> AMB_STEAM = reg("ambient.industrial.steam");
     public static final RegistryObject<SoundEvent> AMB_LAB = reg("ambient.lab.hum");

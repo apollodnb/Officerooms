@@ -43,7 +43,10 @@ public enum SpecialType {
     LAB("lab"),
     MEETING_SUITE("meeting_suite"),
     LOBBY("lobby"),
-    SERVER_HALL("server_hall");
+    SERVER_HALL("server_hall"),
+    /** 0.49.0: safe rooms: nothing appears while you are inside. */
+    SAFE_ROOM("safe_room"),
+    SURVIVOR_CAMP("survivor_camp");
 
     public final String id;
 

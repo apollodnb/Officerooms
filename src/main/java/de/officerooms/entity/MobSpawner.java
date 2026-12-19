@@ -71,6 +71,9 @@ public final class MobSpawner {
                 if (p.lightsOut.at(player.getBlockX(), player.getBlockY(), player.getBlockZ()) != null) {
                     continue;                                       // 0.46.0: only the loudspeaker Flayed live in Lights Out
                 }
+                if (p.cfg.v8() && de.officerooms.world.Liminal.safeAt(p, player.getBlockX(), player.getBlockY(), player.getBlockZ())) {
+                    continue;                                       // 0.49.0: nothing appears while you rest in a safe room
+                }
                 // Performance: Raumliste einmal (großer Warden-Umkreis) bestimmen, Wolfspider-Umkreis daraus filtern.
                 List<long[]> wardenRooms = spawnableRooms(p, roomsAround(p, player.getBlockX(), player.getBlockY(), player.getBlockZ(),
                         WARDEN_RADIUS, WARDEN_STOREYS));
@@ -242,6 +245,7 @@ public final class MobSpawner {
             mob.moveTo(x + 0.5, sy, z + 0.5, level.random.nextFloat() * 360F, 0F);
             mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
             level.addFreshEntity(mob);
+            de.officerooms.world.Liminal.herald(level, mob);                 // 0.49.0: you hear it first
             return;
         }
     }
@@ -348,6 +352,7 @@ public final class MobSpawner {
             mob.moveTo(x + 0.5, y, z + 0.5, level.random.nextFloat() * 360F, 0F);
             mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
             level.addFreshEntity(mob);
+            de.officerooms.world.Liminal.herald(level, mob);                 // 0.49.0: you hear it first
             return;
         }
     }
@@ -547,6 +552,7 @@ public final class MobSpawner {
             mob.moveTo(x + 0.5, y, z + 0.5, level.random.nextFloat() * 360F, 0F);
             mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
             level.addFreshEntity(mob);
+            de.officerooms.world.Liminal.herald(level, mob);                 // 0.49.0: you hear it first
             return;
         }
     }

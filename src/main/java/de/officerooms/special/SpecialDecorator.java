@@ -457,6 +457,8 @@ public final class SpecialDecorator {
                 case MEETING_SUITE -> meetingSuite();
                 case LOBBY -> lobby();
                 case SERVER_HALL -> serverHall();
+                case SAFE_ROOM -> safeRoom();
+                case SURVIVOR_CAMP -> survivorCamp();
                 default -> {
                 }
             }
@@ -1218,6 +1220,95 @@ public final class SpecialDecorator {
         }
 
         /** Server hall: raised perforated floor, rows of racks with blinking lights, cooling units, cable trays, a desk. */
+        // --- 0.49.0: safe rooms -----------------------------------------------------------------------------------
+
+        static final Stories.Book SAFE_NOTE = new Stories.Book("safe_room", "This One Is Safe", "Someone who stayed", new String[]{
+                "This room is safe. I don't know why. The light is warmer in here and nothing comes in.\n\nI slept nine hours.",
+                "I heard them walk past the door. Twice. They did not stop.\n\nLeave it as you found it. Leave the light on.",
+                "If you have to go on, go on rested. The halls are longer when you are tired."});
+        static final Stories.Book CAMP_NOTE = new Stories.Book("survivor_camp", "Fire Watch", "The others", new String[]{
+                "We keep the fire going in turns. Whatever walks the halls does not come near it.",
+                "Take what you need from the barrels. Put something back if you can.\n\nIf you see one of us, don't wave unless we wave first."});
+
+        /** A warm break room: a rug, chairs along the walls, plants, a clock, a note. Nothing appears while you are inside. */
+        void safeRoom() {
+            int[] rc = rect(3);
+            if (rc != null) {
+                for (int z = rc[1] + 1; z < rc[3]; z++) {
+                    for (int x = rc[0] + 1; x < rc[2]; x++) {
+                        set(g.wx(x), floorY, g.wz(z), de.officerooms.block.RoomDecorBlocks.RUG.get().defaultBlockState());
+                    }
+                }
+            }
+            int chairs = 0;
+            boolean clock = false;
+            boolean note = false;
+            for (int[] w : shuffledWalls()) {
+                Direction in = DIR[(w[2] + 2) % 4];
+                if (!note && claim(w)) {
+                    ops.add(new Op(g.wx(w[0]), floorY, g.wz(w[1]), facing(Blocks.LECTERN, in).setValue(net.minecraft.world.level.block.LecternBlock.HAS_BOOK, true),
+                            false, null, SAFE_NOTE));
+                    note = true;
+                } else if (!clock) {
+                    setFree(g.wx(w[0]), floorY + 2, g.wz(w[1]), de.officerooms.block.RoomDecorBlocks.decor(de.officerooms.furnish.Decor.WALL_CLOCK, in));
+                    clock = true;
+                } else if (chairs < 5 && claim(w)) {
+                    setTile(w[0], floorY, w[1], de.officerooms.block.RoomDecorBlocks.decor(chairs % 3 == 2 ? de.officerooms.furnish.Decor.PLANT
+                            : de.officerooms.furnish.Decor.WAITING_CHAIR, in));
+                    chairs++;
+                }
+            }
+            for (int[] w : shuffledWalls()) {
+                if (claim(w)) {
+                    loot(g.wx(w[0]), floorY, g.wz(w[1]), facing(Blocks.BARREL, Direction.UP), "break_room");
+                    break;
+                }
+            }
+        }
+
+        /** The survivors' camp: a fire in the middle, seats around it, bedrolls with lanterns, barrels of supplies, a note. */
+        void survivorCamp() {
+            int[] rc = rect(5);
+            if (rc != null) {
+                int cx = (rc[0] + rc[2]) / 2;
+                int cz = (rc[1] + rc[3]) / 2;
+                if (claim(new int[]{cx, cz})) {
+                    setTile(cx, floorY, cz, Blocks.CAMPFIRE.defaultBlockState());
+                    for (int d = 0; d < 4; d++) {
+                        int sx = cx + DX[d] * 2;
+                        int sz = cz + DZ[d] * 2;
+                        if (rng.chance(0.75) && claim(new int[]{sx, sz})) {
+                            setTile(sx, floorY, sz, Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState().setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS,
+                                    d % 2 == 0 ? Direction.Axis.Z : Direction.Axis.X));
+                        }
+                    }
+                }
+            }
+            int beds = 0;
+            boolean note = false;
+            int barrels = 0;
+            for (int[] w : shuffledWalls()) {
+                int side = w[2];
+                int[] foot = {w[0] - DX[side], w[1] - DZ[side]};
+                if (beds < 3 && claim(w, foot)) {
+                    BlockState bed = (beds % 2 == 0 ? Blocks.BROWN_BED : Blocks.GRAY_BED).defaultBlockState().setValue(BedBlock.FACING, DIR[side]);
+                    setTile(w[0], floorY, w[1], bed.setValue(BedBlock.PART, BedPart.HEAD));
+                    setTile(foot[0], floorY, foot[1], bed.setValue(BedBlock.PART, BedPart.FOOT));
+                    beds++;
+                } else if (!note && claim(w)) {
+                    ops.add(new Op(g.wx(w[0]), floorY, g.wz(w[1]), facing(Blocks.LECTERN, DIR[(side + 2) % 4])
+                            .setValue(net.minecraft.world.level.block.LecternBlock.HAS_BOOK, true), false, null, CAMP_NOTE));
+                    note = true;
+                } else if (barrels < 3 && claim(w)) {
+                    loot(g.wx(w[0]), floorY, g.wz(w[1]), facing(Blocks.BARREL, Direction.UP), "abandoned_camp");
+                    if (rng.chance(0.5)) {
+                        setFree(g.wx(w[0]), floorY + 1, g.wz(w[1]), Blocks.LANTERN.defaultBlockState());
+                    }
+                    barrels++;
+                }
+            }
+        }
+
         void serverHall() {
             ceiling(de.officerooms.block.Atmos.CEIL_EXPOSED.get().defaultBlockState());
             for (int[] t : tiles()) {

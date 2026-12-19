@@ -56,7 +56,7 @@ public final class HazardClientFx {
         }
     }
 
-    private static boolean cameraInside(Minecraft mc) {
+    static boolean cameraInside(Minecraft mc) {
         if (!here(mc)) {
             return false;
         }

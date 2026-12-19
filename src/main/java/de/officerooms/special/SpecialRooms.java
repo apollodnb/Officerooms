@@ -113,6 +113,16 @@ public final class SpecialRooms {
                 return SpecialType.DEPARTURE_GATE;
             }
         }
+        // 0.49.0: safe rooms (content version 8), own hash stream: a warm break room, a survivors' camp
+        if (p.cfg.v8() && r.storeys == 1 && r.cells >= 8) {
+            double v = Hashing.unit(Hashing.hash(p.seed, rx, rz, 0x5AFE, r.index));
+            if (v < SAFE_CHANCE && !darkStorey(p, r.bottom)) {
+                return SpecialType.SAFE_ROOM;
+            }
+            if (v >= SAFE_CHANCE && v < SAFE_CHANCE + CAMP_CHANCE && r.cells >= 12) {
+                return SpecialType.SURVIVOR_CAMP;
+            }
+        }
         // 0.46.0: new room types (content version 5), own hash stream, about a third of the remaining rooms
         if (p.cfg.v5() && !darkStorey(p, r.bottom) && r.cells >= 6) {
             double v = Hashing.unit(Hashing.hash(p.seed, rx, rz, 0x5EE, r.index));
@@ -122,6 +132,10 @@ public final class SpecialRooms {
         }
         return SpecialType.NONE;
     }
+
+    /** 0.49.0: share of rooms that become a warm break room / a survivors' camp. */
+    public static double SAFE_CHANCE = 0.006;
+    public static double CAMP_CHANCE = 0.004;
 
     /** 0.46.0: share of ordinary rooms that become one of the new room types. */
     public static double NEW_ROOMS = 0.33;

@@ -25,6 +25,7 @@ public final class ClientSetup {
         ClientAudio.register();
         RoomReverb.register();                                     // 0.31.0
         PoolFx.register();
+        OfficeFog.register();                                       // 0.49.0
         event.enqueueWork(() -> net.minecraft.client.renderer.item.ItemProperties.register(de.officerooms.item.ModItems.WAYFINDER.get(),   // 0.49.0
                 new net.minecraft.resources.ResourceLocation("angle"), new net.minecraft.client.renderer.item.CompassItemPropertyFunction(
                         (level, stack, entity) -> de.officerooms.item.WayfinderItem.target(stack))));

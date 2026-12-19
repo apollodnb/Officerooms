@@ -87,9 +87,40 @@ public final class AmbientSounds {
 
     static void reset() {
         next = -1;
+        walkLeft = 0;
+    }
+
+    // 0.49.0: somebody walking, far off and out of sight: single steps that move along a line, then stop
+    private static int walkLeft;
+    private static long walkNext;
+    private static Vec3 walkPos;
+    private static Vec3 walkDir;
+
+    private static void startWalk(LocalPlayer p) {
+        Vec3 look = p.getLookAngle().multiply(1, 0, 1).normalize();
+        double a = Math.atan2(look.z, look.x) + Math.PI + (RNG.nextDouble() - 0.5) * Math.PI * 0.8;     // behind you, roughly
+        double d = 13 + RNG.nextDouble() * 9;
+        walkPos = p.position().add(Math.cos(a) * d, 0.2, Math.sin(a) * d);
+        double w = a + Math.PI / 2 * (RNG.nextBoolean() ? 1 : -1);
+        walkDir = new Vec3(Math.cos(w), 0, Math.sin(w)).scale(0.75);
+        walkLeft = 7 + RNG.nextInt(8);
+    }
+
+    private static void walk(Minecraft mc, long ticks) {
+        if (walkLeft <= 0 || ticks < walkNext || mc.player == null) {
+            return;
+        }
+        walkNext = ticks + 8 + RNG.nextInt(3);
+        walkPos = walkPos.add(walkDir);
+        walkLeft--;
+        float vol = (float) (OfficeRoomsConfig.AMBIENT_VOLUME.get() * 0.55);
+        mc.getSoundManager().play(new SimpleSoundInstance(ModSounds.AMB_FOOTSTEP.get().getLocation(), SoundSource.AMBIENT, vol,
+                0.9F + 0.15F * RNG.nextFloat(), RandomSource.create(RNG.nextLong()), false, 0,
+                SoundInstance.Attenuation.LINEAR, walkPos.x, walkPos.y, walkPos.z, false));
     }
 
     static void tick(Minecraft mc, long ticks, boolean musicPlaying) {
+        walk(mc, ticks);
         if (next < 0) {
             next = ticks + delay();
             return;
@@ -102,6 +133,10 @@ public final class AmbientSounds {
             return;
         }
         next = ticks + delay();
+        if (mc.player != null && walkLeft <= 0 && RNG.nextInt(100) < 14 && !poolroomsNearby(mc, mc.player)) {
+            startWalk(mc.player);                                              // 0.49.0: about one in seven
+            return;
+        }
         play(mc);
     }
 

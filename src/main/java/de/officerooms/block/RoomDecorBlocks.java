@@ -182,6 +182,12 @@ public final class RoomDecorBlocks {
         piece("vent_grille", MapColor.COLOR_GRAY, SoundType.METAL, 0, Fx.FAN, 2, 2, 15, 14, 14, 16);
         piece("area_map", MapColor.SNOW, SoundType.WOOD, 0, Fx.NONE, 1, 2, 15, 15, 14, 16);
         piece("hanging_cables", MapColor.COLOR_BLACK, SoundType.WOOL, 0, Fx.NONE, 4, 0, 4, 12, 16, 12);
+        // 0.49.0: marks left on the walls (marker, a little dried blood)
+        piece("scrawl_tally", MapColor.NONE, SoundType.WOOL, 0, Fx.NONE, 0, 0, 15.8, 16, 16, 16);
+        piece("scrawl_arrow", MapColor.NONE, SoundType.WOOL, 0, Fx.NONE, 0, 0, 15.8, 16, 16, 16);
+        piece("scrawl_warning", MapColor.NONE, SoundType.WOOL, 0, Fx.NONE, 0, 0, 15.8, 16, 16, 16);
+        piece("blood_hand", MapColor.NONE, SoundType.WOOL, 0, Fx.NONE, 0, 0, 15.8, 16, 16, 16);
+        piece("blood_streak", MapColor.NONE, SoundType.WOOL, 0, Fx.NONE, 0, 0, 15.8, 16, 16, 16);
     }
 
     public static BlockState decor(int index, Direction front) {

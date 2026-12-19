@@ -35,7 +35,9 @@ public enum RoomType {
     LAB("lab"),
     MEETING_SUITE("meeting_suite"),
     LOBBY("lobby"),
-    SERVER_HALL("server_hall");
+    SERVER_HALL("server_hall"),
+    SAFE_ROOM("safe_room"),
+    SURVIVOR_CAMP("survivor_camp");
 
     public final String id;
 
@@ -66,6 +68,8 @@ public enum RoomType {
             case MEETING_SUITE -> MEETING_SUITE;
             case LOBBY -> LOBBY;
             case SERVER_HALL -> SERVER_HALL;
+            case SAFE_ROOM -> SAFE_ROOM;
+            case SURVIVOR_CAMP -> SURVIVOR_CAMP;
             default -> EMPTY;
         };
     }

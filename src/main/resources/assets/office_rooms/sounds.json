@@ -1870,5 +1870,73 @@
     "attenuation_distance": 10
    }
   ]
+ },
+ "ambient.hum.server": {
+  "sounds": [
+   {
+    "name": "office_rooms:ambient/hum/server",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.hum.pool": {
+  "sounds": [
+   {
+    "name": "office_rooms:ambient/hum/pool",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.hum.machine": {
+  "sounds": [
+   {
+    "name": "office_rooms:ambient/hum/machine",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.hum.hotel": {
+  "sounds": [
+   {
+    "name": "office_rooms:ambient/hum/hotel",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.liminal.footstep": {
+  "sounds": [
+   {
+    "name": "office_rooms:ambient/liminal/footstep1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "office_rooms:ambient/liminal/footstep2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "office_rooms:ambient/liminal/footstep3",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "office_rooms:ambient/liminal/footstep4",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "ambient.liminal.elevator_ding": {
+  "sounds": [
+   {
+    "name": "office_rooms:ambient/liminal/elevator_ding",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "ambient.liminal.elevator_doors": {
+  "sounds": [
+   {
+    "name": "office_rooms:ambient/liminal/elevator_doors",
+    "attenuation_distance": 32
+   }
+  ]
  }
 }

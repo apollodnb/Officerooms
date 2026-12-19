@@ -83,3 +83,65 @@ if not any(e.get('name') == O + 'wayfinder' for e in ents):
     ents.append({"type": "minecraft:item", "name": O + "wayfinder", "weight": 4})
 w(f'{D}/loot_tables/chests/server_hall.json', st)
 print('wayfinder ok')
+
+# --- wall marks: marker tallies, an arrow, a crossed warning, dried blood (transparent overlays on the wall) ---
+def overlay(name, pts):
+    im = Image.new('RGBA', (16, 16), (0, 0, 0, 0)); px = im.load()
+    for (x, y), c in pts.items():
+        if 0 <= x < 16 and 0 <= y < 16:
+            px[x, y] = c
+    im.save(f'{T}/{name}.png')
+def line(pts, a, b, c, w=1):
+    (x0, y0), (x1, y1) = a, b
+    n = max(abs(x1 - x0), abs(y1 - y0), 1)
+    for i in range(n + 1):
+        x = round(x0 + (x1 - x0) * i / n); y = round(y0 + (y1 - y0) * i / n)
+        for dx in range(w):
+            pts[(x + dx, y)] = c
+INK = lambda: (30 + n(4), 28 + n(4), 30 + n(4), 215 + n(25))
+BLOOD = lambda a=200: (92 + n(8), 18 + n(4), 16 + n(4), a + n(20))
+p = {}
+for gx in (1, 9):
+    k = 4 if gx == 1 else 3
+    for i in range(k):
+        line(p, (gx + 1 + i * 2, 4 + n(1) // 2), (gx + 1 + i * 2, 11), INK())
+    if gx == 1:
+        line(p, (gx, 11), (gx + 8, 4), INK())
+overlay('scrawl_tally', p)
+p = {}
+line(p, (2, 8), (12, 8), INK(), 1); line(p, (2, 9), (11, 9), INK())
+line(p, (12, 8), (9, 5), INK()); line(p, (12, 9), (9, 12), INK())
+overlay('scrawl_arrow', p)
+p = {}
+line(p, (3, 3), (12, 12), INK(), 2); line(p, (12, 3), (3, 12), INK(), 2)
+line(p, (2, 14), (13, 14), INK())
+overlay('scrawl_warning', p)
+p = {}
+for y in range(8, 13):
+    for x in range(5, 11):
+        if (x - 7.5) ** 2 / 9 + (y - 10) ** 2 / 6 <= 1:
+            p[(x, y)] = BLOOD(190)
+for fx, top in ((5, 5), (7, 3), (9, 4), (10, 6)):
+    line(p, (fx, top), (fx, 8), BLOOD(170))
+line(p, (3, 9), (5, 11), BLOOD(160))
+overlay('blood_hand', p)
+p = {}
+for y in range(1, 16):
+    a = max(40, 200 - y * 10)
+    for x in range(6, 10 - (y > 9)):
+        if rnd.random() < 0.85:
+            p[(x, y)] = BLOOD(a)
+for dx in (6, 8):
+    line(p, (dx, 12), (dx, 15), BLOOD(110))
+overlay('blood_streak', p)
+YR = {"north": 0, "east": 90, "south": 180, "west": 270}
+for nm in ('scrawl_tally', 'scrawl_arrow', 'scrawl_warning', 'blood_hand', 'blood_streak'):
+    w(f'{M}/{nm}.json', {"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": {"t": O + "block/" + nm, "particle": O + "block/" + nm},
+      "elements": [{"from": [0, 0, 15.8], "to": [16, 16, 16], "faces": {"north": {"texture": "#t", "uv": [0, 0, 16, 16]}}}]})
+    w(f'{A}/blockstates/{nm}.json', {"variants": {f"facing={d}": ({"model": O + f"block/{nm}", "y": r} if r else {"model": O + f"block/{nm}"}) for d, r in YR.items()}})
+    w(f'{A}/models/item/{nm}.json', {"parent": "minecraft:item/generated", "textures": {"layer0": O + "block/" + nm}})
+lang = json.load(open(L))
+lang.update({'block.office_rooms.scrawl_tally': 'Tally Marks', 'block.office_rooms.scrawl_arrow': 'Scrawled Arrow', 'block.office_rooms.scrawl_warning': 'Scrawled Warning',
+             'block.office_rooms.blood_hand': 'Dried Handprint', 'block.office_rooms.blood_streak': 'Dried Streak'})
+json.dump(lang, open(L, 'w'), indent=1, ensure_ascii=False)
+print('marks ok')
