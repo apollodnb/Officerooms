@@ -2,7 +2,9 @@
 
 *An endless office full of empty halls, strange megastructures and things that move when you're not looking. You feel alone. Unfortunately, you're not.*
 
-**NEW in 0.48.0: the Poolrooms update.** Domed halls with a beam of light falling into a round pool, halls of round pillars standing in shallow water, oval pools, winding water passages, a pitch-black sea and a row of rooms that gets darker the further you go. The Smiler waits in the dark parts. (New worlds only.)
+**NEW in 0.49.0:** three times as many ways between floors (wide staircases, stopped escalators, ramps), the **Wayfinder** that points to the nearest megastructure, room hums, footsteps out of sight, a light haze, marks on the walls, an elevator that arrives by itself, and safe rooms where nothing appears. (New worlds only for the new rooms and stairs.)
+
+*0.48.0: the Poolrooms update: domes, round pillars, oval pools, winding water passages and a pitch-black sea.*
 
 ## Your goal in one minute
 
@@ -37,7 +39,7 @@
 - **Megastructures**: the Poolrooms (domes, round pillars, light shafts and a dark sea), the Neighbourhood, the Maze, the Abandoned Hotel, the Industrial Complex, Level Fun, the Cinema, the Dead Mall and Lights Out, a dark underground cavern where you must freeze when the loudspeakers say STOP. Plus the SS Fun =), a foggy sea of endless cruise ships.
 - **Creatures**: Hounds, Smilers, Gaunts, Wolfspiders, the Flayed, Partygoers, the Colony, Deathmoths, the Mascot, Aranea Membri and the Skinstealer, which waves at you like a friendly player until it gets close.
 - **Events**: blackouts, hazard zones, elevator rides to random floors.
-- **Gear**: Glitched Ingots for gear above Netherite, keycards, Almond Water, bandages, the Totem of Mercy, the Temporal Watch and the Noclip Sword.
+- **Gear**: the Wayfinder (points to the nearest megastructure), Glitched Ingots for gear above Netherite, keycards, Almond Water, bandages, the Totem of Mercy, the Temporal Watch and the Noclip Sword.
 - **Level 0** above the highest floor, for the brave.
 
 ## Good to know
