@@ -63,6 +63,60 @@ public final class PoolBlocks {
         }
     });
 
+    /** 0.48.0: the warm white skylight at the top of a light shaft. */
+    public static final RegistryObject<Block> SKYLIGHT = reg("pool_skylight", () -> new Block(Block.Properties.of().mapColor(MapColor.SNOW)
+            .strength(1.5F).sound(SoundType.GLASS).lightLevel(st -> 15).emissiveRendering((st, l, p) -> true)));
+    /** 0.48.0: tiles grown green and dull in the dark. */
+    public static final RegistryObject<Block> AGED_TILE = reg("pool_tile_aged", () -> new Block(Block.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN)
+            .strength(1.5F, 6F).sound(SoundType.STONE)));
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty GLOW =
+            net.minecraft.world.level.block.state.properties.BooleanProperty.create("glow");
+    /** 0.48.0: the pale beam of light under a skylight: no collision, not solid, dust drifting in it (no item). */
+    public static final RegistryObject<Block> BEAM = ModBlocks.BLOCKS.register("pool_light_beam", () -> new LightBeam(Block.Properties.of()
+            .noCollission().noOcclusion().replaceable().noLootTable().strength(-1F, 3600000F).lightLevel(st -> st.getValue(GLOW) ? 11 : 0)
+            .isViewBlocking((st, l, p) -> false).isSuffocating((st, l, p) -> false)));
+
+    public static final class LightBeam extends Block {
+        public LightBeam(Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(GLOW, false));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> b) {
+            b.add(GLOW);
+        }
+
+        @Override
+        public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState s, net.minecraft.world.level.BlockGetter l, net.minecraft.core.BlockPos p,
+                                                                   net.minecraft.world.phys.shapes.CollisionContext c) {
+            return net.minecraft.world.phys.shapes.Shapes.empty();
+        }
+
+        @Override
+        public boolean skipRendering(BlockState s, BlockState next, net.minecraft.core.Direction d) {
+            return next.is(this) || super.skipRendering(s, next, d);
+        }
+
+        @Override
+        public boolean propagatesSkylightDown(BlockState s, net.minecraft.world.level.BlockGetter l, net.minecraft.core.BlockPos p) {
+            return true;
+        }
+
+        @Override
+        public float getShadeBrightness(BlockState s, net.minecraft.world.level.BlockGetter l, net.minecraft.core.BlockPos p) {
+            return 1F;
+        }
+
+        @Override
+        public void animateTick(BlockState s, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource rnd) {
+            if (rnd.nextInt(3) == 0) {
+                level.addParticle(net.minecraft.core.particles.ParticleTypes.WHITE_ASH, pos.getX() + rnd.nextDouble(), pos.getY() + rnd.nextDouble(),
+                        pos.getZ() + rnd.nextDouble(), 0, -0.01, 0);
+            }
+        }
+    }
+
     public static void init() {
     }
 }

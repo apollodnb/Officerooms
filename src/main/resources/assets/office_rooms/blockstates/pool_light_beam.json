@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "glow=false": {
+   "model": "office_rooms:block/pool_light_beam"
+  },
+  "glow=true": {
+   "model": "office_rooms:block/pool_light_beam"
+  }
+ }
+}

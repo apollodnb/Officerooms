@@ -60,6 +60,11 @@ public record GenSettings(
         return contentVersion >= 6;
     }
 
+    /** 0.48.0: content version 7: Poolrooms with domes, round pillars, ovals, curved passages, light shafts and dark zones. */
+    public boolean v7() {
+        return contentVersion >= 7;
+    }
+
     /**
      * Raster.
      *

@@ -151,7 +151,7 @@
  "gui.office_rooms.reforge": "Reforge Weapon (%s)",
  "gui.office_rooms.reforge_max": "Fully reforged",
  "gui.office_rooms.reforge_tip": "Costs Research Files. Place a weapon in the slot. Each reforge adds +3 damage, up to 3 times. Enchantments are kept.",
- "gui.office_rooms.hearts": "\u2764 %s/%s",
+ "gui.office_rooms.hearts": "❤ %s/%s",
  "gui.office_rooms.files": "Files: %s",
  "gui.office_rooms.place_weapon": "Place a weapon in the slot.",
  "gui.office_rooms.not_reforged": "This weapon is not reforged yet.",
@@ -687,5 +687,8 @@
  "block.office_rooms.office_soffit": "Soffit",
  "block.office_rooms.office_glass": "Office Glass",
  "block.office_rooms.office_glass_frosted": "Frosted Office Glass",
- "block.office_rooms.ceiling_panel_warm": "Warm Ceiling Light"
+ "block.office_rooms.ceiling_panel_warm": "Warm Ceiling Light",
+ "block.office_rooms.pool_skylight": "Skylight",
+ "block.office_rooms.pool_tile_aged": "Aged Pool Tile",
+ "block.office_rooms.pool_light_beam": "Light Beam"
 }

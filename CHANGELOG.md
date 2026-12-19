@@ -3,6 +3,29 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.48.0
+
+**The Poolrooms update.** New halls only appear in new worlds (content version 7). Everything that was there stays:
+slides, the underwater labyrinth and its vault, pipes, lifeguard corners.
+
+- **Most halls are now one of six new rooms:**
+  - **Domed hall**: a round, domed hall with a round pool, a ring of arched niches and a beam of light falling through
+    an opening at the top. Sometimes a ring chamber instead, a round column in the middle with water around it.
+  - **Hall of round pillars**: shallow water everywhere, round tiled pillars, curved free-standing walls.
+  - **Hall of ovals**: dry tiles with oval and kidney-shaped pools, round pillars at their edges.
+  - **Curved passages**: solid tile with winding water passages and round chambers where they meet.
+  - **Dark sea**: deep water with no light at all, pillars rising out of it, a narrow ledge along the walls and an island
+    in the middle.
+  - **Rooms into the dark**: a row of rooms, one behind the other through square doorways, each darker than the last.
+    Something was left in the last one.
+- **Light shafts**: skylights with a pale beam of light and drifting dust under them. The long corridors get a slit of
+  light along the ceiling.
+- **Tile blocks with a dark doorway** stand in some halls. Inside it is pitch black.
+- **The Smiler waits in the dark parts.** Dark tiles have aged grey-green.
+- New blocks: Skylight, Aged Pool Tile.
+
+---
+
 ## 0.47.3
 
 - **Brighter again**: now about 50 % less dark than 0.47.1 wherever there is light; pitch-black spots 20 % lighter.
