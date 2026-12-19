@@ -111,6 +111,15 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
                         .setValue(de.officerooms.block.ElevatorPanelBlock.FACING, facing[d]);
             }
             s[BlockKind.SECURITY] = de.officerooms.block.ModBlocks.SECURITY_WALL.get().defaultBlockState();
+            for (int d = 0; d < 4; d++) {                                      // 0.49.0: escalators, ramps
+                s[BlockKind.ESC_E + d] = de.officerooms.block.Vertical.ESC_STEP.get().defaultBlockState().setValue(StairBlock.FACING, dirs[d]);
+            }
+            s[BlockKind.RAMP_SLAB] = Blocks.SMOOTH_QUARTZ_SLAB.defaultBlockState();
+            s[BlockKind.BALUSTRADE_X] = de.officerooms.block.Vertical.BALUSTRADE.get().defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS, Direction.Axis.X);
+            s[BlockKind.BALUSTRADE_Z] = de.officerooms.block.Vertical.BALUSTRADE.get().defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS, Direction.Axis.Z);
+            s[BlockKind.STAIR_LIGHT] = de.officerooms.block.ModBlocks.CEILING_PANEL.get().defaultBlockState();
             states = s;
         }
         return s;
@@ -189,7 +198,21 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
             return de.officerooms.core.Hashing.unit(de.officerooms.core.Hashing.hash(p.seed, x, y, z, salt));
         }
 
+        /** 0.49.0: a wall column has the same zone over its whole storey: look it up once per column and storey. */
+        final it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap wallZone = new it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap();
+
         int zoneNear(int x, int y, int z) {
+            int s = p.storeyOf(y);
+            long key = ((long) (x & 0xFFFFF) << 40) | ((long) (z & 0xFFFFF) << 20) | (s & 0xFFFFF);
+            int v = wallZone.getOrDefault(key, Integer.MIN_VALUE);
+            if (v == Integer.MIN_VALUE) {
+                v = zoneNear0(x, p.floorY(s) + 2, z);
+                wallZone.put(key, v);
+            }
+            return v;
+        }
+
+        private int zoneNear0(int x, int y, int z) {
             int[][] d = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
             for (int[] o : d) {
                 de.officerooms.room.Room r = de.officerooms.room.Zones.roomAt(p, x + o[0], y, z + o[1]);

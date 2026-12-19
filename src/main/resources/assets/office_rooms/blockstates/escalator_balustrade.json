@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "office_rooms:block/escalator_balustrade"
+  },
+  "axis=z": {
+   "model": "office_rooms:block/escalator_balustrade",
+   "y": 90
+  }
+ }
+}

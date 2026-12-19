@@ -18,6 +18,16 @@ class PoolMapDump {
         long seed = new net.minecraft.world.level.levelgen.XoroshiroRandomSource(4711L).forkPositional()
                 .fromHashOf(new net.minecraft.resources.ResourceLocation("office_rooms", "office_layout")).forkPositional().at(0, 0, 0).nextLong();
         OfficePlanner p = new OfficePlanner(seed, g, -64, 608);
+        if (System.getenv("POOLDUMP").equals("stairs")) {
+            int[] shown = new int[4];
+            for (de.officerooms.room.Room r : p.layout(0, 0).rooms) {
+                if (r.kind == de.officerooms.room.Room.Kind.STAIRS && shown[r.stairStyle]++ < 2) {
+                    System.out.println("stair style " + r.stairStyle + " dir " + r.stairDir + " cell " + r.stairX + "," + r.stairZ
+                            + " world " + (r.stairX * p.unit) + " " + p.floorY(r.bottom) + " " + (r.stairZ * p.unit));
+                }
+            }
+            return;
+        }
         if (System.getenv("POOLDUMP").equals("scan")) {
             for (int rx = -12; rx <= 12; rx++) {
                 for (int rz = -12; rz <= 12; rz++) {

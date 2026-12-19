@@ -65,6 +65,11 @@ public record GenSettings(
         return contentVersion >= 7;
     }
 
+    /** 0.49.0: content version 8: three times as many stairs (wide stairs, escalators, ramps), atmosphere, safe rooms. */
+    public boolean v8() {
+        return contentVersion >= 8;
+    }
+
     /**
      * Raster.
      *

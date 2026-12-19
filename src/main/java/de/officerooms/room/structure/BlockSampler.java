@@ -235,6 +235,27 @@ public final class BlockSampler {
             default -> a = (r.stairZ + 1) * unit - lz;
         }
         int t = (s - r.bottom) * phys + pl;
+        int style = r.stairStyle;
+        if (style != 0) {
+            int cross = (r.stairDir == 0 || r.stairDir == 2) ? lz - r.stairZ * unit : lx - r.stairX * unit;
+            // 0.49.0: a light under the top, over the middle of each row
+            if (t == 2 * phys - 1 && a % 4 == 2 && cross % unit == unit / 2) {
+                return BlockKind.STAIR_LIGHT;
+            }
+            if (style == 3) {
+                return ramp(a, t);
+            }
+            if (style == 2 && a > 2 && a <= phys + 1) {
+                int step = a - 1;
+                if (t == step) {
+                    return (byte) (BlockKind.ESC_E + r.stairDir);
+                }
+                if (t == step + 1 && cross == unit) {
+                    return (r.stairDir == 0 || r.stairDir == 2) ? BlockKind.BALUSTRADE_X : BlockKind.BALUSTRADE_Z;
+                }
+                return t < step ? BlockKind.WALL : BlockKind.AIR;
+            }
+        }
         if (a <= 2) {
             return t == 0 ? BlockKind.FLOOR : t == 1 ? BlockKind.FLOOR_WOOL : BlockKind.AIR;
         }
@@ -252,5 +273,27 @@ public final class BlockSampler {
             return BlockKind.FLOOR_WOOL;
         }
         return t < phys ? BlockKind.WALL : BlockKind.AIR;
+    }
+
+    /** 0.49.0: a ramp rising half a block per block (smooth slabs), from the lower landing to the upper one. */
+    private byte ramp(int a, int t) {
+        if (a <= 2) {
+            return t == 0 ? BlockKind.FLOOR : t == 1 ? BlockKind.FLOOR_WOOL : BlockKind.AIR;
+        }
+        int h2 = Math.min(a + 2, 2 * (phys + 2));                           // surface height in half blocks
+        int full = h2 / 2;
+        if (a >= 2 * phys + 3) {                                            // upper landing
+            return t < phys ? BlockKind.WALL : t == phys ? BlockKind.FLOOR : t == phys + 1 ? BlockKind.FLOOR_WOOL : BlockKind.AIR;
+        }
+        if (t < full - 1) {
+            return BlockKind.WALL;
+        }
+        if (t == full - 1) {
+            return BlockKind.FLOOR;
+        }
+        if (t == full && (h2 & 1) == 1) {
+            return BlockKind.RAMP_SLAB;
+        }
+        return BlockKind.AIR;
     }
 }

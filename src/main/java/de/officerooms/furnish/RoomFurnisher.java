@@ -859,14 +859,19 @@ public final class RoomFurnisher {
             return true;
         }
         boolean[] seen = new boolean[interior.length];
-        ArrayDeque<Integer> q = new ArrayDeque<>();
-        q.add(start);
+        int[] q = new int[interior.length];                                // 0.49.0: no boxing
+        int head = 0;
+        int tail = 0;
+        q[tail++] = start;
         seen[start] = true;
         int found = 0;
-        while (!q.isEmpty()) {
-            int i = q.poll();
+        while (head < tail) {
+            int i = q[head++];
             if (keep[i]) {
                 found++;
+                if (found == need) {
+                    return true;
+                }
             }
             int bx = i % gw;
             int bz = i / gw;
@@ -874,7 +879,7 @@ public final class RoomFurnisher {
                 int j = idx(bx + DX[d], bz + DZ[d]);
                 if (j >= 0 && !seen[j] && interior[j] && !occupied[j]) {
                     seen[j] = true;
-                    q.add(j);
+                    q[tail++] = j;
                 }
             }
         }

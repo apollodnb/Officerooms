@@ -101,7 +101,19 @@ public final class SpecialDecorator {
     public record Spawn(Kind kind, double x, double y, double z, float yaw, VillagerProfession profession) {
     }
 
-    public record Plan(SpecialType type, List<Op> ops, List<Spawn> spawns) {
+    public record Plan(SpecialType type, List<Op> ops, List<Spawn> spawns, java.util.Map<Long, List<Op>> byChunk) {
+        public Plan(SpecialType type, List<Op> ops, List<Spawn> spawns) {
+            this(type, ops, spawns, index(ops));
+        }
+
+        /** 0.49.0: the ops per chunk (in their order), so a chunk does not walk the whole room's list. */
+        private static java.util.Map<Long, List<Op>> index(List<Op> ops) {
+            java.util.Map<Long, List<Op>> m = new java.util.HashMap<>();
+            for (Op op : ops) {
+                m.computeIfAbsent(((long) (op.x() >> 4) << 32) ^ ((op.z() >> 4) & 0xFFFFFFFFL), k -> new ArrayList<>()).add(op);
+            }
+            return m;
+        }
     }
 
     private final OfficePlanner p;
@@ -181,10 +193,7 @@ public final class SpecialDecorator {
 
     private void apply(WorldGenLevel level, Plan plan, int cx, int cz) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        for (Op op : plan.ops()) {
-            if ((op.x() >> 4) != cx || (op.z() >> 4) != cz) {
-                continue;
-            }
+        for (Op op : plan.byChunk().getOrDefault(((long) cx << 32) ^ (cz & 0xFFFFFFFFL), List.of())) {
             m.set(op.x(), op.y(), op.z());
             BlockState cur = level.getBlockState(m);
             BlockState st = op.state();
@@ -687,19 +696,25 @@ public final class SpecialDecorator {
             int bestA = 0;
             for (int z0 = 0; z0 < d; z0++) {
                 for (int x0 = 0; x0 < w; x0++) {
+                    if ((d - z0) * (w - x0) <= bestA) {
+                        break;                                            // 0.49.0: nothing bigger can start here or further right
+                    }
                     for (int z1 = z0 + min - 1; z1 < d; z1++) {
+                        boolean any = false;
                         for (int x1 = x0 + min - 1; x1 < w; x1++) {
                             int a = (x1 - x0 + 1) * (z1 - z0 + 1);
-                            if (a <= bestA) {
-                                continue;
-                            }
                             int s = sum[(z1 + 1) * (w + 1) + x1 + 1] - sum[z0 * (w + 1) + x1 + 1] - sum[(z1 + 1) * (w + 1) + x0] + sum[z0 * (w + 1) + x0];
-                            if (s == a) {
-                                bestA = a;
-                                best = new int[]{x0, z0, x1, z1};
-                            } else {
+                            if (s != a) {
                                 break;
                             }
+                            any = true;
+                            if (a > bestA) {
+                                bestA = a;
+                                best = new int[]{x0, z0, x1, z1};
+                            }
+                        }
+                        if (!any) {
+                            break;                                        // 0.49.0: a taller rectangle cannot be free either
                         }
                     }
                 }
@@ -1457,34 +1472,47 @@ public final class SpecialDecorator {
         }
 
         /** Alle Freihalteflächen vor Türen sind noch miteinander verbunden (Breitensuche). */
+        private int[] bfsQueue = new int[0];
+        private int[] bfsSeen = new int[0];
+        private int bfsStamp;
+
         boolean connected() {
-            int n = g.gw() * g.gd();
-            boolean[] seen = new boolean[n];
-            ArrayDeque<int[]> q = new ArrayDeque<>();
+            int gw = g.gw();
+            int n = gw * g.gd();
+            if (bfsQueue.length < n) {                                     // 0.49.0: reused arrays, no boxing
+                bfsQueue = new int[n];
+                bfsSeen = new int[n];
+                bfsStamp = 0;
+            }
+            int stamp = ++bfsStamp;
+            int head = 0;
+            int tail = 0;
             int keeps = 0;
             for (int bz = 0; bz < g.gd(); bz++) {
-                for (int bx = 0; bx < g.gw(); bx++) {
+                for (int bx = 0; bx < gw; bx++) {
                     if (g.keep(bx, bz) && free(bx, bz)) {
                         keeps++;
-                        if (q.isEmpty()) {
-                            q.add(new int[]{bx, bz});
-                            seen[bz * g.gw() + bx] = true;
+                        if (tail == 0) {
+                            bfsQueue[tail++] = bz * gw + bx;
+                            bfsSeen[bz * gw + bx] = stamp;
                         }
                     }
                 }
             }
             int reached = 0;
-            while (!q.isEmpty()) {
-                int[] c = q.poll();
-                if (g.keep(c[0], c[1]) && free(c[0], c[1])) {
+            while (head < tail) {
+                int c = bfsQueue[head++];
+                int cx = c % gw;
+                int cz = c / gw;
+                if (g.keep(cx, cz)) {
                     reached++;
                 }
                 for (int d = 0; d < 4; d++) {
-                    int nx = c[0] + DX[d];
-                    int nz = c[1] + DZ[d];
-                    if (free(nx, nz) && !seen[nz * g.gw() + nx]) {
-                        seen[nz * g.gw() + nx] = true;
-                        q.add(new int[]{nx, nz});
+                    int nx = cx + DX[d];
+                    int nz = cz + DZ[d];
+                    if (free(nx, nz) && bfsSeen[nz * gw + nx] != stamp) {
+                        bfsSeen[nz * gw + nx] = stamp;
+                        bfsQueue[tail++] = nz * gw + nx;
                     }
                 }
             }

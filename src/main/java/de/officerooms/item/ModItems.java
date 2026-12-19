@@ -81,6 +81,10 @@ public final class ModItems {
     // --- 0.8.0 ---------------------------------------------------------------------------------
 
     /** Slows nearby creatures for 4 seconds; very long cooldown. Rare office loot only. */
+    /** 0.49.0: points to the nearest megastructure of the chosen kind. */
+    public static final RegistryObject<Item> WAYFINDER = ITEMS.register("wayfinder",
+            () -> new WayfinderItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
     public static final RegistryObject<Item> TEMPORAL_WATCH = ITEMS.register("temporal_watch",
             () -> new TemporalWatchItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
