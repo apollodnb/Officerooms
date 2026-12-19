@@ -63,7 +63,9 @@ public final class Poolrooms {
         /** 0.35.0: water slides (chute rising toward E/S/W/N), their tube, pool ladders (facing the water). */
         SLIDE_E, SLIDE_S, SLIDE_W, SLIDE_N, TUBE, LADDER_E, LADDER_S, LADDER_W, LADDER_N, RAIL_X, RAIL_Z,
         /** 0.35.1: slide pipes out of the wall (facing = where the mouth points). */
-        PIPE_E, PIPE_S, PIPE_W, PIPE_N, PIPE_END_E, PIPE_END_S, PIPE_END_W, PIPE_END_N
+        PIPE_E, PIPE_S, PIPE_W, PIPE_N, PIPE_END_E, PIPE_END_S, PIPE_END_W, PIPE_END_N,
+        /** 0.48.0: a skylight at the top of a light shaft, the pale beam under it (and its glowing lowest part), aged tiles. */
+        SKYLIGHT, BEAM, BEAM_GLOW, TILE_AGED
     }
 
     /** 0.28.1 decoration codes (new worlds): bench, lifeguard post, lifeguard seat (+dir), freestanding arch pillar and lintel. */
@@ -106,6 +108,14 @@ public final class Poolrooms {
         final byte[] slideRole = new byte[W * W];
         final byte[] slideDir = new byte[W * W];
         public boolean modern;
+        /** 0.48.0 (content version 7): round halls, domes, curved passages, light shafts and dark zones. */
+        public boolean v7;
+        /** 0.48.0: light shafts (off of the skylight block, 0 = none), aged tiles, dark zones (for tests and spawns). */
+        final byte[] sunTop = new byte[W * W];
+        final boolean[] aged = new boolean[W * W];
+        final boolean[] dark = new boolean[W * W];
+        /** 0.48.0: theme of each column (see {@link PoolThemes}), 0 = classic hall. */
+        final byte[] theme = new byte[W * W];
         public final List<Chest> chests = new ArrayList<>();
         public final List<Lectern> lecterns = new ArrayList<>();
         /** 0.35.0: landing spots of the water slides (lx, lz): the slide openings in the offices lead here. */
@@ -153,10 +163,31 @@ public final class Poolrooms {
          * dieser Höhe eine Türöffnung hat.
          */
         public Part part(int lx, int off, int lz, boolean doorOpen) {
+            Part r = part0(lx, off, lz, doorOpen);
+            if ((r == Part.TILE || r == Part.FLOOR_TILE) && aged[i(lx, lz)]) {
+                return Part.TILE_AGED;
+            }
+            return r;
+        }
+
+        /** 0.48.0: whether (lx, lz) lies in a dark zone (no lights at all). */
+        public boolean isDark(int lx, int lz) {
+            return lx > 0 && lz > 0 && lx < W && lz < W && dark[i(lx, lz)];
+        }
+
+        public int themeAt(int lx, int lz) {
+            return lx > 0 && lz > 0 && lx < W && lz < W ? theme[i(lx, lz)] : 0;
+        }
+
+        private Part part0(int lx, int off, int lz, boolean doorOpen) {
             int i = i(lx, lz);
             byte k = kind[i];
             if (k == K_OFFICE) {
                 return Part.OFFICE;
+            }
+            int st = sunTop[i];
+            if (st > 0 && k == K_OPEN && off >= ceil[i] && off <= st) {
+                return off == st ? Part.SKYLIGHT : Part.BEAM;
             }
             if (off <= 0 || off >= CEIL) {
                 return Part.TILE;
@@ -299,6 +330,9 @@ public final class Poolrooms {
                     return Part.LIGHT_INVISIBLE;
                 }
             }
+            if (st > 0 && off > FLOOR) {
+                return off <= FLOOR + 2 ? Part.BEAM_GLOW : Part.BEAM;              // 0.48.0: the shaft's beam down to the floor
+            }
             return Part.AIR;
         }
     }
@@ -365,6 +399,7 @@ public final class Poolrooms {
         int s0 = rng.range(lo, hi);
         Site s = new Site(rx, rz, s0, p.floorY(s0) + 1);
         s.modern = p.cfg.modern();
+        s.v7 = s.modern && p.cfg.v7();
         new Builder(s, rng).run();
         return s;
     }
@@ -377,6 +412,7 @@ public final class Poolrooms {
         final List<int[]> leaves = new ArrayList<>();
         final List<int[]> corridors = new ArrayList<>();
         final List<int[]> archList = new ArrayList<>();
+        PoolThemes themes;
 
         Builder(Site s, Hashing.Rng rng) {
             this.s = s;
@@ -412,8 +448,14 @@ public final class Poolrooms {
             for (int[] c : corridors) {
                 corridor(c);
             }
+            // 0.48.0 (content version 7): most halls become one of the new rooms (dome, round pillars, ovals, curved
+            // passages, dark sea, rooms into the dark); they are built after the stairs so these stay where they are
+            if (s.v7) {
+                themes = new PoolThemes(s, new Hashing.Rng(Hashing.hash(s.rx * 131L + s.yBase, s.rx, s.rz, 0x9F70, 0)), archList);
+                themes.assign(leaves, mazeLeaf);
+            }
             for (int[] l : leaves) {
-                if (l == mazeLeaf) {
+                if (l == mazeLeaf || (themes != null && themes.themed(l))) {
                     continue;
                 }
                 hall(l);
@@ -422,9 +464,15 @@ public final class Poolrooms {
             if (mazeLeaf != null) {
                 maze(mazeLeaf);
             }
+            if (themes != null) {
+                themes.build();
+            }
             lightsGrid();
             if (s.modern) {
                 modernize(mazeLeaf);
+            }
+            if (themes != null) {
+                themes.finish(leaves, mazeLeaf);
             }
             // Mitte der größten Halle als Ankunftspunkt für /officerooms goto poolrooms
             int[] best = null;
@@ -436,10 +484,18 @@ public final class Poolrooms {
             if (best != null) {
                 s.hallX = (best[0] + best[2]) / 2;
                 s.hallZ = (best[1] + best[3]) / 2;
+                if (themes != null) {
+                    int[] o = themes.openNear(s.hallX, s.hallZ);         // 0.48.0: not inside a pillar or solid tile
+                    s.hallX = o[0];
+                    s.hallZ = o[1];
+                }
                 // Ankunftsspalte trocken halten
                 for (int dz = -1; dz <= 1; dz++) {
                     for (int dx = -1; dx <= 1; dx++) {
                         int i = Site.i(s.hallX + dx, s.hallZ + dz);
+                        if (themes != null && s.kind[i] != K_OPEN) {
+                            continue;
+                        }
                         s.pool[i] = 0;
                         if (s.kind[i] == K_PILLAR) {
                             s.kind[i] = K_OPEN;
@@ -587,6 +643,10 @@ public final class Poolrooms {
                     if (channel && (alongZ ? lx == mid : lz == mid) && !s.balcony[i]) {
                         s.pool[i] = 1;
                     }
+                    // 0.48.0: a slit of light runs along the ceiling (in pieces), like the slit corridor
+                    if (s.v7 && !s.balcony[i] && (alongZ ? lx == mid : lz == mid) && Math.floorMod(alongZ ? lz : lx, 9) < 5) {
+                        s.sunTop[i] = (byte) (LOW_CEIL + 3);
+                    }
                 }
             }
         }
@@ -665,7 +725,7 @@ public final class Poolrooms {
         void modernize(int[] mazeLeaf) {
             Hashing.Rng m = new Hashing.Rng(Hashing.hash(s.rx * 31L + s.yBase, s.rx, s.rz, 0x9F01, 0));
             for (int[] l : leaves) {
-                if (l == mazeLeaf) {
+                if (l == mazeLeaf || (themes != null && themes.themed(l))) {
                     continue;
                 }
                 // children's pools: small, shallow, square
@@ -762,6 +822,9 @@ public final class Poolrooms {
             byte[] maxD = new byte[W * W];
             for (int[] l : leaves) {
                 byte md = (byte) (m.chance(0.5) ? m.range(6, FLOOR) : m.range(3, 5));
+                if (themes != null && themes.themed(l)) {
+                    md = (byte) themes.maxDepth(l, md);
+                }
                 for (int lz = l[1]; lz < l[3]; lz++) {
                     for (int lx = l[0]; lx < l[2]; lx++) {
                         maxD[Site.i(lx, lz)] = md;
@@ -815,7 +878,7 @@ public final class Poolrooms {
             System.arraycopy(nd, 0, s.pool, 0, nd.length);
             // arcades standing in the deep water: pillars from the bottom, a lintel over every gap
             for (int[] l : leaves) {
-                if (l == mazeLeaf || !m.chance(0.6)) {
+                if (l == mazeLeaf || !m.chance(0.6) || (themes != null && themes.themed(l))) {
                     continue;
                 }
                 int bestZ = -1;
@@ -877,7 +940,7 @@ public final class Poolrooms {
             for (int lz = 5; lz < W - 5; lz++) {
                 for (int lx = 5; lx < W - 5; lx++) {
                     int i = Site.i(lx, lz);
-                    if (!dry(lx, lz) || s.deco[i] != 0) {
+                    if (!dry(lx, lz) || s.deco[i] != 0 || narrow(i)) {
                         continue;
                     }
                     boolean poolEW = s.pool[Site.i(lx + 1, lz)] > 0 || s.pool[Site.i(lx - 1, lz)] > 0;
@@ -893,7 +956,7 @@ public final class Poolrooms {
                 }
             }
             for (int[] l : leaves) {
-                if (l == mazeLeaf || !m.chance(0.5)) {
+                if (l == mazeLeaf || !m.chance(0.5) || (themes != null && themes.themed(l))) {
                     continue;
                 }
                 for (int t = 0; t < 30; t++) {
@@ -919,7 +982,7 @@ public final class Poolrooms {
             for (int lz = 5; lz < W - 5; lz++) {
                 for (int lx = 5; lx < W - 5; lx++) {
                     int i = Site.i(lx, lz);
-                    if (!dry(lx, lz) || s.deco[i] != 0) {
+                    if (!dry(lx, lz) || s.deco[i] != 0 || narrow(i)) {
                         continue;
                     }
                     boolean byWall = s.kind[Site.i(lx + 1, lz)] == K_WALL || s.kind[Site.i(lx - 1, lz)] == K_WALL
@@ -929,6 +992,12 @@ public final class Poolrooms {
                     }
                 }
             }
+        }
+
+        /** 0.48.0: curved passages, the rooms into the dark and the dark tile blocks get no benches or handrails. */
+        boolean narrow(int i) {
+            int th = s.theme[i];
+            return th == PoolThemes.CURVES || th == PoolThemes.ENFILADE || th == PoolThemes.BOX;
         }
 
         boolean dry(int lx, int lz) {

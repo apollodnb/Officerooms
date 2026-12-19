@@ -385,6 +385,11 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
                     .setValue(de.officerooms.block.DecorBlock.FACING, Direction.NORTH);
             ps[de.officerooms.megastructure.Poolrooms.Part.RAIL_Z.ordinal()] = de.officerooms.megastructure.PoolBlocks.RAIL.get().defaultBlockState()
                     .setValue(de.officerooms.block.DecorBlock.FACING, Direction.EAST);
+            ps[de.officerooms.megastructure.Poolrooms.Part.SKYLIGHT.ordinal()] = de.officerooms.megastructure.PoolBlocks.SKYLIGHT.get().defaultBlockState();
+            ps[de.officerooms.megastructure.Poolrooms.Part.BEAM.ordinal()] = de.officerooms.megastructure.PoolBlocks.BEAM.get().defaultBlockState();
+            ps[de.officerooms.megastructure.Poolrooms.Part.BEAM_GLOW.ordinal()] = de.officerooms.megastructure.PoolBlocks.BEAM.get().defaultBlockState()
+                    .setValue(de.officerooms.megastructure.PoolBlocks.GLOW, true);
+            ps[de.officerooms.megastructure.Poolrooms.Part.TILE_AGED.ordinal()] = de.officerooms.megastructure.PoolBlocks.AGED_TILE.get().defaultBlockState();
             poolStates = ps;
         }
         return ps;
