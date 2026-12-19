@@ -2,6 +2,8 @@
 
 *An endless office full of empty halls, strange megastructures and things that move when you're not looking. You feel alone. Unfortunately, you're not.*
 
+**NEW in 0.48.0: the Poolrooms update.** Domed halls with a beam of light falling into a round pool, halls of round pillars standing in shallow water, oval pools, winding water passages, a pitch-black sea and a row of rooms that gets darker the further you go. The Smiler waits in the dark parts. (New worlds only.)
+
 ## Your goal in one minute
 
 1. **Get in.** Drop **sand onto a sculk sensor**. A Liminal Rift opens and pulls you into the Office Rooms.
@@ -32,7 +34,7 @@
 ## What is in there
 
 - **An endless office**: open-plan offices, meeting rooms, lecture halls with raked seating, labs, lobbies, server halls, archives and break rooms. Each department has its own carpet and wallpaper. You'll find broken ceilings, windows between rooms, elevators, atria up to 300 blocks tall, and hidden rooms in the walls.
-- **Megastructures**: the Poolrooms, the Neighbourhood, the Maze, the Abandoned Hotel, the Industrial Complex, Level Fun, the Cinema, the Dead Mall and Lights Out, a dark underground cavern where you must freeze when the loudspeakers say STOP. Plus the SS Fun =), a foggy sea of endless cruise ships.
+- **Megastructures**: the Poolrooms (domes, round pillars, light shafts and a dark sea), the Neighbourhood, the Maze, the Abandoned Hotel, the Industrial Complex, Level Fun, the Cinema, the Dead Mall and Lights Out, a dark underground cavern where you must freeze when the loudspeakers say STOP. Plus the SS Fun =), a foggy sea of endless cruise ships.
 - **Creatures**: Hounds, Smilers, Gaunts, Wolfspiders, the Flayed, Partygoers, the Colony, Deathmoths, the Mascot, Aranea Membri and the Skinstealer, which waves at you like a friendly player until it gets close.
 - **Events**: blackouts, hazard zones, elevator rides to random floors.
 - **Gear**: Glitched Ingots for gear above Netherite, keycards, Almond Water, bandages, the Totem of Mercy, the Temporal Watch and the Noclip Sword.
