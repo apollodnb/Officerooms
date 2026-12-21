@@ -1,0 +1,64 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "l": "office_rooms:block/meg_logo",
+  "b": "office_rooms:block/meg_brass",
+  "particle": "office_rooms:block/meg_logo"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    2,
+    15
+   ],
+   "to": [
+    16,
+    14,
+    16
+   ],
+   "faces": {
+    "south": {
+     "texture": "#b"
+    },
+    "east": {
+     "texture": "#b"
+    },
+    "west": {
+     "texture": "#b"
+    },
+    "up": {
+     "texture": "#b"
+    },
+    "down": {
+     "texture": "#b"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    2,
+    14.9
+   ],
+   "to": [
+    16,
+    14,
+    15
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#l",
+     "uv": [
+      0,
+      2,
+      16,
+      14
+     ]
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

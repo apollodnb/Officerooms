@@ -1,0 +1,184 @@
+{
+ "variants": {
+  "facing=north,tile=0": {
+   "model": "office_rooms:block/meg_map_wall_0"
+  },
+  "facing=north,tile=1": {
+   "model": "office_rooms:block/meg_map_wall_1"
+  },
+  "facing=north,tile=2": {
+   "model": "office_rooms:block/meg_map_wall_2"
+  },
+  "facing=north,tile=3": {
+   "model": "office_rooms:block/meg_map_wall_3"
+  },
+  "facing=north,tile=4": {
+   "model": "office_rooms:block/meg_map_wall_4"
+  },
+  "facing=north,tile=5": {
+   "model": "office_rooms:block/meg_map_wall_5"
+  },
+  "facing=north,tile=6": {
+   "model": "office_rooms:block/meg_map_wall_6"
+  },
+  "facing=north,tile=7": {
+   "model": "office_rooms:block/meg_map_wall_7"
+  },
+  "facing=north,tile=8": {
+   "model": "office_rooms:block/meg_map_wall_8"
+  },
+  "facing=north,tile=9": {
+   "model": "office_rooms:block/meg_map_wall_9"
+  },
+  "facing=north,tile=10": {
+   "model": "office_rooms:block/meg_map_wall_10"
+  },
+  "facing=north,tile=11": {
+   "model": "office_rooms:block/meg_map_wall_11"
+  },
+  "facing=east,tile=0": {
+   "model": "office_rooms:block/meg_map_wall_0",
+   "y": 90
+  },
+  "facing=east,tile=1": {
+   "model": "office_rooms:block/meg_map_wall_1",
+   "y": 90
+  },
+  "facing=east,tile=2": {
+   "model": "office_rooms:block/meg_map_wall_2",
+   "y": 90
+  },
+  "facing=east,tile=3": {
+   "model": "office_rooms:block/meg_map_wall_3",
+   "y": 90
+  },
+  "facing=east,tile=4": {
+   "model": "office_rooms:block/meg_map_wall_4",
+   "y": 90
+  },
+  "facing=east,tile=5": {
+   "model": "office_rooms:block/meg_map_wall_5",
+   "y": 90
+  },
+  "facing=east,tile=6": {
+   "model": "office_rooms:block/meg_map_wall_6",
+   "y": 90
+  },
+  "facing=east,tile=7": {
+   "model": "office_rooms:block/meg_map_wall_7",
+   "y": 90
+  },
+  "facing=east,tile=8": {
+   "model": "office_rooms:block/meg_map_wall_8",
+   "y": 90
+  },
+  "facing=east,tile=9": {
+   "model": "office_rooms:block/meg_map_wall_9",
+   "y": 90
+  },
+  "facing=east,tile=10": {
+   "model": "office_rooms:block/meg_map_wall_10",
+   "y": 90
+  },
+  "facing=east,tile=11": {
+   "model": "office_rooms:block/meg_map_wall_11",
+   "y": 90
+  },
+  "facing=south,tile=0": {
+   "model": "office_rooms:block/meg_map_wall_0",
+   "y": 180
+  },
+  "facing=south,tile=1": {
+   "model": "office_rooms:block/meg_map_wall_1",
+   "y": 180
+  },
+  "facing=south,tile=2": {
+   "model": "office_rooms:block/meg_map_wall_2",
+   "y": 180
+  },
+  "facing=south,tile=3": {
+   "model": "office_rooms:block/meg_map_wall_3",
+   "y": 180
+  },
+  "facing=south,tile=4": {
+   "model": "office_rooms:block/meg_map_wall_4",
+   "y": 180
+  },
+  "facing=south,tile=5": {
+   "model": "office_rooms:block/meg_map_wall_5",
+   "y": 180
+  },
+  "facing=south,tile=6": {
+   "model": "office_rooms:block/meg_map_wall_6",
+   "y": 180
+  },
+  "facing=south,tile=7": {
+   "model": "office_rooms:block/meg_map_wall_7",
+   "y": 180
+  },
+  "facing=south,tile=8": {
+   "model": "office_rooms:block/meg_map_wall_8",
+   "y": 180
+  },
+  "facing=south,tile=9": {
+   "model": "office_rooms:block/meg_map_wall_9",
+   "y": 180
+  },
+  "facing=south,tile=10": {
+   "model": "office_rooms:block/meg_map_wall_10",
+   "y": 180
+  },
+  "facing=south,tile=11": {
+   "model": "office_rooms:block/meg_map_wall_11",
+   "y": 180
+  },
+  "facing=west,tile=0": {
+   "model": "office_rooms:block/meg_map_wall_0",
+   "y": 270
+  },
+  "facing=west,tile=1": {
+   "model": "office_rooms:block/meg_map_wall_1",
+   "y": 270
+  },
+  "facing=west,tile=2": {
+   "model": "office_rooms:block/meg_map_wall_2",
+   "y": 270
+  },
+  "facing=west,tile=3": {
+   "model": "office_rooms:block/meg_map_wall_3",
+   "y": 270
+  },
+  "facing=west,tile=4": {
+   "model": "office_rooms:block/meg_map_wall_4",
+   "y": 270
+  },
+  "facing=west,tile=5": {
+   "model": "office_rooms:block/meg_map_wall_5",
+   "y": 270
+  },
+  "facing=west,tile=6": {
+   "model": "office_rooms:block/meg_map_wall_6",
+   "y": 270
+  },
+  "facing=west,tile=7": {
+   "model": "office_rooms:block/meg_map_wall_7",
+   "y": 270
+  },
+  "facing=west,tile=8": {
+   "model": "office_rooms:block/meg_map_wall_8",
+   "y": 270
+  },
+  "facing=west,tile=9": {
+   "model": "office_rooms:block/meg_map_wall_9",
+   "y": 270
+  },
+  "facing=west,tile=10": {
+   "model": "office_rooms:block/meg_map_wall_10",
+   "y": 270
+  },
+  "facing=west,tile=11": {
+   "model": "office_rooms:block/meg_map_wall_11",
+   "y": 270
+  }
+ }
+}

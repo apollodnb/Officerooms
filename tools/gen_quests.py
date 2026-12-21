@@ -510,6 +510,67 @@ for i, (k, t, tasks, rew) in enumerate(trades):
 
 
 # ---------------------------------------------------------------- how to reach each goal (shown in every quest)
+
+# 0.50.0: Curiosities II -------------------------------------------------------------------------
+curio2 = [('lecture_hall', 'The Lecture Hall', 'Nobody took notes',
+           'Tiers of seats facing a lectern. The slides are still up.', 'minecraft:lectern'),
+          ('presentation_hall', 'The Presentation Hall', 'Q3 results',
+           'A stage, a screen and rows of empty chairs. The applause never came.', 'minecraft:painting'),
+          ('lab', 'The Lab', 'Do not touch',
+           'Benches, fume hoods and glassware. Something was being tested here.', 'minecraft:brewing_stand'),
+          ('meeting_suite', 'The Meeting Suite', 'Booked until further notice',
+           'A row of glass meeting rooms along a corridor. Every one of them is reserved.', 'minecraft:clock'),
+          ('lobby', 'The Lobby', 'Please wait to be seated',
+           'A grand lobby inside an office floor: a reception desk, sofas, a chandelier. Nobody to greet you.', 'minecraft:bell'),
+          ('server_hall', 'The Server Hall', 'Do not unplug',
+           'Racks of humming servers in the cold. Search the chests: some hold a Wayfinder.', 'minecraft:observer'),
+          ('safe_room', 'The Break Room', 'Five minutes',
+           'A warm room with a sofa and a kettle. Nothing spawns while you are inside. Catch your breath.', 'minecraft:campfire'),
+          ('survivor_camp', 'The Camp', 'Someone lived here',
+           'A campfire, bedrolls and supplies stacked against the wall. Nothing spawns here either.', 'minecraft:red_bed')]
+chapter('curiosities2', 'XIII. Curiosities II (optional)', 'More rooms that should not be here', 'minecraft:spyglass')
+quest('curio2_start', 'Curiosities II', 'Further in',
+      ['The offices hide more rooms than the first survey listed. Most appear only in worlds made with 0.46.0 or newer; '
+       'break rooms and camps with 0.49.0 or newer.'],
+      [check()], [xp(30)], deps=['curio_start'], x=0, y=5.25, shape='hexagon', size=1.5, optional=True)
+for i, (k, t, sub, d, ic) in enumerate(curio2):
+    quest('room_' + k, t, sub, [d], [adv('room_' + k)], [table('supplies'), give('office_coin', 3), xp(120)],
+          deps=['curio2_start'], x=2.5 + (i // 4) * 2, y=(i % 4) * 1.5 + 3, shape='circle', optional=True, icon=ic)
+quest('escalator', 'Going Up', 'Mind the gap',
+      ['Some floors are joined by escalators, ramps and grand staircases (worlds made with 0.49.0 or newer). Ride an escalator.'],
+      [adv('escalator')], [give('glowstick', 3), xp(60)], deps=['curio2_start'], x=0, y=8, optional=True, icon='escalator_step')
+
+# 0.50.0: the M.E.G. base -----------------------------------------------------------------------
+chapter('meg', 'XIV. M.E.G. Executive Level', 'The top floor, for staff only', O + 'meg_keycard')
+quest('meg_card', 'Clearance', 'Cut a copy',
+      ['The Key Blank does more than open the Underside. Right-click it while you carry a Level 1 Access Card: '
+       'the blank cuts the card into an M.E.G. keycard. The blank itself stays with you.'],
+      [adv('meg_keycard')], [xp(150)], deps=['blank'], x=0, y=3, shape='hexagon', size=1.5, icon='meg_keycard')
+quest('meg_up', 'Executive Level', 'Going all the way up',
+      ['Hold the keycard in your hand and call any elevator. It goes straight up to the top floor: the M.E.G. base.',
+       'Nothing spawns there. The doors open for the card. The elevator back down stops somewhere in the middle of the building.'],
+      [adv('meg_base')], [give('office_coin', 5), xp(200)], deps=['meg_card'], x=2.5, y=3, icon='meg_logo')
+quest('meg_office', 'Corner Office', 'Your name on the door',
+      ['Four corner offices, one per person. Swipe your keycard at the reader of a free one and it is yours: '
+       'only you can open it, and only inside it can you build and break.'],
+      [adv('meg_office')], [give('meg_planter'), give('meg_floor_lamp'), xp(150)], deps=['meg_up'], x=5, y=1.5, icon='meg_chair')
+quest('meg_dog', 'Good Boy', 'He was here first',
+      ['Someone left a dog in the lounge. He sleeps by the fire. Pet him.'],
+      [adv('meg_dog')], [xp(80)], deps=['meg_up'], x=5, y=3, icon='meg_dog_bed')
+quest('meg_coffee', 'Coffee Break', 'Once a day, on the house',
+      ['The espresso machine in the kitchen makes everyone a double espresso and a club sandwich once a day.'],
+      [item('meg_espresso')], [xp(60)], deps=['meg_up'], x=5, y=4.5, icon='meg_coffee_machine')
+quest('meg_trade', 'Requisition, Executive', 'He never stays in one room',
+      ['The quartermaster moves to another room of the base every day. He takes Old Coins for supplies and gear.'],
+      [item('office_coin', 10, True)], [give('portable_battery', 2), xp(80)], deps=['meg_up'], x=5, y=6, icon='office_coin')
+quest('meg_survey', 'Survey Complete', 'Ten for ten',
+      ['The board in the conference room lists every megastructure. The vitrines beside it fill with each artifact anyone brings in.',
+       'Bring the Underside Key into the world to fill the last case.'],
+      [adv('discover_poolrooms'), adv('discover_neighbourhood'), adv('discover_maze'), adv('discover_hotel'), adv('discover_industrial'),
+       adv('discover_level_fun'), adv('discover_cinema'), adv('discover_mall'), adv('discover_lights_out'), adv('ship_boarded')],
+      [give('research_file', 2), give('glitched_ingot'), xp(800)], deps=['meg_up'], x=7.5, y=3, shape='diamond', size=1.5, icon='meg_checklist')
+
+
 HOW = {
     'memo': 'Just tick the checkmark.',
     'shrine': 'Find an Abandoned Office Shrine in the Overworld (rare, natural biomes, away from villages). Its chest holds a sculk sensor - or mine one in a Deep Dark.',
@@ -594,6 +655,15 @@ HOW = {
     'observer': 'Look at an Observer for half a second before it vanishes. It watches from far away in the offices.',
     'slayer': 'Kill them yourself, ten each.',
     'req_start': 'Just tick the checkmark.',
+    'curio2_start': 'Just tick the checkmark.',
+    'escalator': 'Stand on a moving escalator step (escalators join floors in worlds made with 0.49.0+).',
+    'meg_card': 'Right-click the Key Blank while a Level 1 Access Card is in your inventory (the card is used up, the blank stays).',
+    'meg_up': 'Hold the M.E.G. keycard in your main or off hand and choose a floor at any elevator panel.',
+    'meg_office': 'In the base, swipe the keycard at the reader beside the door of a free corner office.',
+    'meg_dog': 'Right-click the dog in the lounge of the M.E.G. base.',
+    'meg_coffee': 'Right-click the espresso machine in the kitchen of the M.E.G. base.',
+    'meg_trade': 'Hand in ten Old Coins (they are taken).',
+    'meg_survey': 'Find all nine megastructures and board the SS Fun =).',
     'req_': 'Hand in the items (they are taken). Repeatable.',
 }
 

@@ -1938,5 +1938,53 @@
     "attenuation_distance": 32
    }
   ]
+ },
+ "meg.fireplace": {
+  "subtitle": "subtitles.office_rooms.meg.fireplace",
+  "sounds": [
+   "office_rooms:meg/fireplace1",
+   "office_rooms:meg/fireplace2",
+   "office_rooms:meg/fireplace3"
+  ]
+ },
+ "meg.fountain": {
+  "subtitle": "subtitles.office_rooms.meg.fountain",
+  "sounds": [
+   "office_rooms:meg/fountain1",
+   "office_rooms:meg/fountain2",
+   "office_rooms:meg/fountain3"
+  ]
+ },
+ "meg.shower": {
+  "subtitle": "subtitles.office_rooms.meg.shower",
+  "sounds": [
+   "office_rooms:meg/shower1",
+   "office_rooms:meg/shower2",
+   "office_rooms:meg/shower3"
+  ]
+ },
+ "meg.card_ok": {
+  "subtitle": "subtitles.office_rooms.meg.card_ok",
+  "sounds": [
+   "office_rooms:meg/card_ok"
+  ]
+ },
+ "meg.card_deny": {
+  "subtitle": "subtitles.office_rooms.meg.card_deny",
+  "sounds": [
+   "office_rooms:meg/card_deny"
+  ]
+ },
+ "meg.coffee": {
+  "subtitle": "subtitles.office_rooms.meg.coffee",
+  "sounds": [
+   "office_rooms:meg/coffee"
+  ]
+ },
+ "meg.lift": {
+  "subtitle": "subtitles.office_rooms.meg.lift",
+  "sounds": [
+   "office_rooms:meg/lift"
+  ]
  }
 }

@@ -41,6 +41,14 @@ public final class OfficeRooms {
         de.officerooms.block.RoomKit.init();                              // 0.46.0
         de.officerooms.block.Atmos.init();                                // 0.47.0
         de.officerooms.block.Vertical.init();                             // 0.49.0
+        de.officerooms.meg.MegBlocks.init();                              // 0.50.0
+        de.officerooms.meg.MegItems.init();
+        de.officerooms.meg.MegSounds.init();
+        de.officerooms.meg.MegEntities.init(modEventBus);
+        de.officerooms.meg.MegEvents.register();
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
+            de.officerooms.meg.MegClient.init(modEventBus);
+        }
         de.officerooms.megastructure.LightsOutEvents.register();
         de.officerooms.block.OfficeFurniture.init();
         de.officerooms.worldgen.ContentVersion.register();
