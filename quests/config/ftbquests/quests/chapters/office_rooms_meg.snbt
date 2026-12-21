@@ -1,0 +1,342 @@
+{
+	images: [
+		{
+			x: 3.75d
+			y: 3.75d
+			width: 18.67d
+			height: 10.5d
+			rotation: 0.0d
+			image: "office_rooms:textures/gui/quests/atrium_2.png"
+			color: 16777215
+			alpha: 150
+			order: -1
+			hover: [ ]
+			click: ""
+			dev: false
+			corner: false
+		}
+	]
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "office_rooms_meg"
+	group: "2B674EAFE9EE221B"
+	icon: "office_rooms:meg_keycard"
+	id: "1FF677B3F29BA672"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			id: "45A964FDCF32065C"
+			title: "Clearance"
+			subtitle: "Cut a copy"
+			description: [
+				"The Key Blank does more than open the Underside. Right-click it while you carry a Level 1 Access Card: the blank cuts the card into an M.E.G. keycard. The blank itself stays with you."
+				""
+				"&6How: &rRight-click the Key Blank while a Level 1 Access Card is in your inventory (the card is used up, the blank stays)."
+			]
+			dependencies: [
+				"4B7AB1C660014679"
+			]
+			shape: "hexagon"
+			icon: "office_rooms:meg_keycard"
+			size: 1.5d
+			tasks: [
+				{
+					id: "13F03784739D8721"
+					type: "advancement"
+					advancement: "office_rooms:milestones/meg_keycard"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "09F4BCBA6C2D364E"
+					type: "xp"
+					xp: 150
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "5B99EC5D37B9593F"
+			title: "Executive Level"
+			subtitle: "Going all the way up"
+			description: [
+				"Hold the keycard in your hand and call any elevator. It goes straight up to the top floor: the M.E.G. base."
+				"Nothing spawns there. The doors open for the card. The elevator back down stops somewhere in the middle of the building."
+				""
+				"&6How: &rHold the M.E.G. keycard in your main or off hand and choose a floor at any elevator panel."
+			]
+			dependencies: [
+				"45A964FDCF32065C"
+			]
+			icon: "office_rooms:meg_logo"
+			tasks: [
+				{
+					id: "7E66383C55EE2A85"
+					type: "advancement"
+					advancement: "office_rooms:milestones/meg_base"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "056C4F126472E33C"
+					type: "item"
+					item: "office_rooms:office_coin"
+					count: 5
+				}
+				{
+					id: "5688A0594B3B91FC"
+					type: "xp"
+					xp: 200
+				}
+			]
+			x: 2.5d
+			y: 3.0d
+		}
+		{
+			id: "163C32AC83837A40"
+			title: "Corner Office"
+			subtitle: "Your name on the door"
+			description: [
+				"Four corner offices, one per person. Swipe your keycard at the reader of a free one and it is yours: only you can open it, and only inside it can you build and break."
+				""
+				"&6How: &rIn the base, swipe the keycard at the reader beside the door of a free corner office."
+			]
+			dependencies: [
+				"5B99EC5D37B9593F"
+			]
+			icon: "office_rooms:meg_chair"
+			tasks: [
+				{
+					id: "274B0D74FE6A7129"
+					type: "advancement"
+					advancement: "office_rooms:milestones/meg_office"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "13A9D70C2B3241D4"
+					type: "item"
+					item: "office_rooms:meg_planter"
+				}
+				{
+					id: "129F8425E72C7F43"
+					type: "item"
+					item: "office_rooms:meg_floor_lamp"
+				}
+				{
+					id: "4383C37FC219DDC5"
+					type: "xp"
+					xp: 150
+				}
+			]
+			x: 5.0d
+			y: 1.5d
+		}
+		{
+			id: "2AEFD525F3A83736"
+			title: "Good Boy"
+			subtitle: "He was here first"
+			description: [
+				"Someone left a dog in the lounge. He sleeps by the fire. Pet him."
+				""
+				"&6How: &rRight-click the dog in the lounge of the M.E.G. base."
+			]
+			dependencies: [
+				"5B99EC5D37B9593F"
+			]
+			icon: "office_rooms:meg_dog_bed"
+			tasks: [
+				{
+					id: "1252BD6D723A2360"
+					type: "advancement"
+					advancement: "office_rooms:milestones/meg_dog"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "410D54D1F37C1878"
+					type: "xp"
+					xp: 80
+				}
+			]
+			x: 5.0d
+			y: 3.0d
+		}
+		{
+			id: "5C2F7418BEE79BB9"
+			title: "Coffee Break"
+			subtitle: "Once a day, on the house"
+			description: [
+				"The espresso machine in the kitchen makes everyone a double espresso and a club sandwich once a day."
+				""
+				"&6How: &rRight-click the espresso machine in the kitchen of the M.E.G. base."
+			]
+			dependencies: [
+				"5B99EC5D37B9593F"
+			]
+			icon: "office_rooms:meg_coffee_machine"
+			tasks: [
+				{
+					id: "1551B0D99C4F8E26"
+					type: "item"
+					item: "office_rooms:meg_espresso"
+				}
+			]
+			rewards: [
+				{
+					id: "140A2E18DF70F3E3"
+					type: "xp"
+					xp: 60
+				}
+			]
+			x: 5.0d
+			y: 4.5d
+		}
+		{
+			id: "0BF7E3430FA0B8EA"
+			title: "Requisition, Executive"
+			subtitle: "He never stays in one room"
+			description: [
+				"The quartermaster moves to another room of the base every day. He takes Old Coins for supplies and gear."
+				""
+				"&6How: &rHand in ten Old Coins (they are taken)."
+			]
+			dependencies: [
+				"5B99EC5D37B9593F"
+			]
+			icon: "office_rooms:office_coin"
+			tasks: [
+				{
+					id: "1D6B7B74EA43FB73"
+					type: "item"
+					item: "office_rooms:office_coin"
+					count: 10L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "0055008545E8A7B5"
+					type: "item"
+					item: "office_rooms:portable_battery"
+					count: 2
+				}
+				{
+					id: "0126DCA6C7386C8B"
+					type: "xp"
+					xp: 80
+				}
+			]
+			x: 5.0d
+			y: 6.0d
+		}
+		{
+			id: "1B0FEDDD2D85C94B"
+			title: "Survey Complete"
+			subtitle: "Ten for ten"
+			description: [
+				"The board in the conference room lists every megastructure. The ten vitrines beside it fill with each artifact anyone brings back."
+				""
+				"&6How: &rFind all nine megastructures and board the SS Fun =)."
+			]
+			dependencies: [
+				"5B99EC5D37B9593F"
+			]
+			shape: "diamond"
+			icon: "office_rooms:meg_checklist"
+			size: 1.5d
+			tasks: [
+				{
+					id: "0B51871446840FB7"
+					type: "advancement"
+					advancement: "office_rooms:milestones/discover_poolrooms"
+					criterion: ""
+				}
+				{
+					id: "13EFF19B67059777"
+					type: "advancement"
+					advancement: "office_rooms:milestones/discover_neighbourhood"
+					criterion: ""
+				}
+				{
+					id: "247839691DC36B77"
+					type: "advancement"
+					advancement: "office_rooms:milestones/discover_maze"
+					criterion: ""
+				}
+				{
+					id: "34EBA78F185960ED"
+					type: "advancement"
+					advancement: "office_rooms:milestones/discover_hotel"
+					criterion: ""
+				}
+				{
+					id: "02494ED9E7F0571E"
+					type: "advancement"
+					advancement: "office_rooms:milestones/discover_industrial"
+					criterion: ""
+				}
+				{
+					id: "51926E38D264F4E5"
+					type: "advancement"
+					advancement: "office_rooms:milestones/discover_level_fun"
+					criterion: ""
+				}
+				{
+					id: "16BF008535D3F51C"
+					type: "advancement"
+					advancement: "office_rooms:milestones/discover_cinema"
+					criterion: ""
+				}
+				{
+					id: "3F54E9647A9B2AC7"
+					type: "advancement"
+					advancement: "office_rooms:milestones/discover_mall"
+					criterion: ""
+				}
+				{
+					id: "71038AB2E8D54223"
+					type: "advancement"
+					advancement: "office_rooms:milestones/discover_lights_out"
+					criterion: ""
+				}
+				{
+					id: "4AC7EC811ED068F4"
+					type: "advancement"
+					advancement: "office_rooms:milestones/ship_boarded"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "2263E2A34A8C625B"
+					type: "item"
+					item: "office_rooms:research_file"
+					count: 2
+				}
+				{
+					id: "018C61B7CAE58D63"
+					type: "item"
+					item: "office_rooms:glitched_ingot"
+				}
+				{
+					id: "343E32D2EC2AC699"
+					type: "xp"
+					xp: 800
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+	]
+	subtitle: [
+		"The top floor, for staff only"
+	]
+	title: "XIV. M.E.G. Executive Level"
+}

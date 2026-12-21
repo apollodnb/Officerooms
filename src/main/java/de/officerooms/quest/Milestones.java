@@ -54,10 +54,17 @@ public final class Milestones {
                     int uz = Math.floorDiv(p.getBlockZ() - rz * pl.regionBlocks, pl.unit);
                     de.officerooms.special.SpecialType t = de.officerooms.special.SpecialRooms.at(pl, rx, rz, pl.storeyOf(p.getBlockY()), ux, uz);
                     switch (t) {
-                        case COLD_STORAGE, LAST_MEETING, MAIL_ROOM, RAIN_ROOM, CANTEEN, ARCADE, DEPARTURE_GATE -> grant(p, "room_" + t.id);
+                        case COLD_STORAGE, LAST_MEETING, MAIL_ROOM, RAIN_ROOM, CANTEEN, ARCADE, DEPARTURE_GATE,
+                             LECTURE_HALL, PRESENTATION_HALL, LAB, MEETING_SUITE, LOBBY, SERVER_HALL, SAFE_ROOM, SURVIVOR_CAMP -> grant(p, "room_" + t.id);   // 0.50.0: Curiosities II
                         default -> {
                         }
                     }
+                }
+                // 0.50.0: riding an escalator
+                var under = level.getBlockState(p.blockPosition().below());
+                if (under.is(de.officerooms.block.Vertical.ESC_STEP.get()) || under.is(de.officerooms.block.Vertical.ESC_PLATE.get())
+                        || p.getInBlockState().is(de.officerooms.block.Vertical.ESC_STEP.get())) {
+                    grant(p, "escalator");
                 }
                 if (pl != null && pl.megaContains(p.getBlockX(), p.getBlockY(), p.getBlockZ())) {
                     Megastructures.Kind k = Megastructures.kindOf(pl, pl.regionOf(p.getBlockX()), pl.regionOf(p.getBlockZ()));

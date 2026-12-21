@@ -149,6 +149,9 @@ public final class ElevatorRides {
         if (sh == null || busy(level, sh, player)) {
             return;
         }
+        if (de.officerooms.meg.MegEvents.callUp(player)) {                  // 0.50.0: with the M.E.G. keycard in hand
+            return;
+        }
         int s = sh.p().storeyOf(plate.getY());
         int max = sh.ex().doors.length - 1;
         wanted = Math.max(0, Math.min(max, wanted));

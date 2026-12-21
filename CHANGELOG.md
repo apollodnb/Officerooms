@@ -3,6 +3,41 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.50.0
+
+**The M.E.G. base: the executive floor at the very top of the Office Rooms.** Works in existing worlds too (the base
+is its own small dimension and is built the first time someone arrives).
+
+- **Getting in:** right-click the Key Blank while you carry a Level 1 Access Card. The blank cuts the card into an
+  **M.E.G. keycard** (the card is used up, the blank stays). Hold the keycard in your hand when you choose a floor at
+  any elevator panel: the elevator goes all the way up and you step out into the base's security lobby.
+- **Getting out:** the elevator panels in the lobby go down to a random storey in the middle of the building, near
+  where you came from.
+- **Completely safe:** nothing spawns, nothing explodes, and walls and furniture cannot be broken or built over (you
+  get Mining Fatigue for trying). Only your own office is yours to change.
+- **The floor**, hypermodern and quiet, with its own blocks and furniture (plus Refurbished Furniture sofas, stools,
+  tables, desks, kitchen and bath when that mod is installed):
+  - Security lobby: black terrazzo, a lit runway, a scanner arch, dome cameras, glass doors with card readers.
+  - Reception: a light oak desk, a living wall with a water basin and two spouts, a waiting area.
+  - Lounge: two storeys high, panorama windows into a bright fog, a black marble chimney breast with a gas fire,
+    sofas, a reading nook, a bar, a TV. A dog sleeps by the fire. Pet him and he follows you for a while.
+  - Kitchen: an island with bar stools, an espresso machine (a double espresso and a club sandwich for everyone once
+    a day), fridge and freezer, a dining table.
+  - Conference room: a long walnut table, a survey map, ten vitrines that fill with a turning replica as soon as
+    anyone has found each of the ten artifacts, and a survey board that lists which megastructures you
+    have not found yet.
+  - Rest wing: sleep pods, a library with a window, a spa with rain showers that wash off harmful effects and heal.
+  - **Four corner offices**, one per player: swipe your keycard at a free office's reader to claim it. Only you can
+    open it, and inside you can build and break freely. Desk, executive chair, bed, cabinets, sofas, a TV, windows on
+    two sides.
+- **The quartermaster** moves to another room of the base every day (never the same one twice in a row) and trades
+  supplies, gear, access cards and a few rare things for Old Coins.
+- **Quests:** new chapter "XIV. M.E.G. Executive Level" (keycard, the base, your office, the dog, coffee, a trade, the
+  full survey) and "XIII. Curiosities II" (lecture hall, presentation hall, lab, meeting suite, lobby, server hall,
+  break room, camp, riding an escalator).
+
+---
+
 ## 0.49.0
 
 **Ways up, a way to find things, and a building that feels inhabited.** New structures and rooms only appear in new

@@ -1,0 +1,121 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "w": "office_rooms:block/meg_white",
+  "b": "office_rooms:block/meg_brass",
+  "g": "office_rooms:block/meg_glass_pane",
+  "l": "office_rooms:block/meg_glow_warm",
+  "particle": "office_rooms:block/meg_white"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    9,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w"
+    },
+    "south": {
+     "texture": "#w"
+    },
+    "east": {
+     "texture": "#w"
+    },
+    "west": {
+     "texture": "#w"
+    },
+    "up": {
+     "texture": "#w"
+    },
+    "down": {
+     "texture": "#w"
+    }
+   }
+  },
+  {
+   "from": [
+    1.9,
+    8,
+    1.9
+   ],
+   "to": [
+    14.1,
+    9,
+    14.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b"
+    },
+    "south": {
+     "texture": "#b"
+    },
+    "east": {
+     "texture": "#b"
+    },
+    "west": {
+     "texture": "#b"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    9,
+    3
+   ],
+   "to": [
+    13,
+    16,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#g"
+    },
+    "south": {
+     "texture": "#g"
+    },
+    "east": {
+     "texture": "#g"
+    },
+    "west": {
+     "texture": "#g"
+    },
+    "up": {
+     "texture": "#g"
+    },
+    "down": {
+     "texture": "#g"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    15.8,
+    5
+   ],
+   "to": [
+    11,
+    15.9,
+    11
+   ],
+   "faces": {
+    "down": {
+     "texture": "#l"
+    }
+   },
+   "shade": false
+  }
+ ],
+ "render_type": "minecraft:translucent"
+}

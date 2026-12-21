@@ -71,6 +71,10 @@ public final class OfficeRoomsCommands {
                 .then(Commands.literal("info").executes(OfficeRoomsCommands::info))
                 .then(Commands.literal("stats").executes(OfficeRoomsCommands::stats))
                 .then(Commands.literal("blockentities").executes(OfficeRoomsCommands::blockEntities))
+                .then(Commands.literal("meg").requires(src -> src.hasPermission(2)).executes(ctx -> {
+                    de.officerooms.meg.MegEvents.enterBase(ctx.getSource().getPlayerOrException());    // 0.50.0: debug
+                    return 1;
+                }))
                 .then(Commands.literal("furniture").executes(OfficeRoomsCommands::furniture)
                         .then(Commands.literal("showcase").executes(ctx -> {
                             // 0.44.0: every piece of office furniture in a row in front of the player (for screenshots)

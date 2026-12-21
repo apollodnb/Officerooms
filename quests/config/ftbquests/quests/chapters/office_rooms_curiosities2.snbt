@@ -1,0 +1,455 @@
+{
+	images: [
+		{
+			x: 2.25d
+			y: 5.5d
+			width: 19.56d
+			height: 11.0d
+			rotation: 0.0d
+			image: "office_rooms:textures/gui/quests/atrium_1.png"
+			color: 16777215
+			alpha: 150
+			order: -1
+			hover: [ ]
+			click: ""
+			dev: false
+			corner: false
+		}
+	]
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "office_rooms_curiosities2"
+	group: "2B674EAFE9EE221B"
+	icon: "minecraft:spyglass"
+	id: "244B4726E1F4E21F"
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			id: "6D2D71F3229C2537"
+			title: "Curiosities II"
+			subtitle: "Further in"
+			description: [
+				"The offices hide more rooms than the first survey listed. Most appear only in worlds made with 0.46.0 or newer; break rooms and camps with 0.49.0 or newer."
+				""
+				"&6How: &rJust tick the checkmark."
+			]
+			dependencies: [
+				"75A05172C96C1D3B"
+			]
+			shape: "hexagon"
+			optional: true
+			icon: "office_rooms:research_file"
+			size: 1.5d
+			tasks: [
+				{
+					id: "104A1BDD50B02B10"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "1CF0E6B20ECBFC3B"
+					type: "xp"
+					xp: 30
+				}
+			]
+			x: 0.0d
+			y: 5.25d
+		}
+		{
+			id: "64C318A499C4DB9A"
+			title: "The Lecture Hall"
+			subtitle: "Nobody took notes"
+			description: [
+				"Tiers of seats facing a lectern. The slides are still up."
+				""
+				"&6How: &rExplore the offices: these rooms look like any other room from the corridor. Walking in counts. Only in worlds made with 0.29.0+."
+			]
+			dependencies: [
+				"6D2D71F3229C2537"
+			]
+			shape: "circle"
+			optional: true
+			icon: "minecraft:lectern"
+			tasks: [
+				{
+					id: "6E32696D83F65960"
+					type: "advancement"
+					advancement: "office_rooms:milestones/room_lecture_hall"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "046450FAA02DC099"
+					type: "random"
+					table_id: 4103091957774285532L
+				}
+				{
+					id: "2E0F4114EEDD6D19"
+					type: "item"
+					item: "office_rooms:office_coin"
+					count: 3
+				}
+				{
+					id: "5C610C3B723A2E0D"
+					type: "xp"
+					xp: 120
+				}
+			]
+			x: 2.5d
+			y: 3.0d
+		}
+		{
+			id: "5937274A7A0A3C21"
+			title: "The Presentation Hall"
+			subtitle: "Q3 results"
+			description: [
+				"A stage, a screen and rows of empty chairs. The applause never came."
+				""
+				"&6How: &rExplore the offices: these rooms look like any other room from the corridor. Walking in counts. Only in worlds made with 0.29.0+."
+			]
+			dependencies: [
+				"6D2D71F3229C2537"
+			]
+			shape: "circle"
+			optional: true
+			icon: "minecraft:painting"
+			tasks: [
+				{
+					id: "513186E87951DE8F"
+					type: "advancement"
+					advancement: "office_rooms:milestones/room_presentation_hall"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "6567F22902D69C53"
+					type: "random"
+					table_id: 4103091957774285532L
+				}
+				{
+					id: "7FAEEA6E7E5DAD2F"
+					type: "item"
+					item: "office_rooms:office_coin"
+					count: 3
+				}
+				{
+					id: "4E66513BD6C67556"
+					type: "xp"
+					xp: 120
+				}
+			]
+			x: 2.5d
+			y: 4.5d
+		}
+		{
+			id: "5D1844A9FD54F448"
+			title: "The Lab"
+			subtitle: "Do not touch"
+			description: [
+				"Benches, fume hoods and glassware. Something was being tested here."
+				""
+				"&6How: &rExplore the offices: these rooms look like any other room from the corridor. Walking in counts. Only in worlds made with 0.29.0+."
+			]
+			dependencies: [
+				"6D2D71F3229C2537"
+			]
+			shape: "circle"
+			optional: true
+			icon: "minecraft:brewing_stand"
+			tasks: [
+				{
+					id: "2A2C6B5E79C656C3"
+					type: "advancement"
+					advancement: "office_rooms:milestones/room_lab"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "18ABE26D1E2A92DB"
+					type: "random"
+					table_id: 4103091957774285532L
+				}
+				{
+					id: "2B5CDB3947E73537"
+					type: "item"
+					item: "office_rooms:office_coin"
+					count: 3
+				}
+				{
+					id: "16212B9993EA6B4B"
+					type: "xp"
+					xp: 120
+				}
+			]
+			x: 2.5d
+			y: 6.0d
+		}
+		{
+			id: "7BC5BAF3650A2D98"
+			title: "The Meeting Suite"
+			subtitle: "Booked until further notice"
+			description: [
+				"A row of glass meeting rooms along a corridor. Every one of them is reserved."
+				""
+				"&6How: &rExplore the offices: these rooms look like any other room from the corridor. Walking in counts. Only in worlds made with 0.29.0+."
+			]
+			dependencies: [
+				"6D2D71F3229C2537"
+			]
+			shape: "circle"
+			optional: true
+			icon: "minecraft:clock"
+			tasks: [
+				{
+					id: "45F4408CDFC09202"
+					type: "advancement"
+					advancement: "office_rooms:milestones/room_meeting_suite"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "5CF2CD5260A9FAA7"
+					type: "random"
+					table_id: 4103091957774285532L
+				}
+				{
+					id: "650B2FB43CC31B1B"
+					type: "item"
+					item: "office_rooms:office_coin"
+					count: 3
+				}
+				{
+					id: "40B9B08BC673C2DD"
+					type: "xp"
+					xp: 120
+				}
+			]
+			x: 2.5d
+			y: 7.5d
+		}
+		{
+			id: "76C0283CCB29F87B"
+			title: "The Lobby"
+			subtitle: "Please wait to be seated"
+			description: [
+				"A grand lobby inside an office floor: a reception desk, sofas, a chandelier. Nobody to greet you."
+				""
+				"&6How: &rExplore the offices: these rooms look like any other room from the corridor. Walking in counts. Only in worlds made with 0.29.0+."
+			]
+			dependencies: [
+				"6D2D71F3229C2537"
+			]
+			shape: "circle"
+			optional: true
+			icon: "minecraft:bell"
+			tasks: [
+				{
+					id: "048852FFFF18DB45"
+					type: "advancement"
+					advancement: "office_rooms:milestones/room_lobby"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "7806F03B032ADFF1"
+					type: "random"
+					table_id: 4103091957774285532L
+				}
+				{
+					id: "7A81E273F079C3B2"
+					type: "item"
+					item: "office_rooms:office_coin"
+					count: 3
+				}
+				{
+					id: "21998ACFBD2EDABD"
+					type: "xp"
+					xp: 120
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "5E8375F516D0DA2B"
+			title: "The Server Hall"
+			subtitle: "Do not unplug"
+			description: [
+				"Racks of humming servers in the cold. Search the chests: some hold a Wayfinder."
+				""
+				"&6How: &rExplore the offices: these rooms look like any other room from the corridor. Walking in counts. Only in worlds made with 0.29.0+."
+			]
+			dependencies: [
+				"6D2D71F3229C2537"
+			]
+			shape: "circle"
+			optional: true
+			icon: "minecraft:observer"
+			tasks: [
+				{
+					id: "5D3B5CD804872196"
+					type: "advancement"
+					advancement: "office_rooms:milestones/room_server_hall"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "3F062F4DB8E4E114"
+					type: "random"
+					table_id: 4103091957774285532L
+				}
+				{
+					id: "3E47F2BD6ED32D6F"
+					type: "item"
+					item: "office_rooms:office_coin"
+					count: 3
+				}
+				{
+					id: "717114459B6D892F"
+					type: "xp"
+					xp: 120
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "20D383E5259887C6"
+			title: "The Break Room"
+			subtitle: "Five minutes"
+			description: [
+				"A warm room with a sofa and a kettle. Nothing spawns while you are inside. Catch your breath."
+				""
+				"&6How: &rExplore the offices: these rooms look like any other room from the corridor. Walking in counts. Only in worlds made with 0.29.0+."
+			]
+			dependencies: [
+				"6D2D71F3229C2537"
+			]
+			shape: "circle"
+			optional: true
+			icon: "minecraft:campfire"
+			tasks: [
+				{
+					id: "40AD70A649F70B87"
+					type: "advancement"
+					advancement: "office_rooms:milestones/room_safe_room"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "010C2F535CCA2198"
+					type: "random"
+					table_id: 4103091957774285532L
+				}
+				{
+					id: "22343CD3A82D4859"
+					type: "item"
+					item: "office_rooms:office_coin"
+					count: 3
+				}
+				{
+					id: "4F5B0D2AF43994EA"
+					type: "xp"
+					xp: 120
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "44B5DFEF6EFFF6E4"
+			title: "The Camp"
+			subtitle: "Someone lived here"
+			description: [
+				"A campfire, bedrolls and supplies stacked against the wall. Nothing spawns here either."
+				""
+				"&6How: &rExplore the offices: these rooms look like any other room from the corridor. Walking in counts. Only in worlds made with 0.29.0+."
+			]
+			dependencies: [
+				"6D2D71F3229C2537"
+			]
+			shape: "circle"
+			optional: true
+			icon: "minecraft:red_bed"
+			tasks: [
+				{
+					id: "4A5638A0FEF042D9"
+					type: "advancement"
+					advancement: "office_rooms:milestones/room_survivor_camp"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "65ED2C4DCF5F2D15"
+					type: "random"
+					table_id: 4103091957774285532L
+				}
+				{
+					id: "584E40B9833E2424"
+					type: "item"
+					item: "office_rooms:office_coin"
+					count: 3
+				}
+				{
+					id: "670A599DAAEE3C15"
+					type: "xp"
+					xp: 120
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "37B55E3D691A158A"
+			title: "Going Up"
+			subtitle: "Mind the gap"
+			description: [
+				"Some floors are joined by escalators, ramps and grand staircases (worlds made with 0.49.0 or newer). Ride an escalator."
+				""
+				"&6How: &rStand on a moving escalator step (escalators join floors in worlds made with 0.49.0+)."
+			]
+			dependencies: [
+				"6D2D71F3229C2537"
+			]
+			optional: true
+			icon: "office_rooms:escalator_step"
+			tasks: [
+				{
+					id: "57046B96E027C9E7"
+					type: "advancement"
+					advancement: "office_rooms:milestones/escalator"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "04BE3F2195D16D03"
+					type: "item"
+					item: "office_rooms:glowstick"
+					count: 3
+				}
+				{
+					id: "5C14058F0CCB1858"
+					type: "xp"
+					xp: 60
+				}
+			]
+			x: 0.0d
+			y: 8.0d
+		}
+	]
+	subtitle: [
+		"More rooms that should not be here"
+	]
+	title: "XIII. Curiosities II (optional)"
+}
