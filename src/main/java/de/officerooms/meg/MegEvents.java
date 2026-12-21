@@ -51,11 +51,11 @@ import net.minecraftforge.event.level.ExplosionEvent;
 public final class MegEvents {
 
     private static final String RETURN = "office_rooms_meg_return";
-    /** Ten vitrines: nine artifacts and the Underside Key. */
+    /** Ten vitrines, one for each artifact. */
     static final String[] VITRINES = {"chlorine_pearl", "faded_photograph", "thread_of_the_maze", "room_key_000", "humming_fuse",
-            "party_smile_badge", "you_are_here_pin", "captains_compass", "main_breaker_handle", "underside_key"};
+            "party_smile_badge", "ticket_stub", "you_are_here_pin", "captains_compass", "main_breaker_handle"};
     static final String[] VITRINE_HOME = {"the Poolrooms", "the Neighbourhood", "the Maze", "the Hotel", "the Industrial Complex",
-            "Level Fun", "the Dead Mall", "the SS Fun", "Lights Out", "the Underside"};
+            "Level Fun", "the Abandoned Cinema", "the Dead Mall", "the SS Fun", "Lights Out"};
     /** Checklist: name and the advancement that marks it as found. */
     private static final String[][] PLACES = {{"Poolrooms", "discover_poolrooms"}, {"Neighbourhood", "discover_neighbourhood"},
             {"Maze", "discover_maze"}, {"Hotel", "discover_hotel"}, {"Industrial Complex", "discover_industrial"},

@@ -490,8 +490,8 @@ final class MegBuilder {
 
     private void corridorAndOffices() {
         hole(8, Y + 1, 37, 10, Y + 4, 37);                                   // lounge
-        hole(29, Y + 1, 37, 30, Y + 4, 37);                                  // kitchen
-        hole(47, Y + 1, 37, 48, Y + 4, 37);                                  // conference
+        hole(35, Y + 1, 37, 35, Y + 4, 37);                                  // kitchen (beside the fridge)
+        hole(53, Y + 1, 37, 54, Y + 4, 37);                                  // conference (clear of the map wall)
         for (int x = 2; x <= 69; x += 6) {
             set(x, Y + 1, 38, f(MegBlocks.PLANTER::get, N));
         }

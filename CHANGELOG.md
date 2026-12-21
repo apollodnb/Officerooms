@@ -24,7 +24,7 @@ is its own small dimension and is built the first time someone arrives).
   - Kitchen: an island with bar stools, an espresso machine (a double espresso and a club sandwich for everyone once
     a day), fridge and freezer, a dining table.
   - Conference room: a long walnut table, a survey map, ten vitrines that fill with a turning replica as soon as
-    anyone has found each artifact (and the Underside Key), and a survey board that lists which megastructures you
+    anyone has found each of the ten artifacts, and a survey board that lists which megastructures you
     have not found yet.
   - Rest wing: sleep pods, a library with a window, a spa with rain showers that wash off harmful effects and heal.
   - **Four corner offices**, one per player: swipe your keycard at a free office's reader to claim it. Only you can

@@ -2,9 +2,9 @@
 
 *An endless office full of empty halls, strange megastructures and things that move when you're not looking. You feel alone. Unfortunately, you're not.*
 
-**NEW in 0.49.0:** three times as many ways between floors (wide staircases, stopped escalators, ramps), the **Wayfinder** that points to the nearest megastructure, room hums, footsteps out of sight, a light haze, marks on the walls, an elevator that arrives by itself, and safe rooms where nothing appears. (New worlds only for the new rooms and stairs.)
+**NEW in 0.50.0: the M.E.G. base.** Cut an M.E.G. keycard with the Key Blank, hold it when you call an elevator, and ride all the way up to the executive floor: a safe, hypermodern high-security base with a lounge above the fog, a kitchen, a spa, sleep pods, a dog by the fire, a wandering quartermaster, vitrines for your artifacts, and four corner offices for you and your friends. Plus new quest chapters (Curiosities II, M.E.G.).
 
-*0.48.0: the Poolrooms update: domes, round pillars, oval pools, winding water passages and a pitch-black sea.*
+*0.49.0: three times as many ways between floors, the Wayfinder, room hums, haze, wall marks and safe rooms.*
 
 ## Your goal in one minute
 

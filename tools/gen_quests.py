@@ -564,8 +564,7 @@ quest('meg_trade', 'Requisition, Executive', 'He never stays in one room',
       ['The quartermaster moves to another room of the base every day. He takes Old Coins for supplies and gear.'],
       [item('office_coin', 10, True)], [give('portable_battery', 2), xp(80)], deps=['meg_up'], x=5, y=6, icon='office_coin')
 quest('meg_survey', 'Survey Complete', 'Ten for ten',
-      ['The board in the conference room lists every megastructure. The vitrines beside it fill with each artifact anyone brings in.',
-       'Bring the Underside Key into the world to fill the last case.'],
+      ['The board in the conference room lists every megastructure. The ten vitrines beside it fill with each artifact anyone brings back.'],
       [adv('discover_poolrooms'), adv('discover_neighbourhood'), adv('discover_maze'), adv('discover_hotel'), adv('discover_industrial'),
        adv('discover_level_fun'), adv('discover_cinema'), adv('discover_mall'), adv('discover_lights_out'), adv('ship_boarded')],
       [give('research_file', 2), give('glitched_ingot'), xp(800)], deps=['meg_up'], x=7.5, y=3, shape='diamond', size=1.5, icon='meg_checklist')
