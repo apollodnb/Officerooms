@@ -23,6 +23,7 @@ or newer.
 - **The guard room:** use the console and look through nine cameras. What you see there is really there.
 - **65 new blocks**, drawn for the mall. Refurbished Furniture is used in the showrooms when it is installed.
 - Aranea Membri still lives above the ceilings.
+- Monsters shove their way between the shop dummies, so Aranea Membri no longer gets stuck there. If she cannot reach you, she goes back up into the ceiling.
 
 ---
 

@@ -180,6 +180,14 @@ public final class GalleriaBlocks {
 
     /** Shop window dummy, two blocks tall, eight outfits. See {@link MannequinEvents} for what it does when nobody looks. */
     public static final class Mannequin extends CinemaBlocks.Turned {
+        /** Solid for players; monsters shove their way between the dummies (Aranea is wider than the aisles). */
+        @Override
+        public net.minecraft.world.phys.shapes.VoxelShape getCollisionShape(BlockState s, net.minecraft.world.level.BlockGetter l, BlockPos pos,
+                net.minecraft.world.phys.shapes.CollisionContext c) {
+            return c instanceof net.minecraft.world.phys.shapes.EntityCollisionContext e && e.getEntity() instanceof net.minecraft.world.entity.Mob
+                    ? net.minecraft.world.phys.shapes.Shapes.empty() : super.getCollisionShape(s, l, pos, c);
+        }
+
         public static final BooleanProperty UPPER = GrandBlocks.Tall.UPPER;
         public static final IntegerProperty OUTFIT = IntegerProperty.create("outfit", 0, 7);
 

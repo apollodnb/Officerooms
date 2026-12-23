@@ -60,6 +60,7 @@ public class AraneaMembri extends Monster implements software.bernie.geckolib.an
     private int dropCooldown;
     private int lostTicks;
     private int stuckTicks;
+    private int lastHit = -1000;
     private Vec3 lastSpot = Vec3.ZERO;
     private int scratchTimer = 60;
     private int screechTimer;
@@ -284,7 +285,7 @@ public class AraneaMembri extends Monster implements software.bernie.geckolib.an
             }
         }
         if (has && tickCount % 10 == 0) {                                      // 0.55.0: cannot get to him at all: gives up instead of standing there
-            boolean near = distanceToSqr(t) < 9 && hasLineOfSight(t);
+            boolean near = tickCount - lastHit < 60;                           // 0.56.0: only a hit counts, not just standing close
             boolean moved = position().distanceToSqr(lastSpot) > 0.04;
             stuckTicks = near || moved ? 0 : stuckTicks + 10;
             lastSpot = position();
@@ -344,6 +345,7 @@ public class AraneaMembri extends Monster implements software.bernie.geckolib.an
     @Override
     public boolean doHurtTarget(net.minecraft.world.entity.Entity target) {
         triggerAnim("move", "attack");
+        lastHit = tickCount;
         return super.doHurtTarget(target);
     }
 
