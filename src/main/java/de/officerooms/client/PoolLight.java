@@ -14,6 +14,8 @@ public final class PoolLight {
 
     /** 0 = normal office darkness, 1 = full Poolrooms light. */
     public static volatile float amount;
+    /** 0.52.0: like {@link #amount} for the haze, but 0 in the zones without lamps. */
+    public static volatile float haze;
     /** 0 = elsewhere, 1 = in the Deep End (darker, greener, closer haze). */
     public static volatile float deep;
 
@@ -26,7 +28,12 @@ public final class PoolLight {
                 return;
             }
             Minecraft mc = Minecraft.getInstance();
-            boolean in = mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.POOL_BIOME);
+            boolean bright = mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.POOL_BIOME);
+            boolean in = bright || mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.POOL_DARK_BIOME);
+            haze += ((bright ? 1F : 0F) - haze) * 0.06F;
+            if (Math.abs((bright ? 1F : 0F) - haze) < 0.002F) {
+                haze = bright ? 1F : 0F;
+            }
             float target = in ? 1F : 0F;
             amount += (target - amount) * 0.06F;
             if (Math.abs(target - amount) < 0.002F) {

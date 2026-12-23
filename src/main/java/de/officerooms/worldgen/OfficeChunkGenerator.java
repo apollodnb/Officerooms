@@ -468,7 +468,8 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
                                                        StructureManager structureManager, ChunkAccess chunk) {
         net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> deep = de.officerooms.megastructure.DeepEndEvents.biome;
         net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> pool = de.officerooms.megastructure.DeepEndEvents.poolBiome;
-        if (deep == null || pool == null) {
+        net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> poolDark = de.officerooms.megastructure.DeepEndEvents.poolDarkBiome;
+        if (deep == null || pool == null || poolDark == null) {
             return super.createBiomes(executor, randomState, blender, structureManager, chunk);
         }
         return CompletableFuture.supplyAsync(Util.wrapThreadWithTaskName("office_rooms_biomes", () -> {
@@ -485,7 +486,13 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
             int p1 = ps.yBase + de.officerooms.megastructure.Poolrooms.H;
             chunk.fillBiomesFromNoise((qx, qy, qz, smp) -> {
                 int y = qy << 2;
-                return y >= y0 && y < y1 ? deep : y >= p0 && y < p1 ? pool : src.getNoiseBiome(qx, qy, qz, smp);
+                if (y >= y0 && y < y1) {
+                    return deep;
+                }
+                if (y >= p0 && y < p1) {
+                    return ps.isDark((qx << 2) + 2 - ps.rx * p.regionBlocks, (qz << 2) + 2 - ps.rz * p.regionBlocks) ? poolDark : pool;   // 0.52.0
+                }
+                return src.getNoiseBiome(qx, qy, qz, smp);
             }, randomState.sampler());
             return chunk;
         }), executor);

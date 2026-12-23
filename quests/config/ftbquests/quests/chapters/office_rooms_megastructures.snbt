@@ -1,10 +1,10 @@
 {
 	images: [
 		{
-			x: 4.0d
-			y: 6.75d
-			width: 45.33d
-			height: 25.5d
+			x: 4.75d
+			y: 7.5d
+			width: 48.0d
+			height: 27.0d
 			rotation: 0.0d
 			image: "office_rooms:textures/gui/quests/atrium_2.png"
 			color: 16777215
@@ -841,6 +841,80 @@
 			y: 13.5d
 		}
 		{
+			id: "669FD074AF9E3AE3"
+			title: "The Endless City"
+			subtitle: "Level 11"
+			description: [
+				"In the Neighbourhood, green road signs with the number 11 point along one of the paths. The gravel turns into asphalt, and at its end the wall is a white haze. Walk into it. Behind it lies a city that never ends, always at noon, under a sky without a sun. Two doors out of three are sealed. The people on the sidewalks have no faces and leave you alone, and so do the dogs. Keep it that way. The big buildings called HOTEL, CINEMA, MALL and OFFICES lead back out. Only in worlds made with 0.52.0 or newer."
+				""
+				"&6How: &rExplore the Office Rooms: megastructures fill whole regions on certain storeys. Walking into one counts."
+			]
+			dependencies: [
+				"68F15C46402017C3"
+			]
+			shape: "circle"
+			icon: "office_rooms:research_file"
+			tasks: [
+				{
+					id: "621DD5B3826247F8"
+					type: "advancement"
+					advancement: "office_rooms:milestones/discover_level_11"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "11F0AFA95841AE9A"
+					type: "random"
+					table_id: 4103091957774285532L
+				}
+				{
+					id: "30C90EB3F75C0FBF"
+					type: "xp"
+					xp: 150
+				}
+			]
+			x: 2.5d
+			y: 15.0d
+		}
+		{
+			id: "32EF29A2D4EE4B9A"
+			title: "Stopped Wristwatch"
+			subtitle: "Artifact"
+			description: [
+				"At the top of the tallest tower in the city: one lift works, but only up to floor 32. Eight floors that do not belong there lie between you and the management safe, behind a level 3 security door. In Level 11 the Wayfinder points to that tower."
+				""
+				"&8Needed for the Underside Key."
+				""
+				"&6How: &rIn the structure's vault or special chest (see the description)."
+			]
+			dependencies: [
+				"669FD074AF9E3AE3"
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "1B220EA01CBAB2CC"
+					type: "item"
+					item: "office_rooms:stopped_wristwatch"
+				}
+			]
+			rewards: [
+				{
+					id: "238172DF4F2E5C1C"
+					type: "item"
+					item: "office_rooms:research_file"
+				}
+				{
+					id: "43A12CEE8471C163"
+					type: "xp"
+					xp: 300
+				}
+			]
+			x: 4.5d
+			y: 15.0d
+		}
+		{
 			id: "5A951547E18A999E"
 			title: "Level 2 Access Card"
 			subtitle: "Deeper doors"
@@ -1188,6 +1262,113 @@
 			]
 			x: 8.0d
 			y: 16.5d
+		}
+		{
+			id: "34B5F6B94D763646"
+			title: "Checked Out"
+			subtitle: "The way back"
+			description: [
+				"The big buildings with their name over the entrance go somewhere else. HOTEL leads to a hotel, CINEMA to a cinema, MALL to a mall. OFFICES leads home, more or less."
+				""
+				"&6How: &rWalk into the dark entrance under a HOTEL, CINEMA, MALL or OFFICES sign in Level 11."
+			]
+			dependencies: [
+				"669FD074AF9E3AE3"
+			]
+			optional: true
+			icon: "office_rooms:city_sealed_door"
+			tasks: [
+				{
+					id: "02B6025DFEC915E1"
+					type: "advancement"
+					advancement: "office_rooms:milestones/level_11_exit"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "1907ACE52045FA11"
+					type: "item"
+					item: "office_rooms:almond_water"
+					count: 2
+				}
+				{
+					id: "2455D3640579FFC0"
+					type: "xp"
+					xp: 200
+				}
+			]
+			x: 6.5d
+			y: 18.0d
+		}
+		{
+			id: "1E5E0395D7C54F10"
+			title: "Floor 40"
+			subtitle: "The stairs change sides"
+			description: [
+				"Take the lift in the lobby of the tallest tower and climb from floor 32 to floor 40. Every floor is somebody else's."
+				""
+				"&6How: &rReach floor 40 of the tallest tower: lift in the lobby (button beside the right door), then the stairs in alternating corners."
+			]
+			dependencies: [
+				"669FD074AF9E3AE3"
+			]
+			optional: true
+			icon: "office_rooms:city_lift_panel"
+			tasks: [
+				{
+					id: "177253315FAA8923"
+					type: "advancement"
+					advancement: "office_rooms:milestones/level_11_top"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "254A4657D2E1E32E"
+					type: "item"
+					item: "office_rooms:research_file"
+				}
+				{
+					id: "3D5AC76C9A622218"
+					type: "xp"
+					xp: 300
+				}
+			]
+			x: 8.0d
+			y: 18.0d
+		}
+		{
+			id: "620E05FAF90A0AD6"
+			title: "Everyone Stops"
+			subtitle: "Do not do this"
+			description: [
+				"Hit one of the residents of the city and look up. The peace is gone for this block, for a few minutes. Then get out of the street."
+				""
+				"&6How: &rHit a Faceling or a Hound in Level 11."
+			]
+			dependencies: [
+				"669FD074AF9E3AE3"
+			]
+			optional: true
+			icon: "office_rooms:city_traffic_light"
+			tasks: [
+				{
+					id: "0AAEC1F37BD62895"
+					type: "advancement"
+					advancement: "office_rooms:milestones/level_11_broken"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "42862419CF5C2115"
+					type: "xp"
+					xp: 150
+				}
+			]
+			x: 9.5d
+			y: 18.0d
 		}
 		{
 			id: "1CF3922AD9A36E5C"

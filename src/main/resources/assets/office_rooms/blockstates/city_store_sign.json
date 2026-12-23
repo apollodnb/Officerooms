@@ -1,0 +1,454 @@
+{
+ "variants": {
+  "facing=north,name=0,part=0": {
+   "model": "office_rooms:block/city_store_sign_0_0"
+  },
+  "facing=north,name=0,part=1": {
+   "model": "office_rooms:block/city_store_sign_0_1"
+  },
+  "facing=north,name=0,part=2": {
+   "model": "office_rooms:block/city_store_sign_0_2"
+  },
+  "facing=north,name=1,part=0": {
+   "model": "office_rooms:block/city_store_sign_1_0"
+  },
+  "facing=north,name=1,part=1": {
+   "model": "office_rooms:block/city_store_sign_1_1"
+  },
+  "facing=north,name=1,part=2": {
+   "model": "office_rooms:block/city_store_sign_1_2"
+  },
+  "facing=north,name=2,part=0": {
+   "model": "office_rooms:block/city_store_sign_2_0"
+  },
+  "facing=north,name=2,part=1": {
+   "model": "office_rooms:block/city_store_sign_2_1"
+  },
+  "facing=north,name=2,part=2": {
+   "model": "office_rooms:block/city_store_sign_2_2"
+  },
+  "facing=north,name=3,part=0": {
+   "model": "office_rooms:block/city_store_sign_3_0"
+  },
+  "facing=north,name=3,part=1": {
+   "model": "office_rooms:block/city_store_sign_3_1"
+  },
+  "facing=north,name=3,part=2": {
+   "model": "office_rooms:block/city_store_sign_3_2"
+  },
+  "facing=north,name=4,part=0": {
+   "model": "office_rooms:block/city_store_sign_4_0"
+  },
+  "facing=north,name=4,part=1": {
+   "model": "office_rooms:block/city_store_sign_4_1"
+  },
+  "facing=north,name=4,part=2": {
+   "model": "office_rooms:block/city_store_sign_4_2"
+  },
+  "facing=north,name=5,part=0": {
+   "model": "office_rooms:block/city_store_sign_5_0"
+  },
+  "facing=north,name=5,part=1": {
+   "model": "office_rooms:block/city_store_sign_5_1"
+  },
+  "facing=north,name=5,part=2": {
+   "model": "office_rooms:block/city_store_sign_5_2"
+  },
+  "facing=north,name=6,part=0": {
+   "model": "office_rooms:block/city_store_sign_6_0"
+  },
+  "facing=north,name=6,part=1": {
+   "model": "office_rooms:block/city_store_sign_6_1"
+  },
+  "facing=north,name=6,part=2": {
+   "model": "office_rooms:block/city_store_sign_6_2"
+  },
+  "facing=north,name=7,part=0": {
+   "model": "office_rooms:block/city_store_sign_7_0"
+  },
+  "facing=north,name=7,part=1": {
+   "model": "office_rooms:block/city_store_sign_7_1"
+  },
+  "facing=north,name=7,part=2": {
+   "model": "office_rooms:block/city_store_sign_7_2"
+  },
+  "facing=north,name=8,part=0": {
+   "model": "office_rooms:block/city_store_sign_8_0"
+  },
+  "facing=north,name=8,part=1": {
+   "model": "office_rooms:block/city_store_sign_8_1"
+  },
+  "facing=north,name=8,part=2": {
+   "model": "office_rooms:block/city_store_sign_8_2"
+  },
+  "facing=north,name=9,part=0": {
+   "model": "office_rooms:block/city_store_sign_9_0"
+  },
+  "facing=north,name=9,part=1": {
+   "model": "office_rooms:block/city_store_sign_9_1"
+  },
+  "facing=north,name=9,part=2": {
+   "model": "office_rooms:block/city_store_sign_9_2"
+  },
+  "facing=east,name=0,part=0": {
+   "model": "office_rooms:block/city_store_sign_0_0",
+   "y": 90
+  },
+  "facing=east,name=0,part=1": {
+   "model": "office_rooms:block/city_store_sign_0_1",
+   "y": 90
+  },
+  "facing=east,name=0,part=2": {
+   "model": "office_rooms:block/city_store_sign_0_2",
+   "y": 90
+  },
+  "facing=east,name=1,part=0": {
+   "model": "office_rooms:block/city_store_sign_1_0",
+   "y": 90
+  },
+  "facing=east,name=1,part=1": {
+   "model": "office_rooms:block/city_store_sign_1_1",
+   "y": 90
+  },
+  "facing=east,name=1,part=2": {
+   "model": "office_rooms:block/city_store_sign_1_2",
+   "y": 90
+  },
+  "facing=east,name=2,part=0": {
+   "model": "office_rooms:block/city_store_sign_2_0",
+   "y": 90
+  },
+  "facing=east,name=2,part=1": {
+   "model": "office_rooms:block/city_store_sign_2_1",
+   "y": 90
+  },
+  "facing=east,name=2,part=2": {
+   "model": "office_rooms:block/city_store_sign_2_2",
+   "y": 90
+  },
+  "facing=east,name=3,part=0": {
+   "model": "office_rooms:block/city_store_sign_3_0",
+   "y": 90
+  },
+  "facing=east,name=3,part=1": {
+   "model": "office_rooms:block/city_store_sign_3_1",
+   "y": 90
+  },
+  "facing=east,name=3,part=2": {
+   "model": "office_rooms:block/city_store_sign_3_2",
+   "y": 90
+  },
+  "facing=east,name=4,part=0": {
+   "model": "office_rooms:block/city_store_sign_4_0",
+   "y": 90
+  },
+  "facing=east,name=4,part=1": {
+   "model": "office_rooms:block/city_store_sign_4_1",
+   "y": 90
+  },
+  "facing=east,name=4,part=2": {
+   "model": "office_rooms:block/city_store_sign_4_2",
+   "y": 90
+  },
+  "facing=east,name=5,part=0": {
+   "model": "office_rooms:block/city_store_sign_5_0",
+   "y": 90
+  },
+  "facing=east,name=5,part=1": {
+   "model": "office_rooms:block/city_store_sign_5_1",
+   "y": 90
+  },
+  "facing=east,name=5,part=2": {
+   "model": "office_rooms:block/city_store_sign_5_2",
+   "y": 90
+  },
+  "facing=east,name=6,part=0": {
+   "model": "office_rooms:block/city_store_sign_6_0",
+   "y": 90
+  },
+  "facing=east,name=6,part=1": {
+   "model": "office_rooms:block/city_store_sign_6_1",
+   "y": 90
+  },
+  "facing=east,name=6,part=2": {
+   "model": "office_rooms:block/city_store_sign_6_2",
+   "y": 90
+  },
+  "facing=east,name=7,part=0": {
+   "model": "office_rooms:block/city_store_sign_7_0",
+   "y": 90
+  },
+  "facing=east,name=7,part=1": {
+   "model": "office_rooms:block/city_store_sign_7_1",
+   "y": 90
+  },
+  "facing=east,name=7,part=2": {
+   "model": "office_rooms:block/city_store_sign_7_2",
+   "y": 90
+  },
+  "facing=east,name=8,part=0": {
+   "model": "office_rooms:block/city_store_sign_8_0",
+   "y": 90
+  },
+  "facing=east,name=8,part=1": {
+   "model": "office_rooms:block/city_store_sign_8_1",
+   "y": 90
+  },
+  "facing=east,name=8,part=2": {
+   "model": "office_rooms:block/city_store_sign_8_2",
+   "y": 90
+  },
+  "facing=east,name=9,part=0": {
+   "model": "office_rooms:block/city_store_sign_9_0",
+   "y": 90
+  },
+  "facing=east,name=9,part=1": {
+   "model": "office_rooms:block/city_store_sign_9_1",
+   "y": 90
+  },
+  "facing=east,name=9,part=2": {
+   "model": "office_rooms:block/city_store_sign_9_2",
+   "y": 90
+  },
+  "facing=south,name=0,part=0": {
+   "model": "office_rooms:block/city_store_sign_0_0",
+   "y": 180
+  },
+  "facing=south,name=0,part=1": {
+   "model": "office_rooms:block/city_store_sign_0_1",
+   "y": 180
+  },
+  "facing=south,name=0,part=2": {
+   "model": "office_rooms:block/city_store_sign_0_2",
+   "y": 180
+  },
+  "facing=south,name=1,part=0": {
+   "model": "office_rooms:block/city_store_sign_1_0",
+   "y": 180
+  },
+  "facing=south,name=1,part=1": {
+   "model": "office_rooms:block/city_store_sign_1_1",
+   "y": 180
+  },
+  "facing=south,name=1,part=2": {
+   "model": "office_rooms:block/city_store_sign_1_2",
+   "y": 180
+  },
+  "facing=south,name=2,part=0": {
+   "model": "office_rooms:block/city_store_sign_2_0",
+   "y": 180
+  },
+  "facing=south,name=2,part=1": {
+   "model": "office_rooms:block/city_store_sign_2_1",
+   "y": 180
+  },
+  "facing=south,name=2,part=2": {
+   "model": "office_rooms:block/city_store_sign_2_2",
+   "y": 180
+  },
+  "facing=south,name=3,part=0": {
+   "model": "office_rooms:block/city_store_sign_3_0",
+   "y": 180
+  },
+  "facing=south,name=3,part=1": {
+   "model": "office_rooms:block/city_store_sign_3_1",
+   "y": 180
+  },
+  "facing=south,name=3,part=2": {
+   "model": "office_rooms:block/city_store_sign_3_2",
+   "y": 180
+  },
+  "facing=south,name=4,part=0": {
+   "model": "office_rooms:block/city_store_sign_4_0",
+   "y": 180
+  },
+  "facing=south,name=4,part=1": {
+   "model": "office_rooms:block/city_store_sign_4_1",
+   "y": 180
+  },
+  "facing=south,name=4,part=2": {
+   "model": "office_rooms:block/city_store_sign_4_2",
+   "y": 180
+  },
+  "facing=south,name=5,part=0": {
+   "model": "office_rooms:block/city_store_sign_5_0",
+   "y": 180
+  },
+  "facing=south,name=5,part=1": {
+   "model": "office_rooms:block/city_store_sign_5_1",
+   "y": 180
+  },
+  "facing=south,name=5,part=2": {
+   "model": "office_rooms:block/city_store_sign_5_2",
+   "y": 180
+  },
+  "facing=south,name=6,part=0": {
+   "model": "office_rooms:block/city_store_sign_6_0",
+   "y": 180
+  },
+  "facing=south,name=6,part=1": {
+   "model": "office_rooms:block/city_store_sign_6_1",
+   "y": 180
+  },
+  "facing=south,name=6,part=2": {
+   "model": "office_rooms:block/city_store_sign_6_2",
+   "y": 180
+  },
+  "facing=south,name=7,part=0": {
+   "model": "office_rooms:block/city_store_sign_7_0",
+   "y": 180
+  },
+  "facing=south,name=7,part=1": {
+   "model": "office_rooms:block/city_store_sign_7_1",
+   "y": 180
+  },
+  "facing=south,name=7,part=2": {
+   "model": "office_rooms:block/city_store_sign_7_2",
+   "y": 180
+  },
+  "facing=south,name=8,part=0": {
+   "model": "office_rooms:block/city_store_sign_8_0",
+   "y": 180
+  },
+  "facing=south,name=8,part=1": {
+   "model": "office_rooms:block/city_store_sign_8_1",
+   "y": 180
+  },
+  "facing=south,name=8,part=2": {
+   "model": "office_rooms:block/city_store_sign_8_2",
+   "y": 180
+  },
+  "facing=south,name=9,part=0": {
+   "model": "office_rooms:block/city_store_sign_9_0",
+   "y": 180
+  },
+  "facing=south,name=9,part=1": {
+   "model": "office_rooms:block/city_store_sign_9_1",
+   "y": 180
+  },
+  "facing=south,name=9,part=2": {
+   "model": "office_rooms:block/city_store_sign_9_2",
+   "y": 180
+  },
+  "facing=west,name=0,part=0": {
+   "model": "office_rooms:block/city_store_sign_0_0",
+   "y": 270
+  },
+  "facing=west,name=0,part=1": {
+   "model": "office_rooms:block/city_store_sign_0_1",
+   "y": 270
+  },
+  "facing=west,name=0,part=2": {
+   "model": "office_rooms:block/city_store_sign_0_2",
+   "y": 270
+  },
+  "facing=west,name=1,part=0": {
+   "model": "office_rooms:block/city_store_sign_1_0",
+   "y": 270
+  },
+  "facing=west,name=1,part=1": {
+   "model": "office_rooms:block/city_store_sign_1_1",
+   "y": 270
+  },
+  "facing=west,name=1,part=2": {
+   "model": "office_rooms:block/city_store_sign_1_2",
+   "y": 270
+  },
+  "facing=west,name=2,part=0": {
+   "model": "office_rooms:block/city_store_sign_2_0",
+   "y": 270
+  },
+  "facing=west,name=2,part=1": {
+   "model": "office_rooms:block/city_store_sign_2_1",
+   "y": 270
+  },
+  "facing=west,name=2,part=2": {
+   "model": "office_rooms:block/city_store_sign_2_2",
+   "y": 270
+  },
+  "facing=west,name=3,part=0": {
+   "model": "office_rooms:block/city_store_sign_3_0",
+   "y": 270
+  },
+  "facing=west,name=3,part=1": {
+   "model": "office_rooms:block/city_store_sign_3_1",
+   "y": 270
+  },
+  "facing=west,name=3,part=2": {
+   "model": "office_rooms:block/city_store_sign_3_2",
+   "y": 270
+  },
+  "facing=west,name=4,part=0": {
+   "model": "office_rooms:block/city_store_sign_4_0",
+   "y": 270
+  },
+  "facing=west,name=4,part=1": {
+   "model": "office_rooms:block/city_store_sign_4_1",
+   "y": 270
+  },
+  "facing=west,name=4,part=2": {
+   "model": "office_rooms:block/city_store_sign_4_2",
+   "y": 270
+  },
+  "facing=west,name=5,part=0": {
+   "model": "office_rooms:block/city_store_sign_5_0",
+   "y": 270
+  },
+  "facing=west,name=5,part=1": {
+   "model": "office_rooms:block/city_store_sign_5_1",
+   "y": 270
+  },
+  "facing=west,name=5,part=2": {
+   "model": "office_rooms:block/city_store_sign_5_2",
+   "y": 270
+  },
+  "facing=west,name=6,part=0": {
+   "model": "office_rooms:block/city_store_sign_6_0",
+   "y": 270
+  },
+  "facing=west,name=6,part=1": {
+   "model": "office_rooms:block/city_store_sign_6_1",
+   "y": 270
+  },
+  "facing=west,name=6,part=2": {
+   "model": "office_rooms:block/city_store_sign_6_2",
+   "y": 270
+  },
+  "facing=west,name=7,part=0": {
+   "model": "office_rooms:block/city_store_sign_7_0",
+   "y": 270
+  },
+  "facing=west,name=7,part=1": {
+   "model": "office_rooms:block/city_store_sign_7_1",
+   "y": 270
+  },
+  "facing=west,name=7,part=2": {
+   "model": "office_rooms:block/city_store_sign_7_2",
+   "y": 270
+  },
+  "facing=west,name=8,part=0": {
+   "model": "office_rooms:block/city_store_sign_8_0",
+   "y": 270
+  },
+  "facing=west,name=8,part=1": {
+   "model": "office_rooms:block/city_store_sign_8_1",
+   "y": 270
+  },
+  "facing=west,name=8,part=2": {
+   "model": "office_rooms:block/city_store_sign_8_2",
+   "y": 270
+  },
+  "facing=west,name=9,part=0": {
+   "model": "office_rooms:block/city_store_sign_9_0",
+   "y": 270
+  },
+  "facing=west,name=9,part=1": {
+   "model": "office_rooms:block/city_store_sign_9_1",
+   "y": 270
+  },
+  "facing=west,name=9,part=2": {
+   "model": "office_rooms:block/city_store_sign_9_2",
+   "y": 270
+  }
+ }
+}

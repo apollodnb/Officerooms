@@ -1,0 +1,122 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "a": "office_rooms:block/city_awning",
+  "i": "office_rooms:block/city_m_iron",
+  "particle": "office_rooms:block/city_awning"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    12.5,
+    3
+   ],
+   "to": [
+    16,
+    13.5,
+    18.5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      15.5
+     ]
+    },
+    "down": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      15.5
+     ]
+    },
+    "north": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      15.5,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      15.5,
+      1.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     13,
+     16
+    ],
+    "axis": "x",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    0,
+    4,
+    1.6
+   ],
+   "to": [
+    16,
+    8,
+    2.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      0,
+      8,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      0,
+      8,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#a"
+    },
+    "west": {
+     "texture": "#a"
+    },
+    "up": {
+     "texture": "#a"
+    },
+    "down": {
+     "texture": "#a"
+    }
+   }
+  }
+ ]
+}

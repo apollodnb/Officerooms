@@ -33,9 +33,9 @@ public class WayfinderItem extends Item {
     public static final Megastructures.Kind[] KINDS = {
             Megastructures.Kind.POOLROOMS, Megastructures.Kind.NEIGHBOURHOOD, Megastructures.Kind.MAZE, Megastructures.Kind.HOTEL,
             Megastructures.Kind.INDUSTRIAL, Megastructures.Kind.LEVEL_FUN, Megastructures.Kind.CINEMA, Megastructures.Kind.MALL,
-            Megastructures.Kind.LIGHTS_OUT, Megastructures.Kind.DEEP_END};
+            Megastructures.Kind.LIGHTS_OUT, Megastructures.Kind.DEEP_END, Megastructures.Kind.LEVEL_11};
     public static final String[] NAMES = {"Poolrooms", "Neighbourhood", "Maze", "Abandoned Hotel", "Industrial Complex", "Level Fun",
-            "Cinema", "Dead Mall", "Lights Out", "The Deep End"};
+            "Cinema", "Dead Mall", "Lights Out", "The Deep End", "Level 11"};
     private static final int RADIUS = 32;                                       // regions (5120 blocks)
 
     public WayfinderItem(Properties p) {
@@ -48,7 +48,7 @@ public class WayfinderItem extends Item {
         if (t == null || !t.contains("TX")) {
             return null;
         }
-        return GlobalPos.of(OfficeRoomsDimension.LEVEL_KEY, new BlockPos(t.getInt("TX"), t.getInt("TY"), t.getInt("TZ")));
+        return GlobalPos.of(t.getBoolean("City") ? de.officerooms.city.CityEvents.LEVEL_KEY : OfficeRoomsDimension.LEVEL_KEY, new BlockPos(t.getInt("TX"), t.getInt("TY"), t.getInt("TZ")));
     }
 
     static int kind(ItemStack stack) {
@@ -74,6 +74,22 @@ public class WayfinderItem extends Item {
     private static void search(ServerLevel level, Player player, ItemStack stack, int k) {
         CompoundTag tag = stack.getOrCreateTag();
         tag.remove("TX");
+        tag.putBoolean("City", de.officerooms.city.CityEvents.isCity(level));
+        if (de.officerooms.city.CityEvents.isCity(level)) {                    // 0.52.0: in Level 11 it knows the tower and the ways out
+            int c = k % CITY.length;
+            var plan = de.officerooms.city.CityEvents.plan();
+            int[] cell = plan.find(CITY[c], de.officerooms.city.CityPlan.cell(player.getBlockX()), de.officerooms.city.CityPlan.cell(player.getBlockZ()), 16);
+            if (cell != null) {
+                int size = de.officerooms.city.CityPlan.CELL;
+                int[] t = {cell[0] * size + 40, de.officerooms.city.CityPlan.G + 1, cell[1] * size + 20};
+                tag.putInt("TX", t[0]);
+                tag.putInt("TY", t[1]);
+                tag.putInt("TZ", t[2]);
+                level.playSound(null, player.blockPosition(), SoundEvents.LODESTONE_COMPASS_LOCK, SoundSource.PLAYERS, 0.6F, 1.2F);
+                player.displayClientMessage(cityStatus(k, t, player), true);
+            }
+            return;
+        }
         if (level.dimension() != OfficeRoomsDimension.LEVEL_KEY || !(level.getChunkSource().getGenerator() instanceof OfficeChunkGenerator gen)) {
             player.displayClientMessage(Component.literal("The needle spins. It only knows the Office Rooms.").withStyle(ChatFormatting.GRAY), true);
             return;
@@ -93,7 +109,7 @@ public class WayfinderItem extends Item {
     }
 
     /** The nearest entrance of this kind: a cheap pass over the region hashes ring by ring, then the exact entrances. */
-    static int[] nearest(OfficePlanner p, Megastructures.Kind kind, int x, int y, int z) {
+    public static int[] nearest(OfficePlanner p, Megastructures.Kind kind, int x, int y, int z) {
         int rx0 = p.regionOf(x);
         int rz0 = p.regionOf(z);
         int[] best = null;
@@ -105,7 +121,7 @@ public class WayfinderItem extends Item {
             }
             for (int dz = -r; dz <= r; dz++) {
                 for (int dx = -r; dx <= r; dx++) {
-                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r || Megastructures.kindOf(p, rx0 + dx, rz0 + dz) != (kind == Megastructures.Kind.DEEP_END ? Megastructures.Kind.POOLROOMS : kind)) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r || Megastructures.kindOf(p, rx0 + dx, rz0 + dz) != (kind == Megastructures.Kind.DEEP_END ? Megastructures.Kind.POOLROOMS : kind == Megastructures.Kind.LEVEL_11 ? Megastructures.Kind.NEIGHBOURHOOD : kind)) {
                         continue;
                     }
                     int[] a = Megastructures.anchor(p, kind, rx0 + dx, rz0 + dz);
@@ -126,6 +142,14 @@ public class WayfinderItem extends Item {
         return best;
     }
 
+    private static final de.officerooms.city.CityPlan.Kind[] CITY = {de.officerooms.city.CityPlan.Kind.TOWER, de.officerooms.city.CityPlan.Kind.HOTEL,
+            de.officerooms.city.CityPlan.Kind.CINEMA, de.officerooms.city.CityPlan.Kind.MALL, de.officerooms.city.CityPlan.Kind.OFFICES};
+    private static final String[] CITY_NAMES = {"The tallest tower", "Way out: HOTEL", "Way out: CINEMA", "Way out: MALL", "Way out: OFFICES"};
+
+    private static Component cityStatus(int k, int[] t, Entity e) {
+        return Component.literal(CITY_NAMES[k % CITY.length] + ": " + Math.round(Math.hypot(t[0] - e.getX(), t[2] - e.getZ())) + " m").withStyle(ChatFormatting.AQUA);
+    }
+
     static Component status(OfficePlanner p, int k, int[] t, Entity e) {
         int dist = (int) Math.round(Math.hypot(t[0] - e.getX(), t[2] - e.getZ()));
         int floors = p.storeyOf(t[1]) - p.storeyOf(e.getBlockY());
@@ -142,7 +166,11 @@ public class WayfinderItem extends Item {
             return;
         }
         GlobalPos t = target(stack);
-        if (t == null || sl.dimension() != OfficeRoomsDimension.LEVEL_KEY || !(sl.getChunkSource().getGenerator() instanceof OfficeChunkGenerator gen)) {
+        if (t != null && t.dimension() == sl.dimension() && de.officerooms.city.CityEvents.isCity(sl)) {
+            pl.displayClientMessage(cityStatus(kind(stack), new int[]{t.pos().getX(), 0, t.pos().getZ()}, pl), true);
+            return;
+        }
+        if (t == null || t.dimension() != sl.dimension() || sl.dimension() != OfficeRoomsDimension.LEVEL_KEY || !(sl.getChunkSource().getGenerator() instanceof OfficeChunkGenerator gen)) {
             return;
         }
         OfficePlanner p = gen.sampler(sl.getChunkSource().randomState(), sl).planner();
@@ -156,7 +184,7 @@ public class WayfinderItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tip, TooltipFlag flag) {
-        tip.add(Component.literal("Points to: " + NAMES[kind(stack)]).withStyle(ChatFormatting.AQUA));
+        tip.add(Component.literal("Points to: " + (stack.getTag() != null && stack.getTag().getBoolean("City") ? CITY_NAMES[kind(stack) % CITY.length] : NAMES[kind(stack)])).withStyle(ChatFormatting.AQUA));
         tip.add(Component.literal("Use: search again from here").withStyle(ChatFormatting.GRAY));
         tip.add(Component.literal("Sneak + use: next place").withStyle(ChatFormatting.GRAY));
     }

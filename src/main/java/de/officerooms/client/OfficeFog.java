@@ -30,7 +30,7 @@ public final class OfficeFog {
             return;
         }
         float far = e.getFarPlaneDistance();
-        float a = PoolLight.amount;                                    // 0.51.0: the Poolrooms: a clear, bright view
+        float a = PoolLight.haze;                                    // 0.51.0: the Poolrooms: a clear, bright view
         float d = PoolLight.deep;                                      // 0.51.0: the Deep End: murk close by
         float near = 0.3F + 0.45F * a - 0.25F * d;
         e.setNearPlaneDistance(far * near);
@@ -43,7 +43,7 @@ public final class OfficeFog {
             return;
         }
         float dim = de.officerooms.hazard.BlackoutState.dim;
-        float a = PoolLight.amount;
+        float a = PoolLight.haze;
         float d = PoolLight.deep;
         float r = 0.20F + (0.86F - 0.20F) * a + (0.04F - 0.20F) * d;
         float g = 0.19F + (0.85F - 0.19F) * a + (0.08F - 0.19F) * d;

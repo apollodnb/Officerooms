@@ -79,6 +79,10 @@
   "office_rooms:deep_wall_light",
   "office_rooms:deep_ceiling_strip",
   "office_rooms:deep_filter_lamp",
-  "office_rooms:deep_tile_stairs"
+  "office_rooms:deep_tile_stairs",
+  "office_rooms:city_arrow_sign",
+  "office_rooms:city_inner_wall",
+  "office_rooms:city_inner_wall_green",
+  "office_rooms:city_filing_cabinet"
  ]
 }

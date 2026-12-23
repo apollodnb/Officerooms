@@ -70,6 +70,11 @@ public record GenSettings(
         return contentVersion >= 8;
     }
 
+    /** 0.52.0: content version 10: arrow signs and the road to Level 11 in the Neighbourhood. */
+    public boolean v10() {
+        return contentVersion >= 10;
+    }
+
     /** 0.51.0: content version 9: Level 37.1, the Deep End, beneath the Poolrooms. */
     public boolean v9() {
         return contentVersion >= 9;

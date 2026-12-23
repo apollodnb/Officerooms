@@ -40,13 +40,15 @@ public class Faceling extends PathfinderMob implements GeoEntity {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20.0).add(Attributes.MOVEMENT_SPEED, 0.2).add(Attributes.FOLLOW_RANGE, 20.0);
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20.0).add(Attributes.MOVEMENT_SPEED, 0.2).add(Attributes.FOLLOW_RANGE, 20.0).add(Attributes.ATTACK_DAMAGE, 3.0);
     }
 
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new CityMobGoal());                        // 0.52.0: only in Level 11
         goalSelector.addGoal(2, new TrailGoal());
+        goalSelector.addGoal(4, new SidewalkGoal());
         goalSelector.addGoal(5, new RandomStrollGoal(this, 0.7, 60));
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 14F, 0.6F));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
@@ -130,6 +132,99 @@ public class Faceling extends PathfinderMob implements GeoEntity {
         public void stop() {
             target = null;
             cooldown = 600 + getRandom().nextInt(900);
+            getNavigation().stop();
+        }
+    }
+
+    /** 0.52.0, Level 11 only: a passer-by with somewhere to be: walks from one spot of the sidewalk to another. */
+    final class SidewalkGoal extends Goal {
+        SidewalkGoal() {
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            return getRandom().nextInt(20) == 0 && de.officerooms.city.CityEvents.calm(level(), blockPosition());
+        }
+
+        @Override
+        public void start() {
+            for (int t = 0; t < 20; t++) {
+                boolean alongX = getRandom().nextBoolean();
+                int d = (8 + getRandom().nextInt(16)) * (getRandom().nextBoolean() ? 1 : -1);
+                int x = getBlockX() + (alongX ? d : getRandom().nextInt(5) - 2);
+                int z = getBlockZ() + (alongX ? getRandom().nextInt(5) - 2 : d);
+                if (de.officerooms.city.CityPlan.sidewalk(x, z)) {
+                    getNavigation().moveTo(x + 0.5, getY(), z + 0.5, 0.95);
+                    return;
+                }
+            }
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !getNavigation().isDone() && de.officerooms.city.CityEvents.calm(level(), blockPosition());
+        }
+    }
+
+    /** 0.52.0, Level 11 only: once the 11 Effect is broken they stop, stare, and then all come at you. */
+    final class CityMobGoal extends Goal {
+        private Player target;
+        private int stare;
+        private int hit;
+
+        CityMobGoal() {
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (!de.officerooms.city.CityEvents.broken(level(), blockPosition())) {
+                return false;
+            }
+            target = level().getNearestPlayer(getX(), getY(), getZ(), 48, e -> e instanceof Player p && !p.isCreative() && !p.isSpectator() && p.isAlive());
+            return target != null;
+        }
+
+        @Override
+        public void start() {
+            stare = 50 + getRandom().nextInt(30);
+            getNavigation().stop();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return target != null && target.isAlive() && !target.isCreative() && distanceToSqr(target) < 64 * 64
+                    && de.officerooms.city.CityEvents.broken(level(), blockPosition());
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            getLookControl().setLookAt(target, 60F, 60F);
+            if (stare > 0) {
+                stare--;
+                return;
+            }
+            if (tickCount % 8 == 0) {
+                getNavigation().moveTo(target, 1.35);
+            }
+            if (hit > 0) {
+                hit--;
+            } else if (distanceToSqr(target) < 3.2) {
+                hit = 25;
+                swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                doHurtTarget(target);
+            }
+        }
+
+        @Override
+        public void stop() {
+            target = null;
             getNavigation().stop();
         }
     }

@@ -2,7 +2,9 @@
 
 *An endless office full of empty halls, strange megastructures and things that move when you're not looking. You feel alone. Unfortunately, you're not.*
 
-**NEW in 0.51.0: Level 37.1, the Deep End.** Dive through the dark opening at the bottom of an extremely deep pool and find a rotten copy of the Poolrooms beneath them: murky water everywhere, broken tiles, blind channels, half-flooded tunnels, stale air, and the Facelings. Plus brighter, turquoise Poolrooms and an eleventh artifact (any ten artifacts make the key now).
+**NEW in 0.52.0: Level 11, the Endless City.** Follow the road signs out of the Neighbourhood into a dimension of its own: a city without an end, at eternal noon under a white sky, with sealed facades, open houses, faceless passers-by who leave you alone as long as you leave them alone, and a tower whose upper floors belong somewhere else. (New worlds only.)
+
+*0.51.0: Level 37.1, the Deep End.* Dive through the dark opening at the bottom of an extremely deep pool and find a rotten copy of the Poolrooms beneath them: murky water everywhere, broken tiles, blind channels, half-flooded tunnels, stale air, and the Facelings. Plus brighter, turquoise Poolrooms and an eleventh artifact (any ten artifacts make the key now).
 
 *0.50.0: the M.E.G. base, the executive floor at the very top.*
 
@@ -31,6 +33,7 @@
 | Captain's Compass | The SS Fun =): the captain's chest on deck 10. You board the ship through a departure gate in the offices |
 | Main Breaker Handle | Lights Out: the Wages Office in the middle of the yard |
 | Rusted Drain Plug | The Deep End (Level 37.1, under the Poolrooms): the filtration room behind a level 3 door |
+| Stopped Wristwatch | The Endless City (Level 11, by road from the Neighbourhood): the management safe on floor 40 of the tallest tower |
 
 **Tip:** `/locate structure office_rooms:<name>` works for every megastructure, and Explorer's Compass does too.
 

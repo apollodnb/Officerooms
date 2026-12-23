@@ -2011,5 +2011,29 @@
    "office_rooms:deep/faceling2",
    "office_rooms:deep/faceling3"
   ]
+ },
+ "city.ambient": {
+  "subtitle": "subtitles.office_rooms.city.ambient",
+  "sounds": [
+   {
+    "name": "office_rooms:city/ambient",
+    "stream": true
+   }
+  ]
+ },
+ "city.distant": {
+  "subtitle": "subtitles.office_rooms.city.distant",
+  "sounds": [
+   "office_rooms:city/distant1",
+   "office_rooms:city/distant2",
+   "office_rooms:city/distant3",
+   "office_rooms:city/distant4"
+  ]
+ },
+ "city.broken": {
+  "subtitle": "subtitles.office_rooms.city.broken",
+  "sounds": [
+   "office_rooms:city/broken"
+  ]
  }
 }

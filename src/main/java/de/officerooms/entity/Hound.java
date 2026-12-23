@@ -122,7 +122,7 @@ public class Hound extends Monster implements software.bernie.geckolib.animatabl
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12.0F));
         goalSelector.addGoal(6, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
-                e -> e instanceof Player p && !holdsStew(p)));
+                e -> e instanceof Player p && !holdsStew(p) && !de.officerooms.city.CityEvents.houndCalm(level(), blockPosition())));   // 0.52.0: the 11 Effect
     }
 
     @Override
@@ -159,6 +159,10 @@ public class Hound extends Monster implements software.bernie.geckolib.animatabl
             calmCooldown--;
         }
         LivingEntity t = getTarget();
+        if (t != null && de.officerooms.city.CityEvents.houndCalm(level(), blockPosition())) {
+            super.setTarget(null);                                      // 0.52.0: in Level 11 it is just a dog again
+            t = null;
+        }
         if (t instanceof Player p && holdsStew(p)) {
             calm(p);
             t = null;
@@ -226,7 +230,7 @@ public class Hound extends Monster implements software.bernie.geckolib.animatabl
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return isAngry() ? null : ModSounds.HOUND_GROWL.get();          // 0.30.1: no growl on top of the hunt loop
+        return isAngry() ? null : de.officerooms.city.CityEvents.isCity(level()) ? net.minecraft.sounds.SoundEvents.WOLF_PANT : ModSounds.HOUND_GROWL.get();          // 0.30.1: no growl on top of the hunt loop
     }
 
     @Override

@@ -240,6 +240,13 @@ public final class HomeBlocks {
             case LAMP_HEAD_ON -> p(LAMP_POST, n, 2);
             case BENCH_0 -> p(BENCH, s, 0);
             case BENCH_1 -> p(BENCH, s, 1);
+            case CITY_GATE -> de.officerooms.city.CityBlocks.PASSAGE.get().defaultBlockState();
+            case ASPHALT -> de.officerooms.city.CityBlocks.ASPHALT.get().defaultBlockState();
+            case SIGN_EAST -> de.officerooms.city.CityBlocks.ARROW_SIGN.get().defaultBlockState().setValue(de.officerooms.block.DecorBlock.FACING, w)
+                    .setValue(de.officerooms.city.CityBlocks.ArrowSign.AHEAD, true);
+            case SIGN_SOUTH -> de.officerooms.city.CityBlocks.ARROW_SIGN.get().defaultBlockState().setValue(de.officerooms.block.DecorBlock.FACING, w)
+                    .setValue(de.officerooms.city.CityBlocks.ArrowSign.RIGHT, true);
+            case SIGN_NORTH -> de.officerooms.city.CityBlocks.ARROW_SIGN.get().defaultBlockState().setValue(de.officerooms.block.DecorBlock.FACING, w);
             case PLANT -> de.officerooms.block.RoomDecorBlocks.decor("office_plant", Direction.SOUTH);
         };
     }

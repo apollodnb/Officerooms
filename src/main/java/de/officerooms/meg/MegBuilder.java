@@ -159,6 +159,10 @@ final class MegBuilder {
             set(40, Y + 1, 33, f(MegBlocks.VITRINE::get, E).setValue(MegBlocks.IDX, 10));
             set(40, Y + 7, 33, b(MegBlocks.LIGHT::get));
         }
+        if (from < 3) {                                                     // 0.52.0: the twelfth (Level 11)
+            set(40, Y + 1, 34, f(MegBlocks.VITRINE::get, E).setValue(MegBlocks.IDX, 11));
+            set(40, Y + 7, 34, b(MegBlocks.LIGHT::get));
+        }
     }
 
     void build() {

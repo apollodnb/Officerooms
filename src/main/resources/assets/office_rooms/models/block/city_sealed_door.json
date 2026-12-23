@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "top": "office_rooms:block/city_spandrel",
+  "front": "office_rooms:block/city_sealed_door",
+  "side": "office_rooms:block/city_spandrel"
+ }
+}

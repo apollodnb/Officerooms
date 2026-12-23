@@ -346,6 +346,26 @@ public final class Stories {
             }),
     };
 
+    /** 0.52.0: Level 11, the Endless City. */
+    public static final Book[] CITY = {
+            new Book("city_1", "Field Notes, Level 11", "M.E.G. Survey", new String[]{
+                    "It is noon. It was noon when we came, and the watch says that was nine hours ago. There is no sun behind the white.",
+                    "Two doors out of three are painted on. Their windows show the street and you, and nothing behind them.",
+                    "The people have no faces. They step aside for us. One of the dogs brought me a stick. Whatever you do down here: do not hit anyone.",
+            }),
+            new Book("city_2", "Taxi Receipt", "unknown", new String[]{
+                    "HOTEL. CINEMA. MALL. OFFICES. The big names are the only buildings that go anywhere. I went in through the one that said HOTEL and came out in a corridor I had slept in.",
+            }),
+            new Book("city_3", "Visitor Information", "Building Management", new String[]{
+                    "Welcome.\n\nLift A: out of order.\nLift B: out of order.\nLift C: floor 32.",
+                    "Tenants above floor 32 are reminded that the stairs change sides. Please do not wait for the residents of floor 39. They are waiting for you.",
+            }),
+            new Book("city_4", "Last Page of a Logbook", "Night manager", new String[]{
+                    "From up here you can see that it does not end. The streets go on into the white in every direction and the same blocks come back again and again.",
+                    "My watch stopped when I reached the top. I put it in the box. It seemed wrong to be the only one down there who knew what time it was.",
+            }),
+    };
+
     private Stories() {
     }
 

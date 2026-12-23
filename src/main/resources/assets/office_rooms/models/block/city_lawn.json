@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "office_rooms:block/city_lawn",
+  "bottom": "office_rooms:block/city_m_soil",
+  "side": "office_rooms:block/city_lawn_side"
+ }
+}

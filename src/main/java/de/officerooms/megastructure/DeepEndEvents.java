@@ -41,6 +41,9 @@ public final class DeepEndEvents {
     /** Looked up when the server starts (generation threads read them). */
     public static volatile Holder<Biome> biome;
     public static volatile Holder<Biome> poolBiome;
+    /** 0.52.0: the zones of the Poolrooms without lamps (dark sea, enfilade, the corner of the well): no cream haze. */
+    public static final ResourceKey<Biome> POOL_DARK_BIOME = ResourceKey.create(Registries.BIOME, new ResourceLocation(OfficeRoomsIds.MOD_ID, "poolrooms_dark"));
+    public static volatile Holder<Biome> poolDarkBiome;
 
     public static final RegistryObject<SoundEvent> FACELING = reg("deep.faceling");
     public static final RegistryObject<SoundEvent> AMBIENT = reg("deep.ambient");
@@ -61,10 +64,12 @@ public final class DeepEndEvents {
             var reg = e.getServer().registryAccess().registryOrThrow(Registries.BIOME);
             biome = reg.getHolder(BIOME).orElse(null);
             poolBiome = reg.getHolder(POOL_BIOME).orElse(null);
+            poolDarkBiome = reg.getHolder(POOL_DARK_BIOME).orElse(null);
         });
         MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
             biome = null;
             poolBiome = null;
+            poolDarkBiome = null;
         });
         MinecraftForge.EVENT_BUS.addListener(DeepEndEvents::onPlayerTick);
     }

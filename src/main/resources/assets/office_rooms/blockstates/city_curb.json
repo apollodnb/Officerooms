@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "office_rooms:block/city_curb"
+  },
+  "facing=east": {
+   "model": "office_rooms:block/city_curb",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "office_rooms:block/city_curb",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "office_rooms:block/city_curb",
+   "y": 270
+  }
+ }
+}

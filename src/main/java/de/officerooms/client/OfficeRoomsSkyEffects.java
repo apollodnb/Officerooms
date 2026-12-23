@@ -29,7 +29,7 @@ public final class OfficeRoomsSkyEffects extends DimensionSpecialEffects {
 
     @Override
     public Vec3 getBrightnessDependentFogColor(Vec3 fogColor, float brightness) {
-        float a = PoolLight.amount;                                     // 0.51.0: cream haze in the Poolrooms
+        float a = PoolLight.haze;                                       // 0.51.0: cream haze in the Poolrooms
         return a <= 0F ? HAZE : HAZE.lerp(POOL_HAZE, a);
     }
 
@@ -52,6 +52,10 @@ public final class OfficeRoomsSkyEffects extends DimensionSpecialEffects {
         f = f + (1F - f) * lift;
         float a = PoolLight.amount;
         colors.mul(f * dim);
+        // 0.52.0: standing in a zone without lamps, unlit places are really dark; from a lit hall they are only dimmer
+        float t = Math.min(1F, pixelX / 5F);
+        float lo = 0.08F + 0.52F * PoolLight.haze;
+        a *= lo + (1F - lo) * t * t * (3F - 2F * t);
         if (a > 0F) {
             // 0.51.0: the Poolrooms: a bright, slightly warm base light everywhere (the colour coming in is ~black where
             // no lamp reaches, so it needs a floor, not a factor); lamps still add on top
