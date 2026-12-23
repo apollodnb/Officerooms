@@ -37,6 +37,11 @@ class CityPainter {
         c.fill(bx, 1, bz, bx + 63, G - 5, bz + 63, st("minecraft:deepslate"));
         c.fill(bx, G - 4, bz, bx + 63, G - 1, bz + 63, st("minecraft:dirt"));
         streets();
+        if (plan.places) {
+            CitySubway sub = new CitySubway(this);
+            sub.canal();
+            sub.subway();
+        }
         c.fill(bx + 16, G, bz + 16, bx + 63, G, bz + 63, st("city_paving"));
         if (!c.touches(bx + 16, bz + 16, bx + 63, bz + 63)) {
             return;
@@ -55,6 +60,12 @@ class CityPainter {
             case HOTEL -> exit(r, "HOTEL", 1, 8, 3);
             case CINEMA -> exit(r, "CINEMA", 2, 3, 3);
             case MALL -> exit(r, "MALL", 3, 3, 0);
+            case SHOPS -> new CityPlaces(this).shops();
+            case SCHOOL -> new CityPlaces(this).school();
+            case HOSPITAL -> new CityPlaces(this).hospital();
+            case BASE -> new CityPlaces(this).base();
+            case PLANT -> new CityPlaces(this).plant();
+            case SKY -> new CityPlaces(this).sky();
             case OFFICES -> exit(r, "OFFICES", 4, 14, 1);
             default -> mid(r);
         }
@@ -75,7 +86,9 @@ class CityPainter {
         // lamps, traffic lights and the small things on the sidewalks
         for (int k = 0; k < 3; k++) {
             int at = 22 + k * 16;
-            lamp(bx + 1, bz + at, E, 100 + k);
+            if (!plan.station(cx, cz) || k > 1) {
+                lamp(bx + 1, bz + at, E, 100 + k);
+            }
             lamp(bx + 14, bz + at + 8 - (k == 2 ? 2 : 0), W, 110 + k);
             lamp(bx + at, bz + 1, S, 120 + k);
             lamp(bx + at + 8 - (k == 2 ? 2 : 0), bz + 14, N, 130 + k);
@@ -95,6 +108,9 @@ class CityPainter {
             }
             int x = bx + (alongX ? at : far ? 14 : 1);
             int z = bz + (alongX ? (far ? 14 : 1) : at);
+            if (plan.places && (plan.station(cx, cz) && !alongX && !far && at < 46 || alongX && plan.canal(cz))) {
+                continue;                                                      // stairs to the subway, canal railings
+            }
             Direction f = alongX ? (far ? N : S) : (far ? W : E);              // towards the road
             Direction b = f.getOpposite();
             double u = plan.h(170 + k, cx, cz);
@@ -298,6 +314,9 @@ class CityPainter {
         if (s.pattern == 3 && floors >= 3) {
             fireEscape(x0, z0, x1, z1, d.getClockWise(), floors);
         }
+        if (plan.places && floors >= 2 && floors < 12 && plan.h(340, x0, z0) < 0.3) {
+            billboard(x0, z0, x1, z1, d, G + floors * FH);
+        }
         if (floors >= 4 && floors < 20 && r.chance(0.45)) {
             tank(x0 + 4 + r.nextInt(4), z1 - 8, G + floors * FH);
         }
@@ -356,6 +375,19 @@ class CityPainter {
         }
     }
 
+    /** A billboard on iron legs at the street edge of a roof. What it shows changes when nobody looks (client). */
+    void billboard(int x0, int z0, int x1, int z1, Direction d, int roof) {
+        int x = d == E ? x1 - 2 : d == W ? x0 + 2 : (x0 + x1) / 2;
+        int z = d == S ? z1 - 2 : d == N ? z0 + 2 : (z0 + z1) / 2;
+        Direction right = d.getCounterClockWise();
+        for (int k = -2; k <= 2; k += 2) {
+            for (int y = 1; y <= 5; y++) {
+                c.set(x + right.getStepX() * k - d.getStepX(), roof + y, z + right.getStepZ() * k - d.getStepZ(), st("city_lamp_pole", d));
+            }
+        }
+        c.special(x, roof + 3, z, d, "billboard");
+    }
+
     boolean open(Hashing.Rng r) {
         return r.chance(0.34);
     }
@@ -364,6 +396,11 @@ class CityPainter {
 
     void mid(Hashing.Rng r) {
         double d = plan.density(cx, cz);
+        if (plan.places && plan.h(320, cx, cz) < 0.16) {                       // a building that stands in the four others
+            int f = 3 + (int) (d * 9);
+            Hashing.Rng q = plan.rng(321, cx, cz);
+            shell(bx + 29, bz + 30, bx + 50, bz + 49, G + 2 * FH + 2, f + q.nextInt(4), pick(TALL, q), false, q);
+        }
         for (int i = 0; i < 4; i++) {
             int x0 = bx + 17 + (i & 1) * 24;
             int z0 = bz + 17 + (i >> 1) * 24;
@@ -469,6 +506,9 @@ class CityPainter {
             c.set(bx + at, G + 1, bz + 37, st("city_bench", N));
             c.set(bx + 42, G + 1, bz + at, st(k % 3 == 1 ? "city_trash_can" : "city_bench", E));
         }
+        if (plan.places) {
+            new CityPlaces(this).nowhere(plan.rng(330, cx, cz));
+        }
     }
 
     // --- suburbs ----------------------------------------------------------------------------------------------------
@@ -485,7 +525,7 @@ class CityPainter {
                 building(bx + 17, bz + 18, bx + 30, bz + 34, 2, pick(LOW, r), true, r);
                 continue;
             }
-            house(x0, north, r);
+            house(x0, north, r, plan.places && plan.h(300 + i, cx, cz) < 0.07 ? 13 + (int) (plan.h(310 + i, cx, cz) * 12) : 0);
         }
         // hedge between the back gardens
         for (int x = 17; x <= 62; x++) {
@@ -496,7 +536,8 @@ class CityPainter {
     }
 
     /** A two-storey house with a gable roof, a front yard, a path and a mailbox. */
-    void house(int lotX, boolean north, Hashing.Rng r) {
+    void house(int lotX, boolean north, Hashing.Rng r, int lift) {
+        int g = G + lift;
         int w = 10 + r.nextInt(3);
         int x0 = lotX + 2 + r.nextInt(2);
         int x1 = x0 + w - 1;
@@ -505,7 +546,7 @@ class CityPainter {
         int street = north ? bz + 16 : bz + 63;
         Direction f = north ? N : S;
         String side = SIDING[r.nextInt(4)];
-        boolean open = open(r);
+        boolean open = open(r) && lift == 0;
         int dx = x0 + 3 + r.nextInt(w - 6);
         BlockState glass = open ? st("home_window") : st("city_mirror");
         long furn = r.nextLong();
@@ -514,47 +555,53 @@ class CityPainter {
         long treeSeed = r.nextLong();
         int zf = north ? z0 : z1;
         int o = f.getStepZ();
-        for (int z = Math.min(street, zf); z <= Math.max(street, zf); z++) {
-            c.set(dx, G, z, st("city_paving"));
+        if (lift == 0) {
+            for (int z = Math.min(street, zf); z <= Math.max(street, zf); z++) {
+                c.set(dx, G, z, st("city_paving"));
+            }
+            c.set(dx + 2, G + 1, street, st("home_mailbox", f, "part=0"));
+            c.set(dx + 2, G + 2, street, st("home_mailbox", f, "part=1"));
+        } else {                                                               // torn out of the ground, garden and all
+            for (int k = 0; k <= 4; k++) {
+                c.fill(x0 - 2 + k, g - k, z0 - 2 + k, x1 + 2 - k, g - k, z1 + 2 - k, st(k == 0 ? "city_lawn" : "minecraft:dirt"));
+            }
         }
-        c.set(dx + 2, G + 1, street, st("home_mailbox", f, "part=0"));
-        c.set(dx + 2, G + 2, street, st("home_mailbox", f, "part=1"));
-        c.fill(x0, G, z0, x1, G, z1, st("home_floorboards"));
+        c.fill(x0, g, z0, x1, g, z1, st("home_floorboards"));
         for (int v = 1; v <= 8; v++) {
             for (int x = x0; x <= x1; x++) {
                 for (int z = z0; z <= z1; z += z1 - z0) {
                     boolean corner = x == x0 || x == x1;
                     boolean win = (v % 4 == 2 || v % 4 == 3) && (x - x0) % 3 != 0 && !corner && !(z == zf && v < 4 && Math.abs(x - dx) <= 1);
-                    c.set(x, G + v, z, corner ? st("home_trim") : win ? glass : st(side));
+                    c.set(x, g + v, z, corner ? st("home_trim") : win ? glass : st(side));
                 }
             }
             for (int z = z0 + 1; z < z1; z++) {
                 boolean win = (v % 4 == 2 || v % 4 == 3) && (z - z0 == 3 || z - z0 == 6);
-                c.set(x0, G + v, z, win ? glass : st(side));
-                c.set(x1, G + v, z, win ? glass : st(side));
+                c.set(x0, g + v, z, win ? glass : st(side));
+                c.set(x1, g + v, z, win ? glass : st(side));
             }
         }
-        c.fill(x0 + 1, G + 4, z0 + 1, x1 - 1, G + 4, z1 - 1, st("home_floorboards"));
+        c.fill(x0 + 1, g + 4, z0 + 1, x1 - 1, g + 4, z1 - 1, st("home_floorboards"));
         // roof: ridge along x
         for (int k = 0; k <= 5; k++) {
             BlockState sn = st("city_shingle_stairs", S);
             BlockState ss = st("city_shingle_stairs", N);
-            c.fill(x0 - 1, G + 8 + k, z0 - 1 + k, x1 + 1, G + 8 + k, z0 - 1 + k, sn);
-            c.fill(x0 - 1, G + 8 + k, z1 + 1 - k, x1 + 1, G + 8 + k, z1 + 1 - k, ss);
+            c.fill(x0 - 1, g + 8 + k, z0 - 1 + k, x1 + 1, g + 8 + k, z0 - 1 + k, sn);
+            c.fill(x0 - 1, g + 8 + k, z1 + 1 - k, x1 + 1, g + 8 + k, z1 + 1 - k, ss);
             if (k > 0) {
-                c.fill(x0, G + 8 + k - 1, z0 + k, x0, G + 8 + k - 1, z1 - k, st(side));
-                c.fill(x1, G + 8 + k - 1, z0 + k, x1, G + 8 + k - 1, z1 - k, st(side));
+                c.fill(x0, g + 8 + k - 1, z0 + k, x0, g + 8 + k - 1, z1 - k, st(side));
+                c.fill(x1, g + 8 + k - 1, z0 + k, x1, g + 8 + k - 1, z1 - k, st(side));
             }
         }
-        c.fill(x0 + 1, G + 8, z0 + 1, x1 - 1, G + 8, z1 - 1, st("home_floorboards"));
-        c.set(dx, G + 1, zf, open ? AIR : st("city_sealed_door", f));
-        c.set(dx, G + 2, zf, open ? AIR : st("city_sealed_door", f, "upper=true"));
-        c.set(dx + 1, G + 3, zf + o, st("home_porch_light", f, "part=" + (r.chance(0.2) ? 1 : 0)));
-        c.set(dx, G + 1, zf + o, st("doormat", f));
+        c.fill(x0 + 1, g + 8, z0 + 1, x1 - 1, g + 8, z1 - 1, st("home_floorboards"));
+        c.set(dx, g + 1, zf, open ? AIR : st("city_sealed_door", f));
+        c.set(dx, g + 2, zf, open ? AIR : st("city_sealed_door", f, "upper=true"));
+        c.set(dx + 1, g + 3, zf + o, st("home_porch_light", f, "part=" + (r.chance(0.2) ? 1 : 0)));
+        c.set(dx, g + 1, zf + o, st("doormat", f));
         if (open) {
             new CityInterior(this, new Hashing.Rng(furn)).home(x0 + 1, z0 + 1, x1 - 1, z1 - 1, dx, zf, north);
         }
-        if (tree) {
+        if (tree && lift == 0) {
             tree(Math.min(tx, lotX + 13), north ? bz + 35 : bz + 43, new Hashing.Rng(treeSeed));
         }
     }

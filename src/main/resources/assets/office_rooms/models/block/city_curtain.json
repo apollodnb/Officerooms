@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "c": "office_rooms:block/city_curtain",
+  "a": "office_rooms:block/city_m_alu",
+  "particle": "office_rooms:block/city_curtain"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    7.4
+   ],
+   "to": [
+    16,
+    16,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c"
+    },
+    "south": {
+     "texture": "#c"
+    },
+    "east": {
+     "texture": "#c"
+    },
+    "west": {
+     "texture": "#c"
+    },
+    "up": {
+     "texture": "#c"
+    },
+    "down": {
+     "texture": "#c"
+    }
+   }
+  }
+ ]
+}

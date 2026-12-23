@@ -1,0 +1,81 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "i": "office_rooms:block/city_m_iron",
+  "y": "office_rooms:block/city_m_yellow",
+  "f": "office_rooms:block/city_radiation_sign",
+  "particle": "office_rooms:block/city_m_iron"
+ },
+ "elements": [
+  {
+   "from": [
+    7.3,
+    0,
+    7.6
+   ],
+   "to": [
+    8.7,
+    16,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#i"
+    },
+    "south": {
+     "texture": "#i"
+    },
+    "east": {
+     "texture": "#i"
+    },
+    "west": {
+     "texture": "#i"
+    },
+    "up": {
+     "texture": "#i"
+    },
+    "down": {
+     "texture": "#i"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    4,
+    7
+   ],
+   "to": [
+    14,
+    16,
+    7.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#f",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#y"
+    },
+    "east": {
+     "texture": "#y"
+    },
+    "west": {
+     "texture": "#y"
+    },
+    "up": {
+     "texture": "#y"
+    },
+    "down": {
+     "texture": "#y"
+    }
+   }
+  }
+ ]
+}

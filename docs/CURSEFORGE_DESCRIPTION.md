@@ -2,7 +2,9 @@
 
 *An endless office full of empty halls, strange megastructures and things that move when you're not looking. You feel alone. Unfortunately, you're not.*
 
-**NEW in 0.52.0: Level 11, the Endless City.** Follow the road signs out of the Neighbourhood into a dimension of its own: a city without an end, at eternal noon under a white sky, with sealed facades, open houses, faceless passers-by who leave you alone as long as you leave them alone, and a tower whose upper floors belong somewhere else. (New worlds only.)
+**NEW in 0.53.0: more of Level 11.** Subway, canals, shopping streets, a school, a hospital, the abandoned M.E.G. Base Beta, a very rare power plant, cars that only move while nobody looks, and a sidewalk into the sky. (New worlds only.)
+
+*0.52.0: Level 11, the Endless City.* Follow the road signs out of the Neighbourhood into a dimension of its own: a city without an end, at eternal noon under a white sky, with sealed facades, open houses, faceless passers-by who leave you alone as long as you leave them alone, and a tower whose upper floors belong somewhere else. (New worlds only.)
 
 *0.51.0: Level 37.1, the Deep End.* Dive through the dark opening at the bottom of an extremely deep pool and find a rotten copy of the Poolrooms beneath them: murky water everywhere, broken tiles, blind channels, half-flooded tunnels, stale air, and the Facelings. Plus brighter, turquoise Poolrooms and an eleventh artifact (any ten artifacts make the key now).
 

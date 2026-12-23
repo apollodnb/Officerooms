@@ -376,6 +376,16 @@ quest('l11_top', 'Floor 40', 'The stairs change sides',
 quest('l11_broken', 'Everyone Stops', 'Do not do this',
       ['Hit one of the residents of the city and look up. The peace is gone for this block, for a few minutes. Then get out of the street.'],
       [adv('level_11_broken')], [xp(150)], deps=['find_level_11'], x=9.5, y=18, optional=True, icon='city_traffic_light')
+L11_HOW = {}
+for i, (k, t, sub, d, ic, how, rew) in enumerate([
+        ('subway', 'Mind the Gap', 'Under the streets', 'Green signs mark the stairs down. The trains do not run. Listen anyway.', 'city_subway_sign', 'Go down into the subway of Level 11.', give('glowstick', 4)),
+        ('sky', 'Keep to the Sidewalk', 'It goes up', 'Somewhere in the city a sidewalk leaves the ground and climbs around a whole block. Follow it into the haze.', 'city_sidewalk_stairs', 'Climb the rising sidewalk of Level 11 to its last bend.', give('research_file')),
+        ('school', 'Present: 26', 'Room 12', 'There is a school. Every clock in it is right.', 'city_chalkboard', 'Enter a school in Level 11 (the Wayfinder knows them).', give('office_coin', 6)),
+        ('hospital', 'No Complaints', 'Five floors of made beds', 'There is a hospital. The beds are made and nobody is ill.', 'city_wheelchair', 'Enter a hospital in Level 11 (the Wayfinder knows them).', give('bandage', 4)),
+        ('base', 'Base Beta', 'Somebody laid the table', 'The M.E.G. had a second base down here. Find out why nobody answers the radio.', 'city_radio', 'Enter M.E.G. Base Beta in Level 11 (the Wayfinder knows it).', give('research_file', 2)),
+        ('plant', 'Lights Still On', 'Very rare', 'Two cooling towers without steam. Put a gas mask on before you go in. The Wayfinder does not show this one.', 'city_radiation_sign', 'Find the shut-down power plant of Level 11. Extremely rare.', give('glitched_ingot', 2))]):
+    quest('l11_' + k, t, sub, [d, '', '&8Only in worlds made with 0.53.0 or newer.'], [adv('level_11_' + k)], [rew, xp(200)], deps=['find_level_11'], x=6.5 + i * 1.5, y=19.5, optional=True, icon=ic)
+    L11_HOW['l11_' + k] = how
 quest('mall_memo', 'To All Tenants', 'Mall management',
       ['The mall office is on the first floor, next to the food court side. A memo lies on a lectern. Read it.'],
       [check()], [xp(80)], deps=['find_mall'], x=8, y=10.5, optional=True, icon='minecraft:writable_book')
@@ -604,6 +614,7 @@ quest('meg_survey', 'Survey Complete', 'Ten for ten',
 
 
 HOW = {
+    **L11_HOW,
     'memo': 'Just tick the checkmark.',
     'shrine': 'Find an Abandoned Office Shrine in the Overworld (rare, natural biomes, away from villages). Its chest holds a sculk sensor - or mine one in a Deep Dark.',
     'sand': 'Any sand from a beach or desert.',

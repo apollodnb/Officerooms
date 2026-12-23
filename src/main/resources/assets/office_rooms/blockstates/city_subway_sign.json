@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,upper=false": {
+   "model": "office_rooms:block/city_subway_sign"
+  },
+  "facing=north,upper=true": {
+   "model": "office_rooms:block/city_subway_sign_top"
+  },
+  "facing=east,upper=false": {
+   "model": "office_rooms:block/city_subway_sign",
+   "y": 90
+  },
+  "facing=east,upper=true": {
+   "model": "office_rooms:block/city_subway_sign_top",
+   "y": 90
+  },
+  "facing=south,upper=false": {
+   "model": "office_rooms:block/city_subway_sign",
+   "y": 180
+  },
+  "facing=south,upper=true": {
+   "model": "office_rooms:block/city_subway_sign_top",
+   "y": 180
+  },
+  "facing=west,upper=false": {
+   "model": "office_rooms:block/city_subway_sign",
+   "y": 270
+  },
+  "facing=west,upper=true": {
+   "model": "office_rooms:block/city_subway_sign_top",
+   "y": 270
+  }
+ }
+}
