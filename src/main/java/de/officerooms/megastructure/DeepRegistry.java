@@ -32,5 +32,6 @@ public final class DeepRegistry {
         DeepBlocks.init();
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(FACELING.get(), Faceling.createAttributes().build()));
         DeepEndEvents.register();
+        MannequinEvents.register();                                           // 0.56.0
     }
 }

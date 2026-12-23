@@ -54,6 +54,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.FRIENDLY_WOLFSPIDER.get(), MobRenderers.FriendlyWolfspiderRenderer::new);
         event.registerEntityRenderer(ModEntities.HEADLESS_WARDEN.get(), ctx -> new GeoMobRenderer<>(ctx, "headless_warden", 0.9F, 1.0F, false, false));
         event.registerBlockEntityRenderer(de.officerooms.block.ModBlocks.HAZARD_MONITOR_BE.get(), HazardMonitorRenderer::new);
+        event.registerBlockEntityRenderer(de.officerooms.megastructure.GalleriaBlocks.CAROUSEL_ENTITY.get(), ctx -> new CarouselRenderer());
         event.registerBlockEntityRenderer(de.officerooms.outpost.OutpostBlocks.MONITOR_BE.get(), OutpostMonitorRenderer::new);
         event.registerEntityRenderer(ModEntities.PARTYGOER.get(), ctx -> new GeoMobRenderer<>(ctx, "partygoer", 0.5F, 1.0F, false, false));
         event.registerEntityRenderer(ModEntities.FLAYED.get(), ctx -> new GeoMobRenderer<>(ctx, "flayed", 0.7F, 1.0F, false, false));

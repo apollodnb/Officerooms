@@ -3,6 +3,29 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.56.0
+
+**The Dead Mall has been rebuilt.** The plan is the same: two concourses, three floors of shops, service corridors, four
+closed department stores, the red pin somewhere upstairs. What stands on it is new, and only in worlds made with 0.56.0
+or newer.
+
+- **Bridges and stairs:** nothing floats any more. The escalators climb inside panelled blocks to bridges across the
+  atriums, with an arcade of phones, photo booths and gumball machines underneath. Wide stone steps lead from the
+  fountain to a bridge over the carousel, and two more bridges cross the food court.
+- **The look:** polished floors in cream, terracotta and teal, neon bands along the galleries (some of them still work),
+  coloured storefronts with awnings, palms, a glass vault, and a big clock that stopped.
+- **Four department stores over three floors**, each around its own light well with its own escalators: a furniture store
+  with furnished living rooms, bedrooms and kitchens, a fashion house with a runway, a store full of lamps, televisions
+  and a Christmas that was never taken down, and one with an indoor garden, toys and a top floor that is not for sale.
+  You still have to find the staff doors to get in.
+- **Shop window dummies.** There are a lot of them. They never leave their places.
+- **The carousel** turns when nobody is near it.
+- **The guard room:** use the console and look through nine cameras. What you see there is really there.
+- **65 new blocks**, drawn for the mall. Refurbished Furniture is used in the showrooms when it is installed.
+- Aranea Membri still lives above the ceilings.
+
+---
+
 ## 0.55.0
 
 **The Abandoned Cinema is a picture palace now.** Same lobby in the middle, same three floors, same lost and found, but

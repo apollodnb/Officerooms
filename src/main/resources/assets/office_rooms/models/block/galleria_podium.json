@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "office_rooms:block/galleria_podium_top",
+  "bottom": "office_rooms:block/mall_ceiling",
+  "side": "office_rooms:block/galleria_podium_side"
+ }
+}

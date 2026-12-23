@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "office_rooms:block/galleria_pet_cage"
+  },
+  "facing=east": {
+   "model": "office_rooms:block/galleria_pet_cage",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "office_rooms:block/galleria_pet_cage",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "office_rooms:block/galleria_pet_cage",
+   "y": 270
+  }
+ }
+}

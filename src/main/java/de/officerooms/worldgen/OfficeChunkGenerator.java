@@ -488,6 +488,12 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
                 chunk.fillBiomesFromNoise((qx, qy, qz, smp) -> cs.inBand((qy << 2) + 2) ? cine : src.getNoiseBiome(qx, qy, qz, smp), randomState.sampler());
                 return chunk;
             }
+            de.officerooms.megastructure.Mall.Site ms = ps == null ? p.mall.site(p.regionOf(chunk.getPos().getMinBlockX()), p.regionOf(chunk.getPos().getMinBlockZ())) : null;
+            var mallB = de.officerooms.megastructure.DeepEndEvents.mallBiome;
+            if (ms != null && ms.isGrand && mallB != null) {                      // 0.56.0
+                chunk.fillBiomesFromNoise((qx, qy, qz, smp) -> ms.inBand((qy << 2) + 2) ? mallB : src.getNoiseBiome(qx, qy, qz, smp), randomState.sampler());
+                return chunk;
+            }
             if (ps == null) {
                 chunk.fillBiomesFromNoise(src, randomState.sampler());
                 return chunk;
@@ -993,6 +999,28 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
         int rz = p.regionOf(bz);
         de.officerooms.megastructure.Mall.Site site = p.mall.site(rx, rz);
         if (site == null) {
+            return;
+        }
+        if (site.isGrand) {                                                    // 0.56.0
+            de.officerooms.megastructure.GrandMall g = site.grand();
+            BlockState air = Blocks.AIR.defaultBlockState();
+            int ox = rx * p.regionBlocks, oz = rz * p.regionBlocks;
+            for (int dx = 0; dx < 16; dx++) {
+                for (int dz = 0; dz < 16; dz++) {
+                    int lx = bx + dx - ox;
+                    int lz = bz + dz - oz;
+                    if (lx == 0 || lz == 0) {
+                        continue;
+                    }
+                    int side = site.ringSide(lx, lz);
+                    for (int off = 0; off < de.officerooms.megastructure.Mall.H; off++) {
+                        int y = site.yBase + off;
+                        int o = off % de.officerooms.megastructure.Mall.FH;
+                        boolean door = side >= 0 && o >= 1 && o <= 3 && wallDoor(sampler, p, side, ox, oz, bx + dx, y, bz + dz);
+                        sections[chunk.getSectionIndex(y)].setBlockState(dx, y & 15, dz, door ? air : de.officerooms.megastructure.GalleriaBlocks.state(g.at(lx, off, lz)), false);
+                    }
+                }
+            }
             return;
         }
         BlockState[] ps = mallStates;

@@ -44,7 +44,8 @@ public final class OfficeRooms {
         de.officerooms.megastructure.DeepRegistry.init(modEventBus);      // 0.51.0
         de.officerooms.item.ArtifactRecipes.register(modEventBus);
         de.officerooms.megastructure.GrandBlocks.init();
-        de.officerooms.megastructure.CinePalaceBlocks.init();                  // 0.54.0
+        de.officerooms.megastructure.CinePalaceBlocks.init();
+        de.officerooms.megastructure.GalleriaBlocks.init();                // 0.56.0                  // 0.54.0
         de.officerooms.city.CityBlocks.init();                            // 0.52.0
         de.officerooms.city.CityEvents.register();
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {

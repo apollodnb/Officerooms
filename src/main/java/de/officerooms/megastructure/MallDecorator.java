@@ -66,6 +66,9 @@ public final class MallDecorator {
         }
         int baseX = s.rx * pl.regionBlocks;
         int baseZ = s.rz * pl.regionBlocks;
+        if (s.isGrand) {                                                       // 0.56.0
+            GalleriaBlocks.decorate(pl, s.grand(), level, chunk, baseX, baseZ, s.yBase);
+        }
         int cx = chunk.getPos().x;
         int cz = chunk.getPos().z;
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
@@ -161,7 +164,29 @@ public final class MallDecorator {
             this.s = s;
         }
 
-        void put(int lx, int y, int lz, BlockState st) {
+        /** 0.56.0: own blocks instead of vanilla ones in the rebuilt mall. */
+        BlockState own(BlockState st) {
+            if (!s.isGrand || st == null) {
+                return st;
+            }
+            Direction d = st.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ? st.getValue(BlockStateProperties.HORIZONTAL_FACING) : N;
+            if (st.is(Blocks.BARREL)) {
+                return named("parcel_stack", N, null);
+            }
+            if (st.is(Blocks.CAULDRON)) {
+                return named("home_counter", N, "part=1");
+            }
+            if (st.is(Blocks.IRON_BARS)) {
+                return named("galleria_pet_cage", N, null);
+            }
+            if (st.is(Blocks.DARK_OAK_STAIRS)) {
+                return named("office_chair_black", d.getOpposite(), null);
+            }
+            return st;
+        }
+
+        void put(int lx, int y, int lz, BlockState st0) {
+            BlockState st = own(st0);
             if (lx > 2 && lz > 2 && lx < 158 && lz < 158) {
                 ops.add(new Op(lx, y, lz, st, null, null, null, null, null));
             }
@@ -176,18 +201,29 @@ public final class MallDecorator {
         }
 
         void loot(int lx, int y, int lz, Direction f, String table) {
+            if (s.isGrand) {
+                ops.add(new Op(lx, y, lz, named("galleria_stock_box", f, null), table, null, null, null, null));
+                return;
+            }
             ops.add(new Op(lx, y, lz, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, f), table, null, null, null, null));
         }
 
         void rf(int lx, int y, int lz, String id, Direction front, BlockState fallback) {
-            ops.add(new Op(lx, y, lz, fallback, null, id, null, front, null));
+            ops.add(new Op(lx, y, lz, own(fallback), null, id, null, front, null));
         }
 
         void oc(int lx, int y, int lz, String id, Direction front, BlockState fallback) {
-            ops.add(new Op(lx, y, lz, fallback, null, null, id, front, null));
+            ops.add(new Op(lx, y, lz, own(fallback), null, null, id, front, null));
         }
 
         void mannequin(int lx, int y, int lz, Direction faces, int color) {
+            if (s.isGrand) {
+                int o = rng.nextInt(8);
+                ops.add(new Op(lx, y, lz, named("galleria_mannequin", faces, "outfit=" + o + ",upper=false"), null, null, null, null, null));
+                ops.add(new Op(lx, y + 1, lz, named("galleria_mannequin", faces, "outfit=" + o + ",upper=true"), null, null, null, null, null));
+                s.grand().shopDummies.add(new int[]{lx, y - s.yBase, lz});
+                return;
+            }
             ops.add(new Op(lx, y, lz, null, null, null, null, null, new Mannequin(faces.toYRot(), color, rng.nextDouble() < 0.5)));
         }
 
@@ -293,12 +329,21 @@ public final class MallDecorator {
                 for (int idx = 0; idx < 3; idx++) {
                     unit(p, new U(p, f, q, NS, idx));
                 }
-                department(p, f, q);
+                if (!s.isGrand) {
+                    department(p, f, q);
+                }
                 service(p, f, q);
             }
-            concourseDecor(p, f);
+            if (s.isGrand) {
+                grandConcourse(p, f);
+            } else {
+                concourseDecor(p, f);
+            }
         }
         foodCourt(p);
+        if (s.isGrand) {
+            return p.ops;
+        }
         entrance(p);
         daylight(p);
         return p.ops;
@@ -383,6 +428,11 @@ public final class MallDecorator {
             case BOOKS -> {
                 for (int d = 2; d <= 12; d++) {
                     for (int o = 0; o <= 2; o++) {
+                        if (p.s.isGrand) {
+                            u.put(d, 1, o, named("meg_bookshelf", al, null));
+                            u.put(d, wd, o, named("meg_bookshelf", al.getOpposite(), null));
+                            continue;
+                        }
                         BlockState shelf = p.rng.nextDouble() < 0.35
                                 ? Blocks.CHISELED_BOOKSHELF.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, al)
                                 : Blocks.BOOKSHELF.defaultBlockState();
@@ -447,7 +497,13 @@ public final class MallDecorator {
             case LEASE -> u.decor(1, fl, 1, MallBlocks.SIGN_LEASE, u.fr);
             case FOOD -> food(u);
             case MANAGEMENT -> management(u);
-            case SECURITY -> security(u);
+            case SECURITY -> {
+                if (!p.s.isGrand) {                              // 0.56.0: the guard room is part of the plan
+                    security(u);
+                } else {
+                    u.loot(15, 2, "mall_security");
+                }
+            }
             default -> {
             }
         }
@@ -699,6 +755,85 @@ public final class MallDecorator {
             if (f > 0 && freeFloor(lx, lz, f)) {
                 p.mannequin(lx, y, lz, lz == 70 ? S : N, -1);
             }
+        }
+    }
+
+    static BlockState named(String id, Direction d, String props) {
+        return de.officerooms.city.CityBlocks.named(id, d, props);
+    }
+
+    /** 0.56.0: loose things on the floors of the rebuilt mall. Only where the plan leaves air above a floor. */
+    static void grandConcourse(P p, int f) {
+        GrandMall g = p.s.grand();
+        int o = f * FH + 1;
+        int y = p.s.yBase + o;
+        for (int k = 6; k < 157; k += 12) {
+            for (int side : new int[]{67, 93}) {
+                if (air(g, k, o + 9, side)) {
+                    p.decor(k, y + 9, side, MallBlocks.SPEAKER, N);
+                }
+                if ((k < C0 || k > C1) && air(g, side, o + 9, k)) {
+                    p.decor(side, y + 9, k, MallBlocks.SPEAKER, E);
+                }
+            }
+        }
+        if (f == 0) {
+            for (int cx : new int[]{20, 50, 110, 140}) {
+                for (int dx = -1; dx <= 1; dx++) {
+                    ground(p, g, cx + dx, o, 78, MallBlocks.BENCH, N);
+                    ground(p, g, cx + dx, o, 82, MallBlocks.BENCH, S);
+                }
+                ground(p, g, cx - 3, o, 80, CinemaBlocks.TRASH, E);
+            }
+            for (int kx : new int[]{44, 115}) {
+                for (int dx = 0; dx < 2; dx++) {
+                    ground(p, g, kx + dx, o, 80, MallBlocks.KIOSK, N);
+                    ground(p, g, kx + dx, o, 81, MallBlocks.KIOSK, S);
+                }
+                p.loot(kx, y, 79, N, "mall_kiosk");
+            }
+            for (int[] c : new int[][]{{58, 74, 0}, {102, 86, 1}, {68, 104, 0}, {92, 146, 0}}) {
+                p.decor(c[0], y, c[1], MallBlocks.DIRECTORY, c[2] == 0 ? S : N);
+                p.decor(c[0], y + 1, c[1], MallBlocks.DIRECTORY_TOP, c[2] == 0 ? S : N);
+            }
+        } else {
+            for (int[] c : new int[][]{{8, 66, 0}, {152, 94, 1}}) {
+                p.decor(c[0], y, c[1], MallBlocks.DIRECTORY, c[2] == 0 ? S : N);
+                p.decor(c[0], y + 1, c[1], MallBlocks.DIRECTORY_TOP, c[2] == 0 ? S : N);
+            }
+            for (int k = 14; k < 150; k += 12) {
+                ground(p, g, k, o, 69, k % 24 == 2 ? MallBlocks.PLANT : MallBlocks.BENCH, S);
+                ground(p, g, k, o, 91, k % 24 == 2 ? MallBlocks.PLANT : MallBlocks.BENCH, N);
+                if (k < 60 || k > 100) {
+                    ground(p, g, 69, o, k, MallBlocks.BENCH, E);
+                    ground(p, g, 91, o, k, k % 24 == 2 ? MallBlocks.PLANT : MallBlocks.BENCH, Wd);
+                }
+            }
+        }
+        for (int k = 0; k < 18; k++) {
+            int lx = 4 + p.rng.nextInt(152);
+            int lz = p.rng.nextDouble() < 0.5 ? C0 + 2 + p.rng.nextInt(29) : 4 + p.rng.nextInt(152);
+            if (concourse(lx, lz) && !(f == 0 && lx >= C0 && lx <= C1 && lz < 60)) {
+                ground(p, g, lx, o, lz, k % 3 == 0 ? MallBlocks.CART : k % 3 == 1 ? MallBlocks.WET_FLOOR : CinemaBlocks.TRASH, DIRS[p.rng.nextInt(4)]);
+            }
+        }
+        for (int k = 0; k < 5 && f > 0; k++) {                                // somebody stands at the railing
+            int lx = 12 + p.rng.nextInt(136);
+            int lz = p.rng.nextDouble() < 0.5 ? 70 : 90;
+            if (air(g, lx, o, lz) && !air(g, lx, o - 1, lz)) {
+                p.mannequin(lx, y, lz, lz == 70 ? S : N, -1);
+            }
+        }
+    }
+
+    private static boolean air(GrandMall g, int lx, int off, int lz) {
+        GrandMall.P q = GrandMall.part(g.at(lx, off, lz));
+        return q == GrandMall.P.AIR || q == GrandMall.P.GLOW;
+    }
+
+    private static void ground(P p, GrandMall g, int lx, int off, int lz, RegistryObject<Block> b, Direction d) {
+        if (air(g, lx, off, lz) && !air(g, lx, off - 1, lz)) {
+            p.decor(lx, p.s.yBase + off, lz, b, d);
         }
     }
 

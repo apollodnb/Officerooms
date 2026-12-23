@@ -2,7 +2,7 @@
 
 *An endless office full of empty halls, strange megastructures and things that move when you're not looking. You feel alone. Unfortunately, you're not.*
 
-**NEW in 0.55.0: the picture palace.** The Abandoned Cinema has been rebuilt: a great hall over three floors with balcony, boxes, curtain and chandelier, about twenty halls of every size, projection corridors with a window into each of them, and a wing from 1931. **0.54.0:** the Abandoned Hotel is a nine-storey grand hotel. (New worlds only.)
+**NEW in 0.56.0: the mall has been rebuilt.** Bridges and escalators that belong to the building, neon and palms, four department stores over three floors, a carousel that turns when nobody is near, a guard room with working cameras, and a great many shop window dummies. **0.55.0:** the Cinema is a picture palace. **0.54.0:** the Hotel is a nine-storey grand hotel. (New worlds only.)
 
 *0.52.0: Level 11, the Endless City.* Follow the road signs out of the Neighbourhood into a dimension of its own: a city without an end, at eternal noon under a white sky, with sealed facades, open houses, faceless passers-by who leave you alone as long as you leave them alone, and a tower whose upper floors belong somewhere else. (New worlds only.)
 
@@ -42,7 +42,7 @@
 ## What is in there
 
 - **An endless office**: open-plan offices, meeting rooms, lecture halls with raked seating, labs, lobbies, server halls, archives and break rooms. Each department has its own carpet and wallpaper. You'll find broken ceilings, windows between rooms, elevators, atria up to 300 blocks tall, and hidden rooms in the walls.
-- **Megastructures**: the Poolrooms (domes, round pillars, light shafts and a dark sea), the Neighbourhood, the Maze, the Abandoned Hotel (a nine-storey grand hotel), the Industrial Complex, Level Fun, the Cinema (a picture palace with about twenty halls), the Dead Mall and Lights Out, a dark underground cavern where you must freeze when the loudspeakers say STOP. Plus the SS Fun =), a foggy sea of endless cruise ships.
+- **Megastructures**: the Poolrooms (domes, round pillars, light shafts and a dark sea), the Neighbourhood, the Maze, the Abandoned Hotel (a nine-storey grand hotel), the Industrial Complex, Level Fun, the Cinema (a picture palace with about twenty halls), the Dead Mall (three floors, four department stores, a carousel) and Lights Out, a dark underground cavern where you must freeze when the loudspeakers say STOP. Plus the SS Fun =), a foggy sea of endless cruise ships.
 - **Creatures**: Hounds, Smilers, Gaunts, Wolfspiders, the Flayed, Partygoers, the Colony, Deathmoths, the Mascot, Aranea Membri and the Skinstealer, which waves at you like a friendly player until it gets close.
 - **Events**: blackouts, hazard zones, elevator rides to random floors.
 - **Gear**: the Wayfinder (points to the nearest megastructure), Glitched Ingots for gear above Netherite, keycards, Almond Water, bandages, the Totem of Mercy, the Temporal Watch and the Noclip Sword.
