@@ -52,6 +52,13 @@ public final class OfficeRoomsSkyEffects extends DimensionSpecialEffects {
         f = f + (1F - f) * lift;
         float a = PoolLight.amount;
         colors.mul(f * dim);
+        float g = PoolLight.hotel;
+        if (g > 0F) {                                                    // 0.54.0: weak yellow light that still lets you see the wood
+            // a curve of its own: the usual one is almost black at half the reach of a lamp
+            float l = pixelX == 0 ? 0.09F : 0.13F + 0.87F * (float) Math.pow(pixelX / 15F, 0.6);
+            l *= (0.97F + 0.03F * Math.min(1.5F, blockLightRedFlicker)) * dim;
+            colors.lerp(new org.joml.Vector3f(l, l * 0.86F, l * 0.62F), g);
+        }
         // 0.52.0: standing in a zone without lamps, unlit places are really dark; from a lit hall they are only dimmer
         float t = Math.min(1F, pixelX / 5F);
         float lo = 0.08F + 0.52F * PoolLight.haze;

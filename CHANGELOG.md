@@ -3,6 +3,33 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.54.0
+
+**The Abandoned Hotel is a real grand hotel now.** Same place, same key, same vault in the cellar, but everything
+between the front desk and the roof has been built again. The new building only exists in worlds made with 0.54.0 or
+newer.
+
+- **The lobby:** a hall over three levels with two wooden galleries all around, columns, a huge chandelier, a black
+  and white floor, and a red carpet that leads to the reception with its wall of keys and a grandfather clock. Two
+  wide staircases go up on both sides of it.
+- **The dining room:** three chandeliers, round tables, white cloths, red chairs. Nobody has been seated.
+- **Nine storeys of corridors:** long, narrow, and never quite level. They bend, climb half a floor, pass above each
+  other and end in seating niches with gloomy paintings. Panelled staircases turn corners and come out somewhere else.
+- **One colour per wing:** green, red and ochre wallpaper. Every door has a brass number, and brass signs show the way
+  to the lobby, the dining room, the stairs and the rooms. Most of them are right.
+- **Rooms:** double and twin rooms with pale green bathrooms, lounges, salons, libraries, telephone rooms, linen rooms.
+- **The cellar** is a boiler house now. The vault is still down there.
+- **Weak yellow light** of its own: warm around the lamps, dark where there are none.
+- **66 new blocks**, drawn for the hotel. Refurbished Furniture is used in the bathrooms when it is installed.
+- **More company:** about six creatures around you instead of four: Hounds, Smilers, Deathmoths, and now and then a
+  Skinstealer.
+
+**Aranea Membri** comes when she should, in the Cinema and the Dead Mall, in old worlds too: three to four minutes
+after you enter, and again three to four minutes after you have lost her. In the mall she was stuck under the high
+ceilings before and never came down. Listen for the scratching.
+
+---
+
 ## 0.53.0
 
 **Level 11, part two.** The subway, the canals, the special places and the anomalies of the Endless City. They only

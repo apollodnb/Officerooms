@@ -102,12 +102,25 @@ public final class Hotel {
         /** 0.36.0: floor layouts of the lobby (1) and the guest floors (2…), new worlds only. */
         final HotelLayout[] floors;
 
-        Site(int rx, int rz, int s0, int yBase, long seed, int vx, int vz, int vaultLevel, boolean modern) {
+        /** 0.54.0: a grand hotel (content version 12); see {@link GrandHotel}. */
+        public final boolean isGrand;
+        private GrandHotel grand;
+
+        /** The voxels of the grand hotel, built when first needed. */
+        public synchronized GrandHotel grand() {
+            if (grand == null && isGrand) {
+                grand = new GrandHotel(seed, rx, rz, vx, vz);
+            }
+            return grand;
+        }
+
+        Site(int rx, int rz, int s0, int yBase, long seed, int vx, int vz, int vaultLevel, boolean modern, boolean isGrand) {
             this.modern = modern;
-            this.storeys = modern ? STOREYS : LEGACY_STOREYS;
+            this.isGrand = isGrand;
+            this.storeys = isGrand ? GrandHotel.STOREYS : modern ? STOREYS : LEGACY_STOREYS;
             this.h = storeys * 6;
             this.floors = new HotelLayout[storeys];
-            if (modern) {
+            if (modern && !isGrand) {
                 java.util.List<int[]> below = java.util.List.of();
                 for (int lv = 1; lv < storeys; lv++) {
                     floors[lv] = new HotelLayout(seed, rx, rz, lv, below, lv == 1, lv == storeys - 1);
@@ -925,7 +938,7 @@ public final class Hotel {
     }
 
     private Site build(int rx, int rz) {
-        int[] range = Megastructures.storeyRange(p, p.cfg.modern() ? STOREYS : LEGACY_STOREYS);
+        int[] range = Megastructures.storeyRange(p, p.cfg.v12() ? GrandHotel.STOREYS : p.cfg.modern() ? STOREYS : LEGACY_STOREYS);
         if (range[1] <= range[0]) {
             return null;
         }
@@ -935,7 +948,7 @@ public final class Hotel {
         int vx = corner % 2 == 0 ? 12 : W - 12 - VS;
         int vz = corner / 2 == 0 ? 12 : W - 12 - VS;
         int level = rng.nextInt(2) == 0 ? 2 : 3;
-        return new Site(rx, rz, s0, p.floorY(s0), p.seed, vx, vz, level, p.cfg.modern());
+        return new Site(rx, rz, s0, p.floorY(s0), p.seed, vx, vz, level, p.cfg.modern(), p.cfg.v12());
     }
 
     public boolean overlaps(int rx, int rz, Room r) {

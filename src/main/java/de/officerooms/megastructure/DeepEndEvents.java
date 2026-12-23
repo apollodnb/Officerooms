@@ -44,6 +44,9 @@ public final class DeepEndEvents {
     /** 0.52.0: the zones of the Poolrooms without lamps (dark sea, enfilade, the corner of the well): no cream haze. */
     public static final ResourceKey<Biome> POOL_DARK_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "poolrooms_dark"));
     public static volatile Holder<Biome> poolDarkBiome;
+    /** 0.54.0: the grand hotel: warm, weak light. */
+    public static final ResourceKey<Biome> HOTEL_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "grand_hotel"));
+    public static volatile Holder<Biome> hotelBiome;
 
     public static final DeferredHolder<SoundEvent, SoundEvent> FACELING = reg("deep.faceling");
     public static final DeferredHolder<SoundEvent, SoundEvent> AMBIENT = reg("deep.ambient");
@@ -65,11 +68,13 @@ public final class DeepEndEvents {
             biome = reg.getHolder(BIOME).orElse(null);
             poolBiome = reg.getHolder(POOL_BIOME).orElse(null);
             poolDarkBiome = reg.getHolder(POOL_DARK_BIOME).orElse(null);
+            hotelBiome = reg.getHolder(HOTEL_BIOME).orElse(null);
         });
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
             biome = null;
             poolBiome = null;
             poolDarkBiome = null;
+            hotelBiome = null;
         });
         NeoForge.EVENT_BUS.addListener(DeepEndEvents::onPlayerTick);
     }

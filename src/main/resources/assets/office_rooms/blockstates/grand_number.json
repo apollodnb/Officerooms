@@ -1,0 +1,1170 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_number_plate"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "hundreds": "0"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_0_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "hundreds": "1"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_1_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "hundreds": "2"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_2_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "hundreds": "3"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_3_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "hundreds": "4"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_4_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "hundreds": "5"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_5_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "hundreds": "6"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_6_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "hundreds": "7"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_7_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "hundreds": "8"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_8_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tens": "0"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_0_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tens": "1"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_1_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tens": "2"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_2_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tens": "3"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_3_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tens": "4"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_4_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tens": "5"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_5_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tens": "6"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_6_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tens": "7"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_7_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tens": "8"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_8_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tens": "9"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_9_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "ones": "0"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_0_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "ones": "1"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_1_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "ones": "2"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_2_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "ones": "3"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_3_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "ones": "4"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_4_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "ones": "5"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_5_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "ones": "6"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_6_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "ones": "7"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_7_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "ones": "8"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_8_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "ones": "9"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_9_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_number_plate",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "hundreds": "0"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_0_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "hundreds": "1"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_1_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "hundreds": "2"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_2_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "hundreds": "3"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_3_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "hundreds": "4"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_4_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "hundreds": "5"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_5_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "hundreds": "6"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_6_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "hundreds": "7"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_7_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "hundreds": "8"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_8_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tens": "0"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_0_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tens": "1"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_1_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tens": "2"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_2_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tens": "3"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_3_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tens": "4"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_4_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tens": "5"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_5_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tens": "6"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_6_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tens": "7"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_7_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tens": "8"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_8_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tens": "9"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_9_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "ones": "0"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_0_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "ones": "1"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_1_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "ones": "2"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_2_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "ones": "3"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_3_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "ones": "4"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_4_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "ones": "5"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_5_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "ones": "6"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_6_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "ones": "7"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_7_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "ones": "8"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_8_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "ones": "9"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_9_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_number_plate",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "hundreds": "0"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_0_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "hundreds": "1"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_1_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "hundreds": "2"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_2_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "hundreds": "3"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_3_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "hundreds": "4"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_4_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "hundreds": "5"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_5_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "hundreds": "6"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_6_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "hundreds": "7"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_7_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "hundreds": "8"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_8_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tens": "0"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_0_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tens": "1"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_1_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tens": "2"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_2_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tens": "3"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_3_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tens": "4"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_4_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tens": "5"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_5_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tens": "6"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_6_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tens": "7"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_7_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tens": "8"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_8_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tens": "9"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_9_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "ones": "0"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_0_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "ones": "1"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_1_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "ones": "2"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_2_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "ones": "3"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_3_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "ones": "4"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_4_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "ones": "5"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_5_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "ones": "6"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_6_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "ones": "7"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_7_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "ones": "8"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_8_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "ones": "9"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_9_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_number_plate",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "hundreds": "0"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_0_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "hundreds": "1"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_1_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "hundreds": "2"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_2_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "hundreds": "3"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_3_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "hundreds": "4"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_4_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "hundreds": "5"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_5_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "hundreds": "6"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_6_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "hundreds": "7"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_7_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "hundreds": "8"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_8_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tens": "0"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_0_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tens": "1"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_1_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tens": "2"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_2_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tens": "3"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_3_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tens": "4"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_4_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tens": "5"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_5_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tens": "6"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_6_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tens": "7"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_7_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tens": "8"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_8_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tens": "9"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_9_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "ones": "0"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_0_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "ones": "1"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_1_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "ones": "2"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_2_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "ones": "3"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_3_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "ones": "4"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_4_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "ones": "5"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_5_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "ones": "6"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_6_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "ones": "7"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_7_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "ones": "8"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_8_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "ones": "9"
+   },
+   "apply": {
+    "model": "office_rooms:block/grand_digit_9_2",
+    "y": 270
+   }
+  }
+ ]
+}

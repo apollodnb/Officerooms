@@ -70,6 +70,11 @@ public record GenSettings(
         return contentVersion >= 8;
     }
 
+    /** 0.54.0: content version 12: the hotel as an old grand hotel over nine storeys. */
+    public boolean v12() {
+        return contentVersion >= 12;
+    }
+
     /** 0.52.0: content version 10: arrow signs and the road to Level 11 in the Neighbourhood. */
     public boolean v10() {
         return contentVersion >= 10;

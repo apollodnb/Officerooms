@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.level.LevelEvent;
  */
 public final class ContentVersion {
 
-    public static final int CURRENT = 11;             // 0.53.0: subway, canals and the special places of Level 11
+    public static final int CURRENT = 12;             // 0.54.0: the grand hotel
     static final int LEGACY = 2;
     private static volatile int cap = Integer.MAX_VALUE;
 

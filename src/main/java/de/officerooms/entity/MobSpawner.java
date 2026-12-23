@@ -437,6 +437,10 @@ public final class MobSpawner {
         if (site == null) {
             return;
         }
+        if (site.isGrand) {
+            grandHotel(level, p, site, player);
+            return;
+        }
         int lv = site.level(player.getBlockY());
         int y = site.yBase + lv * 6 + 1;
         AABB box = player.getBoundingBox().inflate(48, 4, 48);
@@ -449,37 +453,147 @@ public final class MobSpawner {
         spawnInBand(level, p, site.rx, site.rz, y, player, type, 20, 44, null);
     }
 
-    /** 0.32.0: the Abandoned Cinema: Aranea Membri nests in its ceilings (0.41.1: at most one per cinema floor). */
+    // --- 0.54.0: Aranea Membri in cinemas and malls -------------------------------------------------------------------
+
+    /** Player -> {game time of the next visit, game time he was last seen in there}. */
+    private static final Map<java.util.UUID, long[]> VISITS = new java.util.HashMap<>();
+    private static final int VISIT_MIN = 20 * 180;
+    private static final int VISIT_SPREAD = 20 * 60;
+
     private static void cinema(ServerLevel level, OfficePlanner p, ServerPlayer player) {
-        de.officerooms.megastructure.Cinema.Site site = p.cinema.at(player.getBlockX(), player.getBlockY(), player.getBlockZ());
-        if (site == null || level.random.nextDouble() >= OfficeRoomsConfig.ARANEA_CINEMA_CHANCE.get()) {
-            return;
-        }
-        int baseX = site.rx * p.regionBlocks;
-        int baseZ = site.rz * p.regionBlocks;
-        // 0.37.1: on the cinema floor of the player (three floors since 0.37.0); 0.41.1: one per floor instead of one per cinema
-        int fl = Math.max(0, Math.min(de.officerooms.megastructure.Cinema.FLOORS - 1, (player.getBlockY() - site.yBase) / de.officerooms.megastructure.Cinema.FH));
-        int fy = site.yBase + fl * de.officerooms.megastructure.Cinema.FH;
-        AABB band = new AABB(baseX, fy, baseZ, baseX + p.regionBlocks, fy + de.officerooms.megastructure.Cinema.FH, baseZ + p.regionBlocks);
-        if (level.getEntities(ModEntities.ARANEA.get(), band.inflate(8, 0, 8), e -> e.isAlive()).size() < 2) {     // 0.44.0: two per floor, closer
-            spawnInBand(level, p, site.rx, site.rz, site.yBase + fl * de.officerooms.megastructure.Cinema.FH + 1, player, ModEntities.ARANEA.get(), 14, 40, null);
+        de.officerooms.megastructure.Cinema.Site s = p.cinema.at(player.getBlockX(), player.getBlockY(), player.getBlockZ());
+        if (s != null && OfficeRoomsConfig.ARANEA_CINEMA_CHANCE.get() > 0) {
+            visit(level, player, s.rx * p.regionBlocks, s.rz * p.regionBlocks, p.regionBlocks, s.yBase, de.officerooms.megastructure.Cinema.FLOORS, de.officerooms.megastructure.Cinema.FH);
         }
     }
 
-    /** 0.43.0: the Dead Mall: Aranea Membri nests in its ceilings, at most one per mall floor. */
     private static void mall(ServerLevel level, OfficePlanner p, ServerPlayer player) {
-        de.officerooms.megastructure.Mall.Site site = p.mall.at(player.getBlockX(), player.getBlockY(), player.getBlockZ());
-        if (site == null || level.random.nextDouble() >= OfficeRoomsConfig.ARANEA_MALL_CHANCE.get()) {
+        de.officerooms.megastructure.Mall.Site s = p.mall.at(player.getBlockX(), player.getBlockY(), player.getBlockZ());
+        if (s != null && OfficeRoomsConfig.ARANEA_MALL_CHANCE.get() > 0) {
+            visit(level, player, s.rx * p.regionBlocks, s.rz * p.regionBlocks, p.regionBlocks, s.yBase, de.officerooms.megastructure.Mall.FLOORS, de.officerooms.megastructure.Mall.FH);
+        }
+    }
+
+    /**
+     * She comes three to four minutes after somebody has entered, and again three to four minutes after he has got rid of
+     * her. Half a minute earlier something scratches above the ceiling. A lurking one of the building is used first.
+     */
+    private static void visit(ServerLevel level, ServerPlayer player, int baseX, int baseZ, int size, int yBase, int floors, int fh) {
+        if (player.isCreative()) {
             return;
         }
+        long now = level.getGameTime();
+        long[] v = VISITS.get(player.getUUID());
+        if (v == null || now - v[1] > 20 * 120 || now < v[1]) {                 // just came in (short trips outside do not count)
+            v = new long[]{now + VISIT_MIN + level.random.nextInt(VISIT_SPREAD), now};
+            VISITS.put(player.getUUID(), v);
+        }
+        v[1] = now;
+        AABB band = new AABB(baseX, yBase, baseZ, baseX + size, yBase + floors * fh, baseZ + size).inflate(8, 2, 8);
+        List<AraneaMembri> all = level.getEntities(ModEntities.ARANEA.get(), band, e -> e.isAlive());
+        AraneaMembri idle = null;
+        for (AraneaMembri a : all) {
+            if (a.lurking()) {
+                idle = a;
+            } else if (a.distanceToSqr(player) < 72 * 72) {
+                v[0] = now + VISIT_MIN + level.random.nextInt(VISIT_SPREAD);    // still here: the clock starts when she is gone
+                return;
+            }
+        }
+        if (now < v[0]) {
+            if (now > v[0] - 600 && level.random.nextInt(2) == 0) {
+                level.playSound(null, player.getX() + level.random.nextInt(9) - 4, player.getY() + 6, player.getZ() + level.random.nextInt(9) - 4,
+                        de.officerooms.core.ModSounds.ARANEA_SCRATCH.get(), net.minecraft.sounds.SoundSource.HOSTILE, 1.2F, 0.8F + level.random.nextFloat() * 0.3F);
+            }
+            return;
+        }
+        int fl = Math.max(0, Math.min(floors - 1, (player.getBlockY() - yBase) / fh));
+        EntityType<AraneaMembri> type = ModEntities.ARANEA.get();
+        net.minecraft.world.phys.Vec3 look = player.getViewVector(1F);
+        for (int attempt = 0; attempt < 60; attempt++) {
+            double a = level.random.nextDouble() * Math.PI * 2;
+            double d = 7 + level.random.nextDouble() * 13;
+            double dx = Math.cos(a), dz = Math.sin(a);
+            int x = (int) Math.floor(player.getX() + dx * d);
+            int z = (int) Math.floor(player.getZ() + dz * d);
+            if (x < baseX + 3 || z < baseZ + 3 || x > baseX + size - 4 || z > baseZ + size - 4 || attempt < 40 && dx * look.x + dz * look.z > 0.3) {
+                continue;
+            }
+            // the floor nearest to the player's feet at this place (stairs and stadium seating are never level)
+            BlockPos foot = null;
+            for (int dy = 0; dy <= 6 && foot == null; dy++) {
+                for (int sign = 1; sign >= -1 && foot == null; sign -= 2) {
+                    BlockPos q = new BlockPos(x, player.getBlockY() + dy * sign, z);
+                    if (q.getY() > yBase + fl * fh && level.getBlockState(q.below()).isSolid() && level.noCollision(type.getSpawnAABB(x + 0.5, q.getY(), z + 0.5))) {
+                        foot = q;
+                    }
+                }
+            }
+            if (foot == null || !level.isPositionEntityTicking(foot)) {
+                continue;
+            }
+            int up = 0;
+            while (up < 7 && level.noCollision(type.getSpawnAABB(x + 0.5, foot.getY() + up + 1, z + 0.5))) {
+                up++;
+            }
+            AraneaMembri m = idle != null ? idle : type.create(level);
+            if (m == null) {
+                return;
+            }
+            m.moveTo(x + 0.5, foot.getY() + up, z + 0.5, level.random.nextFloat() * 360F, 0F);
+            if (idle == null) {
+                m.finalizeSpawn(level, level.getCurrentDifficultyAt(foot), MobSpawnType.EVENT, null);
+                level.addFreshEntity(m);
+            }
+            m.ambush(level, player);
+            v[0] = now + VISIT_MIN + level.random.nextInt(VISIT_SPREAD);
+            return;
+        }
+    }
+
+    /** 0.54.0: the grand hotel: about six creatures near a player, on the corridors of his level and the ones next to it. */
+    private static void grandHotel(ServerLevel level, OfficePlanner p, de.officerooms.megastructure.Hotel.Site site, ServerPlayer player) {
+        AABB box = player.getBoundingBox().inflate(48, 9, 48);
+        List<Mob> near = level.getEntitiesOfClass(Mob.class, box, e -> e.isAlive() && !e.isPersistenceRequired()
+                && (e instanceof Hound || e instanceof Smiler || e instanceof Deathmoth || e instanceof Skinstealer));
+        if (near.size() >= 6 || level.random.nextDouble() >= 0.55) {
+            return;
+        }
+        double u = level.random.nextDouble();
+        boolean skin = near.stream().anyMatch(e -> e instanceof Skinstealer);
+        long moths = near.stream().filter(e -> e instanceof Deathmoth).count();
+        if (u > 0.78 && u < 0.92 && moths < 3) {
+            DeathmothDirector.trySpawn(level, player, 12, 34);
+            return;
+        }
+        EntityType<? extends Mob> type = u >= 0.92 && !skin ? ModEntities.SKINSTEALER.get() : u < 0.55 ? ModEntities.HOUND.get() : u < 0.78 ? ModEntities.SMILER.get() : ModEntities.HOUND.get();
+        de.officerooms.megastructure.GrandHotel g = site.grand();
         int baseX = site.rx * p.regionBlocks;
         int baseZ = site.rz * p.regionBlocks;
-        int fh = de.officerooms.megastructure.Mall.FH;
-        int fl = Math.max(0, Math.min(de.officerooms.megastructure.Mall.FLOORS - 1, (player.getBlockY() - site.yBase) / fh));
-        int fy = site.yBase + fl * fh;
-        AABB band = new AABB(baseX, fy, baseZ, baseX + p.regionBlocks, fy + fh, baseZ + p.regionBlocks);
-        if (level.getEntities(ModEntities.ARANEA.get(), band.inflate(8, 0, 8), e -> e.isAlive()).size() < 2) {     // 0.44.0: two per floor, closer
-            spawnInBand(level, p, site.rx, site.rz, fy + 1, player, ModEntities.ARANEA.get(), 14, 40, null);
+        int lv = site.level(player.getBlockY());
+        for (int attempt = 0; attempt < 60; attempt++) {
+            double a = level.random.nextDouble() * Math.PI * 2;
+            double d = 18 + level.random.nextDouble() * 26;
+            int x = (int) Math.floor(player.getX() + Math.cos(a) * d);
+            int z = (int) Math.floor(player.getZ() + Math.sin(a) * d);
+            int l = lv + (level.random.nextInt(3) == 0 ? level.random.nextInt(3) - 1 : 0);
+            int off = g.walk(x - baseX, z - baseZ, l);
+            if (off < 0) {
+                continue;
+            }
+            BlockPos pos = new BlockPos(x, site.yBase + off, z);
+            if (!level.isPositionEntityTicking(pos) || !level.getBlockState(pos.below()).isSolid() || !level.noCollision(type.getSpawnAABB(x + 0.5, pos.getY(), z + 0.5))) {
+                continue;
+            }
+            Mob mob = type.create(level);
+            if (mob == null) {
+                return;
+            }
+            mob.moveTo(x + 0.5, pos.getY(), z + 0.5, level.random.nextFloat() * 360F, 0F);
+            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null);
+            level.addFreshEntity(mob);
+            de.officerooms.world.Liminal.herald(level, mob);
+            return;
         }
     }
 

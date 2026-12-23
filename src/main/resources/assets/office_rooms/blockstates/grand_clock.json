@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,upper=false": {
+   "model": "office_rooms:block/grand_clock"
+  },
+  "facing=north,upper=true": {
+   "model": "office_rooms:block/grand_clock_top"
+  },
+  "facing=east,upper=false": {
+   "model": "office_rooms:block/grand_clock",
+   "y": 90
+  },
+  "facing=east,upper=true": {
+   "model": "office_rooms:block/grand_clock_top",
+   "y": 90
+  },
+  "facing=south,upper=false": {
+   "model": "office_rooms:block/grand_clock",
+   "y": 180
+  },
+  "facing=south,upper=true": {
+   "model": "office_rooms:block/grand_clock_top",
+   "y": 180
+  },
+  "facing=west,upper=false": {
+   "model": "office_rooms:block/grand_clock",
+   "y": 270
+  },
+  "facing=west,upper=true": {
+   "model": "office_rooms:block/grand_clock_top",
+   "y": 270
+  }
+ }
+}
