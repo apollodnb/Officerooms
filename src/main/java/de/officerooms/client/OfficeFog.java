@@ -49,9 +49,10 @@ public final class OfficeFog {
         float g = 0.19F + (0.85F - 0.19F) * a + (0.08F - 0.19F) * d;
         float b = 0.16F + (0.76F - 0.16F) * a + (0.07F - 0.16F) * d;
         float h = PoolLight.hotel;                                      // 0.54.0: brown dusk at the end of the corridors
-        r += (0.085F - r) * h;
-        g += (0.058F - g) * h;
-        b += (0.034F - b) * h;
+        float wh = PoolLight.white;
+        r += (0.085F - 0.015F * wh - r) * h;
+        g += (0.058F + 0.016F * wh - g) * h;
+        b += (0.034F + 0.044F * wh - b) * h;
         e.setRed(r * dim);
         e.setGreen(g * dim);
         e.setBlue(b * dim);

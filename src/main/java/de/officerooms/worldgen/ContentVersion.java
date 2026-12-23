@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.level.LevelEvent;
  */
 public final class ContentVersion {
 
-    public static final int CURRENT = 13;             // 0.55.0: the picture palace
+    public static final int CURRENT = 14;             // 0.56.0: the rebuilt mall
     static final int LEGACY = 2;
     private static volatile int cap = Integer.MAX_VALUE;
 

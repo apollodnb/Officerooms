@@ -50,6 +50,9 @@ public final class DeepEndEvents {
     /** 0.55.0: the picture palace, with the same kind of light. */
     public static final ResourceKey<Biome> CINEMA_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "grand_cinema"));
     public static volatile Holder<Biome> cinemaBiome;
+    /** 0.56.0: the mall: the same curve, but whiter. */
+    public static final ResourceKey<Biome> MALL_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "dead_mall"));
+    public static volatile Holder<Biome> mallBiome;
 
     public static final DeferredHolder<SoundEvent, SoundEvent> FACELING = reg("deep.faceling");
     public static final DeferredHolder<SoundEvent, SoundEvent> AMBIENT = reg("deep.ambient");
@@ -73,6 +76,7 @@ public final class DeepEndEvents {
             poolDarkBiome = reg.getHolder(POOL_DARK_BIOME).orElse(null);
             hotelBiome = reg.getHolder(HOTEL_BIOME).orElse(null);
             cinemaBiome = reg.getHolder(CINEMA_BIOME).orElse(null);
+            mallBiome = reg.getHolder(MALL_BIOME).orElse(null);
         });
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
             biome = null;
@@ -80,6 +84,7 @@ public final class DeepEndEvents {
             poolDarkBiome = null;
             hotelBiome = null;
             cinemaBiome = null;
+            mallBiome = null;
         });
         NeoForge.EVENT_BUS.addListener(DeepEndEvents::onPlayerTick);
     }

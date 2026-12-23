@@ -75,6 +75,11 @@ public record GenSettings(
         return contentVersion >= 12;
     }
 
+    /** 0.56.0: the mall with bridges, department stores over three floors and a carousel. */
+    public boolean v14() {
+        return contentVersion >= 14;
+    }
+
     /** 0.55.0: the cinema as a picture palace. */
     public boolean v13() {
         return contentVersion >= 13;

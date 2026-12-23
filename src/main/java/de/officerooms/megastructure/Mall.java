@@ -131,8 +131,24 @@ public final class Mall {
         public final int s0;
         public final int yBase;
         final long seed;
+        /** 0.56.0: built by {@link GrandMall}. */
+        public final boolean isGrand;
+        private GrandMall grand;
+
+        /** The plan of the rebuilt mall (made once, when the first chunk needs it), or null in older worlds. */
+        public synchronized GrandMall grand() {
+            if (grand == null && isGrand) {
+                grand = new GrandMall(this);
+            }
+            return grand;
+        }
 
         Site(int rx, int rz, int s0, int yBase, long seed) {
+            this(rx, rz, s0, yBase, seed, false);
+        }
+
+        Site(int rx, int rz, int s0, int yBase, long seed, boolean isGrand) {
+            this.isGrand = isGrand;
             this.rx = rx;
             this.rz = rz;
             this.s0 = s0;
@@ -479,7 +495,7 @@ public final class Mall {
         }
         Hashing.Rng rng = new Hashing.Rng(Hashing.hash(p.seed, rx, rz, 0xA100, 0));
         int s0 = rng.range(range[0], range[1]);
-        return new Site(rx, rz, s0, p.floorY(s0), p.seed);
+        return new Site(rx, rz, s0, p.floorY(s0), p.seed, p.cfg.v14());
     }
 
     public boolean overlaps(int rx, int rz, Room r) {

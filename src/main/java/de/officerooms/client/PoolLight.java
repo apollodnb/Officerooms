@@ -20,11 +20,18 @@ public final class PoolLight {
     public static volatile float deep;
     /** 0.54.0: 1 = in the grand hotel: lamps reach further and are yellower, places without lamps stay dark. */
     public static volatile float hotel;
+    /** 0.56.0: 0 = lamp yellow (hotel, cinema), 1 = the cold tubes of the mall. */
+    public static volatile float white;
 
     private PoolLight() {
     }
 
     public static void init() {
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderHandEvent e) -> {
+            if (CameraScreen.active()) {                                      // 0.56.0: a camera has no hands
+                e.setCanceled(true);
+            }
+        });
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.NORMAL, false, ClientTickEvent.Post.class, e -> {
             Minecraft mc = Minecraft.getInstance();
             boolean bright = mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.POOL_BIOME);
@@ -40,6 +47,11 @@ public final class PoolLight {
             }
             boolean g = mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.HOTEL_BIOME)
                     || mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.CINEMA_BIOME);
+            boolean ml = mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.MALL_BIOME);
+            g |= ml;
+            if (g) {
+                white += ((ml ? 1F : 0F) - white) * 0.06F;
+            }
             hotel += ((g ? 1F : 0F) - hotel) * 0.06F;
             if (Math.abs((g ? 1F : 0F) - hotel) < 0.002F) {
                 hotel = g ? 1F : 0F;
