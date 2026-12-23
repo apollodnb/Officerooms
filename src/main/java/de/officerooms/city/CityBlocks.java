@@ -39,6 +39,11 @@ public final class CityBlocks {
     public static void init() {
     }
 
+    /** Sets a property by name (for blocks of other mods). */
+    public static BlockState with(BlockState s, String prop, String value) {
+        return Canvas.with(s, prop, value);
+    }
+
     private static RegistryObject<Block> reg(String name, Supplier<Block> b) {
         RegistryObject<Block> r = ModBlocks.BLOCKS.register(name, b);
         ModBlocks.DECOR_ITEMS.add(ModBlocks.ITEMS.register(name, () -> new BlockItem(r.get(), new Item.Properties())));
@@ -177,7 +182,7 @@ public final class CityBlocks {
     public static final RegistryObject<Block> CABINET = reg("city_filing_cabinet", () -> new Storage(soft(MapColor.METAL, SoundType.METAL).noOcclusion()));
     public static final RegistryObject<Block> SAFE = reg("city_safe", () -> new Storage(hard(MapColor.METAL, SoundType.METAL).noOcclusion()));
     public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<StorageEntity>> STORAGE_ENTITY = ModBlocks.BLOCK_ENTITIES.register("city_storage",
-            () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(StorageEntity::new, CABINET.get(), SAFE.get()).build(null));
+            () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(StorageEntity::new, CABINET.get(), SAFE.get(), de.officerooms.megastructure.GrandBlocks.TRUNK.get()).build(null));
     // interiors
     public static final RegistryObject<Block> INNER_WALL = reg("city_inner_wall", () -> new Block(soft(MapColor.SNOW, SoundType.STONE)));
     public static final RegistryObject<Block> INNER_WALL_GREEN = reg("city_inner_wall_green", () -> new Block(soft(MapColor.COLOR_LIGHT_GREEN, SoundType.STONE)));

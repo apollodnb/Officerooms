@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "b": "office_rooms:block/grand_m_brass",
+  "c": "office_rooms:block/grand_m_crystal",
+  "f": "office_rooms:block/grand_m_flame",
+  "k": "office_rooms:block/grand_m_candle",
+  "particle": "office_rooms:block/grand_m_brass"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    6,
+    0
+   ],
+   "to": [
+    9,
+    8,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b"
+    },
+    "south": {
+     "texture": "#b"
+    },
+    "east": {
+     "texture": "#b"
+    },
+    "west": {
+     "texture": "#b"
+    },
+    "up": {
+     "texture": "#b"
+    },
+    "down": {
+     "texture": "#b"
+    }
+   }
+  },
+  {
+   "from": [
+    7.5,
+    2,
+    6
+   ],
+   "to": [
+    8.5,
+    6,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c"
+    },
+    "south": {
+     "texture": "#c"
+    },
+    "east": {
+     "texture": "#c"
+    },
+    "west": {
+     "texture": "#c"
+    },
+    "up": {
+     "texture": "#c"
+    },
+    "down": {
+     "texture": "#c"
+    }
+   },
+   "shade": false
+  }
+ ],
+ "render_type": "minecraft:translucent"
+}

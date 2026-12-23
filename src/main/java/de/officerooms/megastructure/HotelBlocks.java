@@ -221,7 +221,9 @@ public final class HotelBlocks {
     }
 
     public static void decorate(OfficePlanner p, Hotel.Site s, WorldGenLevel level, ChunkAccess chunk, int baseX, int baseZ) {
-        if (s.modern) {
+        if (s.isGrand) {                                                       // 0.54.0
+            GrandBlocks.decorate(p, s.grand(), level, chunk, baseX, baseZ, s.yBase);
+        } else if (s.modern) {
             labyrinth(p, s, level, chunk, baseX, baseZ);
             MegaFurniture.swap(level, chunk, baseX, baseZ, s.yBase, s.h, (lx, off, lz) -> MegaFurniture.hotel(s, lx, off, lz));
         }
@@ -257,6 +259,13 @@ public final class HotelBlocks {
                 }
             }
         }
+        if (!s.isGrand) {
+            reception(p, s, level, chunk, baseX, baseZ);
+        }
+        vault(p, s, level, chunk, baseX, baseZ);
+    }
+
+    private static void reception(OfficePlanner p, Hotel.Site s, WorldGenLevel level, ChunkAccess chunk, int baseX, int baseZ) {
         // lobby: reception bell, sign and the reception chest
         int ly = s.yBase + 7;
         int rc = Hotel.reception();
@@ -272,6 +281,9 @@ public final class HotelBlocks {
         if (MegaDecorator.chunkHas(chunk, baseX + 72, baseZ + 75)) {
             MegaDecorator.sign(level, new BlockPos(baseX + 72, ly + 2, baseZ + 75), Direction.NORTH, "", "RECEPTION", "Please ring", "the bell");
         }
+    }
+
+    private static void vault(OfficePlanner p, Hotel.Site s, WorldGenLevel level, ChunkAccess chunk, int baseX, int baseZ) {
         // basement vault
         int vy = s.yBase + 1;
         int vx = baseX + s.vx;
@@ -289,7 +301,13 @@ public final class HotelBlocks {
         }
         for (int[] c : new int[][]{{2, 1}, {6, 1}}) {
             if (MegaDecorator.chunkHas(chunk, vx + c[0], vz + c[1])) {
-                MegaDecorator.lootChest(p, level, new BlockPos(vx + c[0], vy, vz + c[1]), Direction.SOUTH, c[0] == 2 ? "hotel_vault_artifact" : "hotel_vault");
+                BlockPos cp = new BlockPos(vx + c[0], vy, vz + c[1]);
+                String table = c[0] == 2 ? "hotel_vault_artifact" : "hotel_vault";
+                if (s.isGrand) {
+                    GrandBlocks.storage(p, level, cp, de.officerooms.city.CityBlocks.SAFE.get().defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH), table);
+                } else {
+                    MegaDecorator.lootChest(p, level, cp, Direction.SOUTH, table);
+                }
             }
         }
         for (int k = 3; k <= 5; k++) {

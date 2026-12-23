@@ -18,6 +18,8 @@ public final class PoolLight {
     public static volatile float haze;
     /** 0 = elsewhere, 1 = in the Deep End (darker, greener, closer haze). */
     public static volatile float deep;
+    /** 0.54.0: 1 = in the grand hotel: lamps reach further and are yellower, places without lamps stay dark. */
+    public static volatile float hotel;
 
     private PoolLight() {
     }
@@ -38,6 +40,11 @@ public final class PoolLight {
             amount += (target - amount) * 0.06F;
             if (Math.abs(target - amount) < 0.002F) {
                 amount = target;
+            }
+            boolean g = mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.HOTEL_BIOME);
+            hotel += ((g ? 1F : 0F) - hotel) * 0.06F;
+            if (Math.abs((g ? 1F : 0F) - hotel) < 0.002F) {
+                hotel = g ? 1F : 0F;
             }
             boolean d = mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.BIOME);
             deep += ((d ? 1F : 0F) - deep) * 0.06F;

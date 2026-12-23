@@ -1,0 +1,141 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "b": "office_rooms:block/grand_m_brass",
+  "c": "office_rooms:block/grand_m_crystal",
+  "f": "office_rooms:block/grand_m_flame",
+  "k": "office_rooms:block/grand_m_candle",
+  "particle": "office_rooms:block/grand_m_brass"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    0,
+    6.2
+   ],
+   "to": [
+    9,
+    3,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b"
+    },
+    "south": {
+     "texture": "#b"
+    },
+    "east": {
+     "texture": "#b"
+    },
+    "west": {
+     "texture": "#b"
+    },
+    "up": {
+     "texture": "#b"
+    },
+    "down": {
+     "texture": "#b"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    8,
+    6.2
+   ],
+   "to": [
+    9,
+    11,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b"
+    },
+    "south": {
+     "texture": "#b"
+    },
+    "east": {
+     "texture": "#b"
+    },
+    "west": {
+     "texture": "#b"
+    },
+    "up": {
+     "texture": "#b"
+    },
+    "down": {
+     "texture": "#b"
+    }
+   }
+  },
+  {
+   "from": [
+    6.2,
+    4,
+    7
+   ],
+   "to": [
+    9.8,
+    7,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b"
+    },
+    "south": {
+     "texture": "#b"
+    },
+    "east": {
+     "texture": "#b"
+    },
+    "west": {
+     "texture": "#b"
+    },
+    "up": {
+     "texture": "#b"
+    },
+    "down": {
+     "texture": "#b"
+    }
+   }
+  },
+  {
+   "from": [
+    6.2,
+    12,
+    7
+   ],
+   "to": [
+    9.8,
+    15,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b"
+    },
+    "south": {
+     "texture": "#b"
+    },
+    "east": {
+     "texture": "#b"
+    },
+    "west": {
+     "texture": "#b"
+    },
+    "up": {
+     "texture": "#b"
+    },
+    "down": {
+     "texture": "#b"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:translucent"
+}

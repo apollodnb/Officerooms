@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "front": "office_rooms:block/grand_boiler_gauge",
+  "side": "office_rooms:block/grand_boiler_cap",
+  "top": "office_rooms:block/grand_boiler_cap"
+ }
+}

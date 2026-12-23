@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "bottom": "office_rooms:block/grand_panel",
+  "top": "office_rooms:block/grand_parquet",
+  "side": "office_rooms:block/grand_m_wood"
+ }
+}

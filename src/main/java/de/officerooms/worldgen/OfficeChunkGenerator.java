@@ -476,6 +476,12 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
             OfficePlanner p = sampler(randomState, chunk).planner();
             de.officerooms.megastructure.Poolrooms.Site ps = p.pools.site(p.regionOf(chunk.getPos().getMinBlockX()), p.regionOf(chunk.getPos().getMinBlockZ()));
             BiomeSource src = getBiomeSource();
+            de.officerooms.megastructure.Hotel.Site hs = ps == null ? p.hotel.site(p.regionOf(chunk.getPos().getMinBlockX()), p.regionOf(chunk.getPos().getMinBlockZ())) : null;
+            var hotel = de.officerooms.megastructure.DeepEndEvents.hotelBiome;
+            if (hs != null && hs.isGrand && hotel != null) {                     // 0.54.0
+                chunk.fillBiomesFromNoise((qx, qy, qz, smp) -> (qy << 2) + 2 >= hs.yBase && (qy << 2) + 2 < hs.yBase + hs.h ? hotel : src.getNoiseBiome(qx, qy, qz, smp), randomState.sampler());
+                return chunk;
+            }
             if (ps == null) {
                 chunk.fillBiomesFromNoise(src, randomState.sampler());
                 return chunk;
@@ -777,6 +783,26 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
         BlockState[] ps = hotelStates();
         int baseX = rx * p.regionBlocks;
         int baseZ = rz * p.regionBlocks;
+        if (site.isGrand) {                                                    // 0.54.0
+            de.officerooms.megastructure.GrandHotel g = site.grand();
+            BlockState air = Blocks.AIR.defaultBlockState();
+            for (int dx = 0; dx < 16; dx++) {
+                for (int dz = 0; dz < 16; dz++) {
+                    int lx = bx + dx - baseX;
+                    int lz = bz + dz - baseZ;
+                    if (lx == 0 || lz == 0) {
+                        continue;
+                    }
+                    int side = site.ringSide(lx, lz);
+                    for (int off = 0; off < site.h; off++) {
+                        int y = site.yBase + off;
+                        boolean door = side >= 0 && off >= 7 && off <= 9 && wallDoor(sampler, p, side, baseX, baseZ, bx + dx, y, bz + dz);
+                        sections[chunk.getSectionIndex(y)].setBlockState(dx, y & 15, dz, door ? air : de.officerooms.megastructure.GrandBlocks.state(g.at(lx, off, lz)), false);
+                    }
+                }
+            }
+            return;
+        }
         for (int dx = 0; dx < 16; dx++) {
             for (int dz = 0; dz < 16; dz++) {
                 int lx = bx + dx - baseX;

@@ -8,7 +8,7 @@ class HotelMapDump {
 
     @Test
     void dump() throws Exception {
-        Hotel.Site s = new Hotel.Site(1, 1, 10, 0, 4711L, 12, 12, 2, true);
+        Hotel.Site s = new Hotel.Site(1, 1, 10, 0, 4711L, 12, 12, 2, true, false);
         try (PrintWriter w = new PrintWriter("build/hotel_map.txt")) {
             for (int lv = 1; lv <= 3; lv++) {
                 w.println("LEVEL " + lv);

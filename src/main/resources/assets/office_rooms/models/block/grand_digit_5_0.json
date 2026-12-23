@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "n": "office_rooms:block/grand_digit_5",
+  "particle": "office_rooms:block/grand_digit_5"
+ },
+ "elements": [
+  {
+   "from": [
+    9.8,
+    5,
+    15.05
+   ],
+   "to": [
+    13.0,
+    10,
+    15.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#n",
+     "uv": [
+      2,
+      1,
+      14,
+      15
+     ]
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

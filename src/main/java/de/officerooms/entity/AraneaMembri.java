@@ -210,6 +210,13 @@ public class AraneaMembri extends Monster implements software.bernie.geckolib.an
         }
     }
 
+    /** 0.54.0: comes down right where she is and goes for this player. */
+    void ambush(ServerLevel sl, Player victim) {
+        double x = getX(), y = getY(), z = getZ();
+        drop(sl, victim);
+        setPos(x, y, z);                                                       // the spot was chosen by the spawner
+    }
+
     private void drop(ServerLevel sl, Player victim) {
         BlockPos ceil = BlockPos.containing(getX(), getY() + getBbHeight() + 0.2, getZ());
         boolean grief = sl.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
@@ -287,7 +294,7 @@ public class AraneaMembri extends Monster implements software.bernie.geckolib.an
             if (seen == null || !seen.hasLineOfSight(this)) {
                 sl.playSound(null, getX(), getY() + 2, getZ(), ModSounds.ARANEA_SCRATCH.get(), SoundSource.HOSTILE, 1.0F, 0.7F);
                 setLurking(true);
-                dropCooldown = 600;
+                dropCooldown = 3600;                                           // 0.54.0: three minutes of quiet (was 30 s)
                 lostTicks = 0;
             }
         }
