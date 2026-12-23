@@ -16,8 +16,6 @@ import de.officerooms.furnish.Item;
 import de.officerooms.furnish.Placement;
 import de.officerooms.furnish.RoomFurnisher;
 import de.officerooms.room.connection.Openings;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -169,7 +167,7 @@ class OfficeAreasTest {
                 {"ship_captain_artifact", "captains_compass"}, {"cinema_box_office", "ticket_stub"}, {"cinema_lost_found", "ticket_stub"}, {"mall_dept_artifact", "you_are_here_pin"},
                 {"level_fun_gift_artifact", "party_smile_badge"}, {"neighbourhood_house_artifact", "faded_photograph"}};
         for (String[] q : want) {
-            JsonObject t = JsonParser.parseString(Files.readString(Path.of("src/main/resources/data/office_rooms/loot_tables/chests/" + q[0] + ".json"))).getAsJsonObject();
+            JsonObject t = JsonParser.parseString(new String(OfficeAreasTest.class.getResourceAsStream("/data/office_rooms/loot_tables/chests/" + q[0] + ".json").readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
             boolean sure = false;
             for (JsonElement e : t.getAsJsonArray("pools")) {
                 JsonObject pool = e.getAsJsonObject();

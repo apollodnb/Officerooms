@@ -2,9 +2,7 @@
 
 *An endless office full of empty halls, strange megastructures and things that move when you're not looking. You feel alone. Unfortunately, you're not.*
 
-**NEW in 0.56.0: the mall has been rebuilt.** Bridges and escalators that belong to the building, neon and palms, four department stores over three floors, a carousel that turns when nobody is near, a guard room with working cameras, and a great many shop window dummies. **0.55.0:** the Cinema is a picture palace. **0.54.0:** the Hotel is a nine-storey grand hotel. (New worlds only.)
-
-*0.57.0: the offices in more detail.* Sectors with one wall colour each, more offices of every size, glazed fronts with blinds, room signs, built-in cupboards, deep atriums, and a long list of fixes.
+**NEW in 0.57.0: the offices in more detail.** Sectors with one wall colour each, more offices of every size, glazed fronts with blinds, room signs, built-in cupboards, a few deep atriums, and a long list of fixes. **0.56.0: the mall has been rebuilt.** Bridges and escalators that belong to the building, neon and palms, four department stores over three floors, a carousel that turns when nobody is near, a guard room with working cameras, and a great many shop window dummies. **0.55.0:** the Cinema is a picture palace. **0.54.0:** the Hotel is a nine-storey grand hotel. (New worlds only.)
 
 *0.52.0: Level 11, the Endless City.* Follow the road signs out of the Neighbourhood into a dimension of its own: a city without an end, at eternal noon under a white sky, with sealed facades, open houses, faceless passers-by who leave you alone as long as you leave them alone, and a tower whose upper floors belong somewhere else. (New worlds only.)
 
