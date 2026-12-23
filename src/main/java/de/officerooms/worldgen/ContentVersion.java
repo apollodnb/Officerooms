@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.level.LevelEvent;
  */
 public final class ContentVersion {
 
-    public static final int CURRENT = 9;              // 0.51.0: the Deep End (Level 37.1)
+    public static final int CURRENT = 10;             // 0.52.0: the road to Level 11 in the Neighbourhood
     static final int LEGACY = 2;
     private static volatile int cap = Integer.MAX_VALUE;
 

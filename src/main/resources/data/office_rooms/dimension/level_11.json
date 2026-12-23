@@ -1,0 +1,10 @@
+{
+ "type": "office_rooms:level_11",
+ "generator": {
+  "type": "office_rooms:level_11",
+  "biome_source": {
+   "type": "minecraft:fixed",
+   "biome": "office_rooms:endless_city"
+  }
+ }
+}

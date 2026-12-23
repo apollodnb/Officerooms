@@ -3,6 +3,42 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.52.0
+
+**Level 11, "The Endless City".** A dimension of its own, built after the descriptions of the community: a city that
+never ends, where it is always noon under a white sky without a sun. The road to it only appears in worlds made with
+0.52.0 or newer.
+
+- **The way in:** green road signs with the number 11 stand along one of the paths in every Neighbourhood. Follow
+  them. The gravel turns into asphalt, and at the end the wall is a white haze.
+- **The city:** suburbs with gabled houses and hedges, brick blocks with fire escapes, water tanks and shops, office
+  towers that dissolve into the haze, parks with a fountain that still runs. Streets with curbs, crosswalks, plane
+  trees in iron grates, traffic lights that change for nobody, phone booths that sometimes answer, newspaper boxes,
+  steam from the manholes. More than 60 new blocks, drawn for this level.
+- **Doors:** about a third of the buildings are open, with stairs, flats, offices and shops inside, furnished with
+  MrCrayfish's Refurbished Furniture when it is installed and with this mod's own furniture when it is not. The rest
+  are dead facades with black mirrors for windows.
+- **The 11 Effect:** the Facelings on the sidewalks are passers-by here and the Hounds are just dogs. Attack one of
+  them and the whole block stops, looks at you, and comes. After a few minutes it is quiet again. This is only true
+  in Level 11: everywhere else both behave as before.
+- **The ways out:** the big buildings called HOTEL, CINEMA, MALL and OFFICES lead to the nearest hotel, cinema or
+  mall of the Office Rooms, or back to ordinary offices.
+- **The tallest tower:** the lift only knows floor 32. Above it lie eight floors that belong somewhere else. At the
+  top, behind a level 3 security door, the management safe holds the twelfth artifact, the **Stopped Wristwatch**.
+- Almond water machines on the sidewalks: free, a few cans per half day.
+- The Wayfinder points to the road to Level 11, and inside the city to the tower and the ways out.
+- The M.E.G. base gets a twelfth vitrine and Level 11 on its survey board (existing bases too).
+- Quests: "The Endless City" and its artifact, "Checked Out", "Floor 40", "Everyone Stops". The key still needs ten
+  artifacts, whichever you find.
+
+**Fixes**
+
+- The unlit parts of the Poolrooms (the dark sea, the rows without lamps, the corner with the well) stay dark again:
+  the bright base light of 0.51.0 now only reaches where there are lamps. Biome and haze change only in newly
+  generated chunks.
+
+---
+
 ## 0.51.0
 
 **Level 37.1, "The Deep End"**, beneath the Poolrooms, and **the Poolrooms in a new light**. The Deep End only

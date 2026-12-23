@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_top",
+ "textures": {
+  "top": "office_rooms:block/city_curb",
+  "side": "office_rooms:block/city_sidewalk"
+ }
+}

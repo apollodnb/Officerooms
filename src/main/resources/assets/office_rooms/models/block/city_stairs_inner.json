@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "bottom": "office_rooms:block/city_concrete_grey",
+  "top": "office_rooms:block/city_stair_top",
+  "side": "office_rooms:block/city_concrete_grey"
+ }
+}

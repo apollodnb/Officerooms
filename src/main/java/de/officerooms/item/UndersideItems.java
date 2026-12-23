@@ -38,7 +38,8 @@ public final class UndersideItems {
     public static final String[] ARTIFACTS = {"chlorine_pearl", "faded_photograph", "thread_of_the_maze", "room_key_000", "humming_fuse", "party_smile_badge",
             "you_are_here_pin", "captains_compass",   // 0.43.0: Dead Mall, SS Fun =)
             "main_breaker_handle",                     // 0.45.0: Lights Out
-            "rusted_drain_plug"};                      // 0.51.0: the Deep End
+            "rusted_drain_plug",                       // 0.51.0: the Deep End
+            "stopped_wristwatch"};                     // 0.52.0: Level 11
     public static final List<DeferredHolder<Item, Item>> ARTIFACT_ITEMS = new ArrayList<>();
     public static final DeferredHolder<Item, Item> UNDERSIDE_KEY;
     /** 0.45.0: ten artifacts do not fit into one crafting grid: five of them make the blank, the blank and five more the key. */

@@ -29,6 +29,10 @@ class MarkerAnchorTest {
                         assertTrue(a == null || k == Megastructures.Kind.POOLROOMS, "Deep End marker outside the Poolrooms");
                         continue;                                           // 0.51.0: content version 9 only
                     }
+                    if (q == Megastructures.Kind.LEVEL_11) {
+                        assertEquals(null, a, "road to Level 11 before content version 10");
+                        continue;                                           // 0.52.0: content version 10 only
+                    }
                     if (q != k) {
                         assertEquals(null, a, q + " marker in a " + k + " region");
                     } else if (a != null) {
@@ -39,7 +43,7 @@ class MarkerAnchorTest {
             }
         }
         for (Megastructures.Kind q : Megastructures.Kind.values()) {
-            if (q != Megastructures.Kind.NONE && q != Megastructures.Kind.DEEP_END) {
+            if (q != Megastructures.Kind.NONE && q != Megastructures.Kind.DEEP_END && q != Megastructures.Kind.LEVEL_11) {
                 assertTrue(n.getOrDefault(q, 0) > 0, "no " + q + " marker in 41x41 regions: " + n);
             }
         }

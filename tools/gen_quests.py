@@ -316,7 +316,14 @@ mega = [('poolrooms', 'The Poolrooms', 'Warm water, white tiles, no exits',
          'broken tiles, channels that end blind, low tunnels with one block of air. After two minutes the stale air starts to poison you; '
          'a gas mask with a filter keeps it out. The way back up is a spiral staircase by the stairwell landing. Only in worlds made with 0.51.0 or newer.',
          'rusted_drain_plug', 'Rusted Drain Plug',
-         'In the filtration room, a concrete box standing in the water of the pool hall farthest from where you came in: behind a level 3 security door.')]
+         'In the filtration room, a concrete box standing in the water of the pool hall farthest from where you came in: behind a level 3 security door.'),
+        ('level_11', 'The Endless City', 'Level 11',
+         'In the Neighbourhood, green road signs with the number 11 point along one of the paths. The gravel turns into asphalt, and at its end the wall is a white haze. '
+         'Walk into it. Behind it lies a city that never ends, always at noon, under a sky without a sun. Two doors out of three are sealed. The people on the sidewalks have no faces '
+         'and leave you alone, and so do the dogs. Keep it that way. The big buildings called HOTEL, CINEMA, MALL and OFFICES lead back out. Only in worlds made with 0.52.0 or newer.',
+         'stopped_wristwatch', 'Stopped Wristwatch',
+         'At the top of the tallest tower in the city: one lift works, but only up to floor 32. Eight floors that do not belong there lie between you and the management safe, behind a level 3 security door. '
+         'In Level 11 the Wayfinder points to that tower.')]
 quest('mega_start', 'Beyond the Floor Plan', 'Megastructures',
       ['Between the endless offices lie whole structures that do not belong there.',
        'Each one keeps an artifact. The Underside Key needs ten different ones, whichever you find.'],
@@ -360,6 +367,15 @@ quest('deep_faceling', 'Somebody Behind You', 'They have no faces',
 quest('deep_rebreather', 'Rebreather', 'Breathe under water',
       ['The construction crew left rebreathers behind: in the filtration room and, rarely, in the crates on the ledges. Hold one in either hand under water.'],
       [item('rebreather')], [xp(150)], deps=['find_deep_end'], x=8, y=16.5, optional=True, icon='rebreather')
+quest('l11_exit', 'Checked Out', 'The way back',
+      ['The big buildings with their name over the entrance go somewhere else. HOTEL leads to a hotel, CINEMA to a cinema, MALL to a mall. OFFICES leads home, more or less.'],
+      [adv('level_11_exit')], [give('almond_water', 2), xp(200)], deps=['find_level_11'], x=6.5, y=18, optional=True, icon='city_sealed_door')
+quest('l11_top', 'Floor 40', 'The stairs change sides',
+      ['Take the lift in the lobby of the tallest tower and climb from floor 32 to floor 40. Every floor is somebody else\'s.'],
+      [adv('level_11_top')], [give('research_file'), xp(300)], deps=['find_level_11'], x=8, y=18, optional=True, icon='city_lift_panel')
+quest('l11_broken', 'Everyone Stops', 'Do not do this',
+      ['Hit one of the residents of the city and look up. The peace is gone for this block, for a few minutes. Then get out of the street.'],
+      [adv('level_11_broken')], [xp(150)], deps=['find_level_11'], x=9.5, y=18, optional=True, icon='city_traffic_light')
 quest('mall_memo', 'To All Tenants', 'Mall management',
       ['The mall office is on the first floor, next to the food court side. A memo lies on a lectern. Read it.'],
       [check()], [xp(80)], deps=['find_mall'], x=8, y=10.5, optional=True, icon='minecraft:writable_book')
@@ -399,7 +415,7 @@ quest('blank', 'Key Blank', 'Five of ten',
       ['Ten artifacts do not fit into one crafting grid. Combine any five different artifacts into a Key Blank.',
        'Which ones does not matter. There are more artifacts than you need.'],
       [item('key_blank')], [xp(250)], deps=['art_poolrooms', 'art_neighbourhood', 'art_maze', 'art_hotel', 'art_industrial', 'art_level_fun',
-                                            'art_cinema', 'art_mall', 'art_lights_out', 'art_ship', 'art_deep_end'], any_dep=True, x=-2, y=0, shape='diamond')
+                                            'art_cinema', 'art_mall', 'art_lights_out', 'art_ship', 'art_deep_end', 'art_level_11'], any_dep=True, x=-2, y=0, shape='diamond')
 quest('key', 'Underside Key', 'Ten artifacts, one key',
       ['Combine the Key Blank with five more different artifacts.',
        'Use the key on the bedrock beneath the lowest floor of the Office Rooms.'],
@@ -581,7 +597,7 @@ quest('meg_trade', 'Requisition, Executive', 'He never stays in one room',
       ['The quartermaster moves to another room of the base every day. He takes Old Coins for supplies and gear.'],
       [item('office_coin', 10, True)], [give('portable_battery', 2), xp(80)], deps=['meg_up'], x=5, y=6, icon='office_coin')
 quest('meg_survey', 'Survey Complete', 'Ten for ten',
-      ['The board in the conference room lists every megastructure. The ten vitrines beside it fill with each artifact anyone brings back.'],
+      ['The board in the conference room lists every megastructure. The vitrines beside it fill with each artifact anyone brings back.'],
       [adv('discover_poolrooms'), adv('discover_neighbourhood'), adv('discover_maze'), adv('discover_hotel'), adv('discover_industrial'),
        adv('discover_level_fun'), adv('discover_cinema'), adv('discover_mall'), adv('discover_lights_out'), adv('ship_boarded')],
       [give('research_file', 2), give('glitched_ingot'), xp(800)], deps=['meg_up'], x=7.5, y=3, shape='diamond', size=1.5, icon='meg_checklist')
@@ -658,6 +674,9 @@ HOW = {
     'key': 'Craft the Key Blank with five more different artifacts (shapeless, any five).',
     'blank': 'Craft from any five different artifacts (shapeless).',
     'deep_exit': 'Climb the spiral staircase of the Deep End up into the drained pool of the Poolrooms.',
+    'l11_exit': 'Walk into the dark entrance under a HOTEL, CINEMA, MALL or OFFICES sign in Level 11.',
+    'l11_top': 'Reach floor 40 of the tallest tower: lift in the lobby (button beside the right door), then the stairs in alternating corners.',
+    'l11_broken': 'Hit a Faceling or a Hound in Level 11.',
     'deep_faceling': 'Let a Faceling follow you (stay near one on a ledge for a while).',
     'deep_rebreather': 'Find a Rebreather: filtration room chest, or (rarely) the crates on the ledges of the Deep End.',
     'lo_survived': 'During a STOP, stand still inside the fence of Lights Out (not on the covered walkway) until GO.',

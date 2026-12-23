@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "kind=0": {
+   "model": "office_rooms:block/city_haze"
+  },
+  "kind=1": {
+   "model": "office_rooms:block/city_dark"
+  },
+  "kind=2": {
+   "model": "office_rooms:block/city_dark"
+  },
+  "kind=3": {
+   "model": "office_rooms:block/city_dark"
+  },
+  "kind=4": {
+   "model": "office_rooms:block/city_dark"
+  }
+ }
+}

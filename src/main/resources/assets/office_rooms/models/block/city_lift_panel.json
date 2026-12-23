@@ -1,0 +1,48 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "a": "office_rooms:block/city_m_alu",
+  "f": "office_rooms:block/city_lift_panel",
+  "particle": "office_rooms:block/city_m_alu"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    2,
+    14.5
+   ],
+   "to": [
+    12,
+    14,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#f",
+     "uv": [
+      4,
+      0,
+      12,
+      14
+     ]
+    },
+    "south": {
+     "texture": "#a"
+    },
+    "east": {
+     "texture": "#a"
+    },
+    "west": {
+     "texture": "#a"
+    },
+    "up": {
+     "texture": "#a"
+    },
+    "down": {
+     "texture": "#a"
+    }
+   }
+  }
+ ]
+}

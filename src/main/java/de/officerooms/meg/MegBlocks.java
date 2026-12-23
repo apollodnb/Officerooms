@@ -139,7 +139,7 @@ public final class MegBlocks {
     public static final IntegerProperty TILE = IntegerProperty.create("tile", 0, 11);
     public static final DeferredHolder<Block, Block> MAP_WALL = reg("meg_map_wall", () -> new Tiled(hard(MapColor.SAND, SoundType.WOOD).noOcclusion(),
             Block.box(0, 0, 15, 16, 16, 16)));
-    public static final IntegerProperty IDX = IntegerProperty.create("artifact", 0, 10);
+    public static final IntegerProperty IDX = IntegerProperty.create("artifact", 0, 11);
     public static final BooleanProperty FILLED = BooleanProperty.create("filled");
     public static final DeferredHolder<Block, Block> VITRINE = reg("meg_vitrine", () -> new Vitrine(hard(MapColor.SNOW, SoundType.GLASS).noOcclusion().lightLevel(s -> 5)));
     public static final DeferredHolder<Block, Block> CHECKLIST = reg("meg_checklist", () -> new Checklist(hard(MapColor.SNOW, SoundType.WOOD).noOcclusion()));
@@ -370,7 +370,7 @@ public final class MegBlocks {
         }
     }
 
-    /** A glass case for one of the ten artifacts: it lights up with a replica once the artifact has been found. */
+    /** A glass case for one of the artifacts: it lights up with a replica once the artifact has been found. */
     public static class Vitrine extends Shaped implements EntityBlock {
         public Vitrine(Properties p) {
             super(p, Shapes.or(Block.box(2, 0, 2, 14, 9, 14), Block.box(3, 9, 3, 13, 16, 13)));

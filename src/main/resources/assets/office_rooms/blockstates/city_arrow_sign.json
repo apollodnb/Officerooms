@@ -1,0 +1,49 @@
+{
+ "variants": {
+  "facing=north,ahead=false,right=false": {
+   "model": "office_rooms:block/city_arrow_sign"
+  },
+  "facing=north,ahead=false,right=true": {
+   "model": "office_rooms:block/city_arrow_sign_right"
+  },
+  "facing=north,ahead=true": {
+   "model": "office_rooms:block/city_arrow_sign_ahead"
+  },
+  "facing=east,ahead=false,right=false": {
+   "model": "office_rooms:block/city_arrow_sign",
+   "y": 90
+  },
+  "facing=east,ahead=false,right=true": {
+   "model": "office_rooms:block/city_arrow_sign_right",
+   "y": 90
+  },
+  "facing=east,ahead=true": {
+   "model": "office_rooms:block/city_arrow_sign_ahead",
+   "y": 90
+  },
+  "facing=south,ahead=false,right=false": {
+   "model": "office_rooms:block/city_arrow_sign",
+   "y": 180
+  },
+  "facing=south,ahead=false,right=true": {
+   "model": "office_rooms:block/city_arrow_sign_right",
+   "y": 180
+  },
+  "facing=south,ahead=true": {
+   "model": "office_rooms:block/city_arrow_sign_ahead",
+   "y": 180
+  },
+  "facing=west,ahead=false,right=false": {
+   "model": "office_rooms:block/city_arrow_sign",
+   "y": 270
+  },
+  "facing=west,ahead=false,right=true": {
+   "model": "office_rooms:block/city_arrow_sign_right",
+   "y": 270
+  },
+  "facing=west,ahead=true": {
+   "model": "office_rooms:block/city_arrow_sign_ahead",
+   "y": 270
+  }
+ }
+}

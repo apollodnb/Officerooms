@@ -64,7 +64,9 @@ public final class Neighbourhood {
         COUNTER_E, STOVE_E, SINK_E, WALL_CABINET_E, DINING_TABLE, CHAIR_E, CHAIR_W, CHAIR_N, FLOOR_LAMP_LO, FLOOR_LAMP_HI, FLOOR_LAMP_ON,
         PENDANT, BED_HEAD, BED_FOOT, NIGHTSTAND, WARDROBE_LO_E, WARDROBE_HI_E, WARDROBE_LO_W, WARDROBE_HI_W, DESK_S, TUB_0, TUB_1,
         TOILET_W, PICTURE_S0, PICTURE_S1, PICTURE_N2, PICTURE_N3, MAILBOX_POST, MAILBOX_BOX, PORCH_LAMP, PORCH_LAMP_ON, LAMP_POLE,
-        LAMP_HEAD, LAMP_HEAD_ON, BENCH_0, BENCH_1, PLANT
+        LAMP_HEAD, LAMP_HEAD_ON, BENCH_0, BENCH_1, PLANT,
+        // 0.52.0: the road to Level 11
+        CITY_GATE, ASPHALT, SIGN_EAST, SIGN_SOUTH, SIGN_NORTH
     }
 
     public enum Resident {
@@ -82,6 +84,8 @@ public final class Neighbourhood {
         public final boolean natural;
         public final int storeys;
         public final int h;
+        /** 0.52.0 (content version 10): arrow signs lead along the third path to a gap in the east wall: Level 11. */
+        public boolean city;
 
         Site(int rx, int rz, int s0, int yBase, long seed, boolean modern, boolean natural) {
             this.seed = seed;
@@ -125,6 +129,9 @@ public final class Neighbourhood {
             }
             if (off >= h - 1) {
                 return Part.CEILING;
+            }
+            if (city && lx >= W - 2 && Math.abs(lz - cityZ(W - 2)) <= 2) {
+                return lx == W - 2 && off >= 1 && off <= 4 ? Part.CITY_GATE : off == 0 ? Part.ASPHALT : Part.HALL_WALL;
             }
             if (ringSide(lx, lz) >= 0) {
                 return off >= 1 && off <= 3 && doorOpen ? Part.AIR : Part.HALL_WALL;
@@ -326,7 +333,33 @@ public final class Neighbourhood {
             return Part.AIR;
         }
 
+        /** Centre of the third path at lx (the one the signs follow). */
+        public int cityZ(int lx) {
+            return LOT_Z0 + 2 * LOT_D + 3 + (int) Math.round(1.4 * Math.sin(lx * 0.11 + 2 * 1.9 + (seed & 7)));
+        }
+
+        /** 0.52.0: signs, and asphalt that slowly takes over from the gravel towards the gate. */
+        private Part cityRoad(int lx, int off, int lz) {
+            int d = lz - cityZ(lx);
+            if (off == 0 && Math.abs(d) <= (lx > 140 ? 2 : 1) && cell(lx, lz, 11) < (lx - 84) / 60.0) {
+                return Part.ASPHALT;
+            }
+            if (off == 1 && d == 3 && lx % 18 == 9) {
+                return Part.SIGN_EAST;
+            }
+            if (off == 1 && lx == 150 && lz % 12 == 5 && lz > 14 && lz < W - 14 && Math.abs(d) > 8) {
+                return d < 0 ? Part.SIGN_SOUTH : Part.SIGN_NORTH;
+            }
+            return null;
+        }
+
         Part naturalPart(int lx, int off, int lz) {
+            if (city && off <= 1) {
+                Part cr = cityRoad(lx, off, lz);
+                if (cr != null) {
+                    return cr;
+                }
+            }
             int c = Math.floorDiv(lx - LOT_X0, LOT_W);
             int r = Math.floorDiv(lz - LOT_Z0, LOT_D);
             boolean inLot = c >= 0 && c < COLS && r >= 0 && r < ROWS;
@@ -849,7 +882,9 @@ public final class Neighbourhood {
         }
         Hashing.Rng rng = new Hashing.Rng(Hashing.hash(p.seed, rx, rz, 0x9102, 0));
         int s0 = rng.range(range[0], range[1]);
-        return new Site(rx, rz, s0, p.floorY(s0), p.seed, modern, p.cfg.v5());
+        Site made = new Site(rx, rz, s0, p.floorY(s0), p.seed, modern, p.cfg.v5());
+        made.city = made.natural && p.cfg.v10();
+        return made;
     }
 
     public boolean overlaps(int rx, int rz, Room r) {
