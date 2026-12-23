@@ -1,0 +1,20 @@
+{
+ "has_precipitation": false,
+ "temperature": 0.3,
+ "downfall": 0.0,
+ "effects": {
+  "fog_color": 857876,
+  "sky_color": 857876,
+  "water_color": 1985088,
+  "water_fog_color": 532507,
+  "ambient_sound": "office_rooms:deep.ambient",
+  "additions_sound": {
+   "sound": "office_rooms:deep.drip",
+   "tick_chance": 0.006
+  }
+ },
+ "spawners": {},
+ "spawn_costs": {},
+ "carvers": {},
+ "features": []
+}

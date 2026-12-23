@@ -30,10 +30,10 @@
 			title: "Key Blank"
 			subtitle: "Five of ten"
 			description: [
-				"Ten artifacts do not fit into one crafting grid. Combine the first five into a Key Blank:"
-				"Chlorine Pearl, Faded Photograph, Thread of the Maze, Room Key 000 and Humming Fuse."
+				"Ten artifacts do not fit into one crafting grid. Combine any five different artifacts into a Key Blank."
+				"Which ones does not matter. There are more artifacts than you need."
 				""
-				"&6How: &rCraft from five artifacts (shapeless): Chlorine Pearl, Faded Photograph, Thread of the Maze, Room Key 000, Humming Fuse."
+				"&6How: &rCraft from any five different artifacts (shapeless)."
 			]
 			dependencies: [
 				"43FBD36D565E1DCD"
@@ -41,8 +41,15 @@
 				"3473BD8B68DE5540"
 				"5CA0BE01043BA876"
 				"7AB764845197DCD8"
+				"1349953B7E098B8A"
+				"24A857F9CA89926D"
+				"3007E8D38DD237F7"
+				"7411DAF7AF6995AF"
+				"455C911D6710F7B8"
+				"4846030329E5071F"
 			]
 			shape: "diamond"
+			dependency_requirement: "one_completed"
 			tasks: [
 				{
 					id: "7E57F0D5339F058E"
@@ -65,18 +72,13 @@
 			title: "Underside Key"
 			subtitle: "Ten artifacts, one key"
 			description: [
-				"Combine the Key Blank with the other five: Party Smile Badge, Ticket Stub, You Are Here, Captain's Compass and Main Breaker Handle."
+				"Combine the Key Blank with five more different artifacts."
 				"Use the key on the bedrock beneath the lowest floor of the Office Rooms."
 				""
-				"&6How: &rCraft the Key Blank with the other five artifacts (shapeless): Party Smile Badge, Ticket Stub, You Are Here, Captain's Compass, Main Breaker Handle."
+				"&6How: &rCraft the Key Blank with five more different artifacts (shapeless, any five)."
 			]
 			dependencies: [
 				"4B7AB1C660014679"
-				"1349953B7E098B8A"
-				"24A857F9CA89926D"
-				"3007E8D38DD237F7"
-				"7411DAF7AF6995AF"
-				"455C911D6710F7B8"
 			]
 			shape: "hexagon"
 			size: 1.5d

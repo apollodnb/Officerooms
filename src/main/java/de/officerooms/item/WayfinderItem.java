@@ -33,9 +33,9 @@ public class WayfinderItem extends Item {
     public static final Megastructures.Kind[] KINDS = {
             Megastructures.Kind.POOLROOMS, Megastructures.Kind.NEIGHBOURHOOD, Megastructures.Kind.MAZE, Megastructures.Kind.HOTEL,
             Megastructures.Kind.INDUSTRIAL, Megastructures.Kind.LEVEL_FUN, Megastructures.Kind.CINEMA, Megastructures.Kind.MALL,
-            Megastructures.Kind.LIGHTS_OUT};
+            Megastructures.Kind.LIGHTS_OUT, Megastructures.Kind.DEEP_END};
     public static final String[] NAMES = {"Poolrooms", "Neighbourhood", "Maze", "Abandoned Hotel", "Industrial Complex", "Level Fun",
-            "Cinema", "Dead Mall", "Lights Out"};
+            "Cinema", "Dead Mall", "Lights Out", "The Deep End"};
     private static final int RADIUS = 32;                                       // regions (5120 blocks)
 
     public WayfinderItem(Properties p) {
@@ -105,7 +105,7 @@ public class WayfinderItem extends Item {
             }
             for (int dz = -r; dz <= r; dz++) {
                 for (int dx = -r; dx <= r; dx++) {
-                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r || Megastructures.kindOf(p, rx0 + dx, rz0 + dz) != kind) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r || Megastructures.kindOf(p, rx0 + dx, rz0 + dz) != (kind == Megastructures.Kind.DEEP_END ? Megastructures.Kind.POOLROOMS : kind)) {
                         continue;
                     }
                     int[] a = Megastructures.anchor(p, kind, rx0 + dx, rz0 + dz);

@@ -322,6 +322,30 @@ public final class Stories {
             }),
     };
 
+    /** 0.51.0: the Deep End: the crew that was building the new pool wing, and what came after. */
+    public static final Book[] DEEP = {
+            new Book("deep_1", "Site Diary, Wing C", "Foreman R. Dane", new String[]{
+                    "Wing C, week 1. The new pools go under the old ones. Same layout, the client says. Same tiles. We had to order the tiles from three suppliers. None of them match.",
+                    "Week 3. The water came in before we sealed the walls. Nobody opened a valve. It just rose overnight and stopped at the same mark in every room.",
+                    "Week 4. We are finishing it from rafts now. The men want to know who keeps turning the wall lights on. They are not wired to anything.",
+            }),
+            new Book("deep_2", "Notice to All Crews", "Site Office", new String[]{
+                    "NOTICE\n\nDo not work alone in the channels.\nDo not follow anyone you cannot identify.\nIf a colleague does not answer, do not go after them.",
+                    "The people on the ledges are not ours. They do not wear passes. They do not have faces. They will not hurt you.\n\nDo not let them walk behind you.",
+                    "The stairwell by the pump hall goes back up. Count the turns. If you lose count, keep climbing.",
+            }),
+            new Book("deep_3", "Wet Notebook", "a diver", new String[]{
+                    "The air is the problem. After a couple of minutes it gets into your throat. Wear the mask. Change the filter.",
+                    "I swam the low tunnels. One block of air under the ceiling, sometimes less. Go slow. Keep your face up.",
+                    "One of them followed me for half the pool. When I turned around it stopped. When I swam on it came on. It just wanted to be near someone, I think.",
+            }),
+            new Book("deep_4", "Filtration Log", "Night shift", new String[]{
+                    "Filters 1-4: clogged. Filter 5: clogged. Pump: running dry and still running.",
+                    "Pulled the plug out of the main drain to see why the water never sinks. The water did not move. The plug is still dripping a week later.",
+                    "Locked it in here with the spare rebreathers. Whoever finds this: the drain does not go anywhere. Neither do we.",
+            }),
+    };
+
     private Stories() {
     }
 

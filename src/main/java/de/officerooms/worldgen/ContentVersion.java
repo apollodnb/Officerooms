@@ -17,7 +17,7 @@ import net.minecraftforge.event.level.LevelEvent;
  */
 public final class ContentVersion {
 
-    public static final int CURRENT = 8;              // 0.49.0: stairs, compass, atmosphere
+    public static final int CURRENT = 9;              // 0.51.0: the Deep End (Level 37.1)
     static final int LEGACY = 2;
     private static volatile int cap = Integer.MAX_VALUE;
 

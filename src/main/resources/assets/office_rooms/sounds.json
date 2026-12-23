@@ -1986,5 +1986,30 @@
   "sounds": [
    "office_rooms:meg/lift"
   ]
+ },
+ "deep.ambient": {
+  "subtitle": "subtitles.office_rooms.deep.ambient",
+  "sounds": [
+   {
+    "name": "office_rooms:deep/ambient",
+    "stream": true
+   }
+  ]
+ },
+ "deep.drip": {
+  "subtitle": "subtitles.office_rooms.deep.drip",
+  "sounds": [
+   "office_rooms:deep/drip1",
+   "office_rooms:deep/drip2",
+   "office_rooms:deep/drip3"
+  ]
+ },
+ "deep.faceling": {
+  "subtitle": "subtitles.office_rooms.deep.faceling",
+  "sounds": [
+   "office_rooms:deep/faceling1",
+   "office_rooms:deep/faceling2",
+   "office_rooms:deep/faceling3"
+  ]
  }
 }

@@ -366,6 +366,7 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
             cinema(sampler, chunk, sections, bx, bz);
             mall(sampler, chunk, sections, bx, bz);
             lightsOut(sampler, chunk, sections, bx, bz);
+            deepEnd(sampler, chunk, sections, bx, bz);                  // 0.51.0: after the Poolrooms (well and stairs reach up)
         } finally {
             for (LevelChunkSection s : sections) {
                 s.release();
@@ -419,6 +420,75 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
             poolStates = ps;
         }
         return ps;
+    }
+
+    /** 0.51.0: Level 37.1 beneath a Poolrooms site, with its well hole and spiral staircase up into the Poolrooms. */
+    private void deepEnd(BlockSampler sampler, ChunkAccess chunk, LevelChunkSection[] sections, int bx, int bz) {
+        OfficePlanner p = sampler.planner();
+        int rx = p.regionOf(bx);
+        int rz = p.regionOf(bz);
+        de.officerooms.megastructure.Poolrooms.Site ps = p.pools.site(rx, rz);
+        if (ps == null || ps.deep == null) {
+            return;
+        }
+        de.officerooms.megastructure.DeepEnd.Site s = ps.deep;
+        BlockState[] st = de.officerooms.megastructure.DeepBlocks.states();
+        int baseX = rx * p.regionBlocks;
+        int baseZ = rz * p.regionBlocks;
+        for (int dx = 0; dx < 16; dx++) {
+            for (int dz = 0; dz < 16; dz++) {
+                int lx = bx + dx - baseX;
+                int lz = bz + dz - baseZ;
+                if (lx == 0 || lz == 0) {
+                    continue;
+                }
+                for (int off = 0; off < de.officerooms.megastructure.DeepEnd.H; off++) {
+                    de.officerooms.megastructure.DeepEnd.Part part = s.part(lx, off, lz);
+                    if (part == de.officerooms.megastructure.DeepEnd.Part.OFFICE) {
+                        break;
+                    }
+                    int y = s.yBase + off;
+                    sections[chunk.getSectionIndex(y)].setBlockState(dx, y & 15, dz, st[part.ordinal()], false);
+                }
+                if (s.hole(lx, lz) || s.shaft(lx, lz) >= 0) {
+                    for (int y = s.yBase + de.officerooms.megastructure.DeepEnd.H; y <= Math.max(s.stepTop(), s.poolBase + 1); y++) {
+                        de.officerooms.megastructure.DeepEnd.Part part = s.above(lx, y, lz);
+                        if (part != null) {
+                            sections[chunk.getSectionIndex(y)].setBlockState(dx, y & 15, dz, st[part.ordinal()], false);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /** 0.51.0: the Deep End gets its own biome (murky green water, dark fog); everything else keeps the fixed one. */
+    @Override
+    public CompletableFuture<ChunkAccess> createBiomes(Executor executor, RandomState randomState, Blender blender,
+                                                       StructureManager structureManager, ChunkAccess chunk) {
+        net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> deep = de.officerooms.megastructure.DeepEndEvents.biome;
+        net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> pool = de.officerooms.megastructure.DeepEndEvents.poolBiome;
+        if (deep == null || pool == null) {
+            return super.createBiomes(executor, randomState, blender, structureManager, chunk);
+        }
+        return CompletableFuture.supplyAsync(Util.wrapThreadWithTaskName("office_rooms_biomes", () -> {
+            OfficePlanner p = sampler(randomState, chunk).planner();
+            de.officerooms.megastructure.Poolrooms.Site ps = p.pools.site(p.regionOf(chunk.getPos().getMinBlockX()), p.regionOf(chunk.getPos().getMinBlockZ()));
+            BiomeSource src = getBiomeSource();
+            if (ps == null) {
+                chunk.fillBiomesFromNoise(src, randomState.sampler());
+                return chunk;
+            }
+            int y0 = ps.deep != null ? ps.deep.yBase - 2 : Integer.MAX_VALUE;
+            int y1 = ps.deep != null ? ps.deep.yBase + de.officerooms.megastructure.DeepEnd.H : Integer.MIN_VALUE;
+            int p0 = ps.yBase;
+            int p1 = ps.yBase + de.officerooms.megastructure.Poolrooms.H;
+            chunk.fillBiomesFromNoise((qx, qy, qz, smp) -> {
+                int y = qy << 2;
+                return y >= y0 && y < y1 ? deep : y >= p0 && y < p1 ? pool : src.getNoiseBiome(qx, qy, qz, smp);
+            }, randomState.sampler());
+            return chunk;
+        }), executor);
     }
 
     /** Überschreibt im Band einer Poolrooms-Fundstelle die Büroarchitektur dieses Chunks. */
@@ -1025,6 +1095,7 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
         long t1 = System.nanoTime();
         try {
             de.officerooms.megastructure.PoolroomsDecorator.decorate(sampler.planner(), level, chunk);
+            de.officerooms.megastructure.DeepEndDecorator.decorate(sampler.planner(), level, chunk);   // 0.51.0
             de.officerooms.megastructure.MegaDecorator.decorate(sampler.planner(), level, chunk);
         } catch (RuntimeException e) {
             OfficeRooms.LOGGER.error("Poolrooms in Chunk {} fehlgeschlagen", chunk.getPos(), e);

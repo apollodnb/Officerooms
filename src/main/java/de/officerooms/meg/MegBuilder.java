@@ -153,6 +153,14 @@ final class MegBuilder {
 
     // --- the floor -----------------------------------------------------------------------------------------------
 
+    /** 0.51.0: bases built by 0.50.0 get the eleventh vitrine (and its spot) without being rebuilt. */
+    void upgrade(int from) {
+        if (from < 2) {
+            set(40, Y + 1, 33, f(MegBlocks.VITRINE::get, E).setValue(MegBlocks.IDX, 10));
+            set(40, Y + 7, 33, b(MegBlocks.LIGHT::get));
+        }
+    }
+
     void build() {
         for (int cx = -1; cx <= (MegBase.X1 + 2) >> 4; cx++) {
             for (int cz = -1; cz <= (MegBase.Z1 + 2) >> 4; cz++) {
@@ -411,7 +419,7 @@ final class MegBuilder {
 
     private void conference() {
         // ten vitrines along the west wall, the long table, the map wall, the checklist
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < MegEvents.VITRINES.length; i++) {
             set(40, Y + 1, 23 + i, f(MegBlocks.VITRINE::get, E).setValue(MegBlocks.IDX, i));
         }
         for (int x = 44; x <= 52; x++) {
@@ -435,7 +443,7 @@ final class MegBuilder {
         put(55, Y + 2, 24, furn("television", W, air));
         set(55, Y + 1, 35, f(MegBlocks.PLANTER::get, N));
         set(41, Y + 1, 35, f(MegBlocks.PLANTER::get, N));
-        for (int z = 23; z <= 32; z++) {
+        for (int z = 23; z <= 22 + MegEvents.VITRINES.length; z++) {
             set(40, Y + 7, z, b(MegBlocks.LIGHT::get));                     // spots over the vitrines
         }
     }

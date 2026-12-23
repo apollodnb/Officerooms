@@ -68,6 +68,17 @@
   "office_rooms:hotel_sconce",
   "office_rooms:hotel_phone",
   "office_rooms:vending_machine",
-  "office_rooms:vending_machine_top"
+  "office_rooms:vending_machine_top",
+  "office_rooms:deep_tile",
+  "office_rooms:deep_tile_blue",
+  "office_rooms:deep_tile_yellowed",
+  "office_rooms:deep_tile_grey",
+  "office_rooms:deep_tile_cracked",
+  "office_rooms:deep_tile_broken",
+  "office_rooms:deep_concrete",
+  "office_rooms:deep_wall_light",
+  "office_rooms:deep_ceiling_strip",
+  "office_rooms:deep_filter_lamp",
+  "office_rooms:deep_tile_stairs"
  ]
 }

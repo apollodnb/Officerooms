@@ -2,9 +2,9 @@
 	images: [
 		{
 			x: 4.0d
-			y: 5.25d
-			width: 40.0d
-			height: 22.5d
+			y: 6.75d
+			width: 45.33d
+			height: 25.5d
 			rotation: 0.0d
 			image: "office_rooms:textures/gui/quests/atrium_2.png"
 			color: 16777215
@@ -31,7 +31,7 @@
 			subtitle: "Megastructures"
 			description: [
 				"Between the endless offices lie whole structures that do not belong there."
-				"Each one keeps an artifact. The Underside Key needs all nine, and one more from the sea."
+				"Each one keeps an artifact. The Underside Key needs ten different ones, whichever you find."
 				""
 				"&6How: &rCarry a Level 1 Access Card."
 			]
@@ -767,6 +767,80 @@
 			y: 12.0d
 		}
 		{
+			id: "3DBA9887E823EB26"
+			title: "The Deep End"
+			subtitle: "Level 37.1"
+			description: [
+				"Somewhere in the Poolrooms, in a dark corner without lamps, lies an extremely deep pool with a sign: DEEP END, NO DIVING. At its bottom there is a dark opening. Swim down through it. Below the Poolrooms lies a rotten copy of them: dark water everywhere, broken tiles, channels that end blind, low tunnels with one block of air. After two minutes the stale air starts to poison you; a gas mask with a filter keeps it out. The way back up is a spiral staircase by the stairwell landing. Only in worlds made with 0.51.0 or newer."
+				""
+				"&6How: &rExplore the Office Rooms: megastructures fill whole regions on certain storeys. Walking into one counts."
+			]
+			dependencies: [
+				"68F15C46402017C3"
+			]
+			shape: "circle"
+			icon: "office_rooms:research_file"
+			tasks: [
+				{
+					id: "1758BDDEF59F02C6"
+					type: "advancement"
+					advancement: "office_rooms:milestones/discover_deep_end"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "1AD699141413E5E6"
+					type: "random"
+					table_id: 4103091957774285532L
+				}
+				{
+					id: "2CF7EB0F00135C08"
+					type: "xp"
+					xp: 150
+				}
+			]
+			x: 2.5d
+			y: 13.5d
+		}
+		{
+			id: "4846030329E5071F"
+			title: "Rusted Drain Plug"
+			subtitle: "Artifact"
+			description: [
+				"In the filtration room, a concrete box standing in the water of the pool hall farthest from where you came in: behind a level 3 security door."
+				""
+				"&8Needed for the Underside Key."
+				""
+				"&6How: &rIn the structure's vault or special chest (see the description)."
+			]
+			dependencies: [
+				"3DBA9887E823EB26"
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "553968BDEDB01014"
+					type: "item"
+					item: "office_rooms:rusted_drain_plug"
+				}
+			]
+			rewards: [
+				{
+					id: "2E0E941B7AF705C6"
+					type: "item"
+					item: "office_rooms:research_file"
+				}
+				{
+					id: "23307929DE0F83EC"
+					type: "xp"
+					xp: 300
+				}
+			]
+			x: 4.5d
+			y: 13.5d
+		}
+		{
 			id: "5A951547E18A999E"
 			title: "Level 2 Access Card"
 			subtitle: "Deeper doors"
@@ -1013,6 +1087,107 @@
 			]
 			x: 6.5d
 			y: 13.5d
+		}
+		{
+			id: "1097B0BB211FE103"
+			title: "Count the Turns"
+			subtitle: "The way back up"
+			description: [
+				"Find the spiral staircase in the Deep End and climb it all the way. It comes out in a drained pool of the Poolrooms."
+				""
+				"&6How: &rClimb the spiral staircase of the Deep End up into the drained pool of the Poolrooms."
+			]
+			dependencies: [
+				"3DBA9887E823EB26"
+			]
+			optional: true
+			icon: "office_rooms:deep_tile_stairs"
+			tasks: [
+				{
+					id: "04F96819E693CE71"
+					type: "advancement"
+					advancement: "office_rooms:milestones/deep_end_exit"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "34AEC10DDB21CFF9"
+					type: "item"
+					item: "office_rooms:almond_water"
+					count: 2
+				}
+				{
+					id: "6AE73082585382BF"
+					type: "xp"
+					xp: 200
+				}
+			]
+			x: 6.5d
+			y: 15.0d
+		}
+		{
+			id: "77759EE419BACCE0"
+			title: "Somebody Behind You"
+			subtitle: "They have no faces"
+			description: [
+				"The people on the ledges of the Deep End do not attack. Sometimes one of them follows you for a while. Let one."
+				""
+				"&6How: &rLet a Faceling follow you (stay near one on a ledge for a while)."
+			]
+			dependencies: [
+				"3DBA9887E823EB26"
+			]
+			optional: true
+			icon: "office_rooms:faceling_spawn_egg"
+			tasks: [
+				{
+					id: "1124E410CC6F723C"
+					type: "advancement"
+					advancement: "office_rooms:milestones/faceling_followed"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "62E323D6B27560DF"
+					type: "xp"
+					xp: 100
+				}
+			]
+			x: 8.0d
+			y: 15.0d
+		}
+		{
+			id: "21B795623D9E491F"
+			title: "Rebreather"
+			subtitle: "Breathe under water"
+			description: [
+				"The construction crew left rebreathers behind: in the filtration room and, rarely, in the crates on the ledges. Hold one in either hand under water."
+				""
+				"&6How: &rFind a Rebreather: filtration room chest, or (rarely) the crates on the ledges of the Deep End."
+			]
+			dependencies: [
+				"3DBA9887E823EB26"
+			]
+			optional: true
+			icon: "office_rooms:rebreather"
+			tasks: [
+				{
+					id: "5DC051E8F038EB39"
+					type: "item"
+					item: "office_rooms:rebreather"
+				}
+			]
+			rewards: [
+				{
+					id: "227D135A310A32F1"
+					type: "xp"
+					xp: 150
+				}
+			]
+			x: 8.0d
+			y: 16.5d
 		}
 		{
 			id: "1CF3922AD9A36E5C"

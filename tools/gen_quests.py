@@ -309,10 +309,17 @@ mega = [('poolrooms', 'The Poolrooms', 'Warm water, white tiles, no exits',
          'A pitch-black industrial yard behind a fence. Loudspeakers call GO, WAIT and STOP. At STOP every lamp goes out and the Flayed come out. '
          'Read the sign at the gate. Only in worlds made with 0.45.0 or newer.',
          'main_breaker_handle', 'Main Breaker Handle',
-         'In the wages office of the shift building in the middle of the yard: behind a level 2 security door, together with a level 3 access card.')]
+         'In the wages office of the shift building in the middle of the yard: behind a level 2 security door, together with a level 3 access card.'),
+        ('deep_end', 'The Deep End', 'Level 37.1',
+         'Somewhere in the Poolrooms, in a dark corner without lamps, lies an extremely deep pool with a sign: DEEP END, NO DIVING. '
+         'At its bottom there is a dark opening. Swim down through it. Below the Poolrooms lies a rotten copy of them: dark water everywhere, '
+         'broken tiles, channels that end blind, low tunnels with one block of air. After two minutes the stale air starts to poison you; '
+         'a gas mask with a filter keeps it out. The way back up is a spiral staircase by the stairwell landing. Only in worlds made with 0.51.0 or newer.',
+         'rusted_drain_plug', 'Rusted Drain Plug',
+         'In the filtration room, a concrete box standing in the water of the pool hall farthest from where you came in: behind a level 3 security door.')]
 quest('mega_start', 'Beyond the Floor Plan', 'Megastructures',
       ['Between the endless offices lie whole structures that do not belong there.',
-       'Each one keeps an artifact. The Underside Key needs all nine, and one more from the sea.'],
+       'Each one keeps an artifact. The Underside Key needs ten different ones, whichever you find.'],
       [item('level_1_access_card')], [give('glowstick', 4), give('wayfinder'), xp(60)], deps=['first_day_done'], x=0, y=3.75, shape='hexagon', size=1.5)
 quest('wayfinder', 'The Wayfinder', 'Which way to the strange places',
       ['A little device with a round green screen. Its needle points to the nearest megastructure of the kind you choose.',
@@ -344,6 +351,15 @@ quest('mall_dept', 'Closed for Inventory', 'Behind the shops',
 quest('lo_survived', 'Nobody Moves', 'Lights Out',
       ['Stay in the yard of Lights Out through a whole STOP without being found: do not move, hold nothing that shines, stay away from lights.'],
       [adv('lights_out_survived')], [give('office_coin', 6), xp(200)], deps=['find_lights_out'], x=6.5, y=13.5, optional=True, icon='lights_out_floodlight')
+quest('deep_exit', 'Count the Turns', 'The way back up',
+      ['Find the spiral staircase in the Deep End and climb it all the way. It comes out in a drained pool of the Poolrooms.'],
+      [adv('deep_end_exit')], [give('almond_water', 2), xp(200)], deps=['find_deep_end'], x=6.5, y=15, optional=True, icon='deep_tile_stairs')
+quest('deep_faceling', 'Somebody Behind You', 'They have no faces',
+      ['The people on the ledges of the Deep End do not attack. Sometimes one of them follows you for a while. Let one.'],
+      [adv('faceling_followed')], [xp(100)], deps=['find_deep_end'], x=8, y=15, optional=True, icon='faceling_spawn_egg')
+quest('deep_rebreather', 'Rebreather', 'Breathe under water',
+      ['The construction crew left rebreathers behind: in the filtration room and, rarely, in the crates on the ledges. Hold one in either hand under water.'],
+      [item('rebreather')], [xp(150)], deps=['find_deep_end'], x=8, y=16.5, optional=True, icon='rebreather')
 quest('mall_memo', 'To All Tenants', 'Mall management',
       ['The mall office is on the first floor, next to the food court side. A memo lies on a lectern. Read it.'],
       [check()], [xp(80)], deps=['find_mall'], x=8, y=10.5, optional=True, icon='minecraft:writable_book')
@@ -380,13 +396,14 @@ quest('out_nether', 'Through the Heat', '',
 # 7 --------------------------------------------------------------------------------------------
 chapter('underside', 'VII. The Underside', 'Beneath the bedrock', O + 'underside_key')
 quest('blank', 'Key Blank', 'Five of ten',
-      ['Ten artifacts do not fit into one crafting grid. Combine the first five into a Key Blank:',
-       'Chlorine Pearl, Faded Photograph, Thread of the Maze, Room Key 000 and Humming Fuse.'],
-      [item('key_blank')], [xp(250)], deps=['art_poolrooms', 'art_neighbourhood', 'art_maze', 'art_hotel', 'art_industrial'], x=-2, y=0, shape='diamond')
+      ['Ten artifacts do not fit into one crafting grid. Combine any five different artifacts into a Key Blank.',
+       'Which ones does not matter. There are more artifacts than you need.'],
+      [item('key_blank')], [xp(250)], deps=['art_poolrooms', 'art_neighbourhood', 'art_maze', 'art_hotel', 'art_industrial', 'art_level_fun',
+                                            'art_cinema', 'art_mall', 'art_lights_out', 'art_ship', 'art_deep_end'], any_dep=True, x=-2, y=0, shape='diamond')
 quest('key', 'Underside Key', 'Ten artifacts, one key',
-      ['Combine the Key Blank with the other five: Party Smile Badge, Ticket Stub, You Are Here, Captain\'s Compass and Main Breaker Handle.',
+      ['Combine the Key Blank with five more different artifacts.',
        'Use the key on the bedrock beneath the lowest floor of the Office Rooms.'],
-      [item('underside_key')], [xp(500)], deps=['blank', 'art_level_fun', 'art_cinema', 'art_mall', 'art_lights_out', 'art_ship'], x=0, y=0, shape='hexagon', size=1.5)
+      [item('underside_key')], [xp(500)], deps=['blank'], x=0, y=0, shape='hexagon', size=1.5)
 quest('fall', 'Upside Down', 'Fall through',
       ['Below the bedrock there is only void. Fall into it.', 'You land somewhere with grass on the ceiling.'],
       [dim('underside')], [give('almond_water', 3), give('bandage', 3), xp(200)], deps=['key'], x=2, y=0)
@@ -638,8 +655,11 @@ HOW = {
     'out_gate': 'Pull the power lever in an outpost, wait out the warnings, press the red button (be within 32 blocks).',
     'out_ancient': 'Echo shards from Ancient City chests.',
     'out_nether': 'Enter the Nether.',
-    'key': 'Craft the Key Blank with the other five artifacts (shapeless): Party Smile Badge, Ticket Stub, You Are Here, Captain\'s Compass, Main Breaker Handle.',
-    'blank': 'Craft from five artifacts (shapeless): Chlorine Pearl, Faded Photograph, Thread of the Maze, Room Key 000, Humming Fuse.',
+    'key': 'Craft the Key Blank with five more different artifacts (shapeless, any five).',
+    'blank': 'Craft from any five different artifacts (shapeless).',
+    'deep_exit': 'Climb the spiral staircase of the Deep End up into the drained pool of the Poolrooms.',
+    'deep_faceling': 'Let a Faceling follow you (stay near one on a ledge for a while).',
+    'deep_rebreather': 'Find a Rebreather: filtration room chest, or (rarely) the crates on the ledges of the Deep End.',
     'lo_survived': 'During a STOP, stand still inside the fence of Lights Out (not on the covered walkway) until GO.',
     'fall': 'Use the key on the bedrock under the lowest floor of the Office Rooms and fall into the void.',
     'unknown': 'It appears 20 seconds after you arrive in the Underside. Hit it when it surfaces.',

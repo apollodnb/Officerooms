@@ -238,7 +238,7 @@ public final class OfficeRoomsCommands {
                         .then(Commands.argument("type", com.mojang.brigadier.arguments.StringArgumentType.word())
                                 .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                                         java.util.stream.Stream.concat(java.util.Arrays.stream(de.officerooms.furnish.RoomType.values()).map(t -> t.id),
-                                                java.util.stream.Stream.concat(java.util.stream.Stream.of("poolrooms", "poolrooms_maze", "neighbourhood", "maze", "maze_vault", "hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "lights_out", "hideout", "elevator", "secure_storage",
+                                                java.util.stream.Stream.concat(java.util.stream.Stream.of("poolrooms", "poolrooms_maze", "deep_end", "deep_well", "deep_vault", "neighbourhood", "maze", "maze_vault", "hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "lights_out", "hideout", "elevator", "secure_storage",
                                                         "fuse_box", "hazard_zone", "outpost", "shrine", "ship"), java.util.Arrays.stream(HIDEOUT_IDS))), b))
                                 .executes(ctx -> gotoType(ctx, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "type")))))
                 .then(Commands.literal("ship")                       // 0.42.0: SS Fun =)
@@ -404,6 +404,12 @@ public final class OfficeRoomsCommands {
         int st = p.storeyOf(pos.getY());
         say(src, "Region " + rx + "," + rz + ", storey " + st + " (floor Y " + p.floorY(st) + "), cell "
                 + Math.floorMod(pos.getX(), p.regionBlocks) / p.unit + "," + Math.floorMod(pos.getZ(), p.regionBlocks) / p.unit);
+        var ps = p.pools.site(rx, rz);
+        if (ps != null) {                                                   // 0.51.0
+            say(src, "Poolrooms band Y " + ps.yBase + ".." + (ps.yBase + de.officerooms.megastructure.Poolrooms.H - 1)
+                    + (ps.deep == null ? ", no Deep End" : ", Deep End Y " + ps.deep.yBase + ".." + (ps.deep.yBase + de.officerooms.megastructure.DeepEnd.H - 1)
+                    + (p.pools.deepAt(pos.getX(), pos.getY(), pos.getZ()) != null ? " (you are in it)" : "")));
+        }
         if (st >= 0 && st < p.storeys) {
             Room r = p.layout(rx, rz).rawRoom(st, Math.floorMod(pos.getX(), p.regionBlocks) / p.unit,
                     Math.floorMod(pos.getZ(), p.regionBlocks) / p.unit);
@@ -622,7 +628,7 @@ public final class OfficeRoomsCommands {
             say(src, "Room type poolrooms at " + tx + " " + ty + " " + tz + (maze ? " (maze entrance)" : ""));
             return 1;
         }
-        if (java.util.List.of("hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "lights_out", "hideout", "elevator", "secure_storage").contains(typeId) || hideoutFilter(typeId) >= 0) {
+        if (java.util.List.of("hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "lights_out", "hideout", "elevator", "secure_storage", "deep_end", "deep_well", "deep_vault").contains(typeId) || hideoutFilter(typeId) >= 0) {
             BlockPos from = player.level() == level ? player.blockPosition() : BlockPos.ZERO;
             java.util.List<Hit> hits = new java.util.ArrayList<>();
             megaHits(p, typeId, from, 30, hits);
@@ -874,7 +880,7 @@ public final class OfficeRoomsCommands {
                     }
                 }
             }
-            boolean mega = t.equals("poolrooms") || t.equals("neighbourhood") || t.equals("maze") || t.equals("maze_vault")
+            boolean mega = t.equals("poolrooms") || t.startsWith("deep_") || t.equals("neighbourhood") || t.equals("maze") || t.equals("maze_vault")
                     || t.equals("hotel") || t.equals("hotel_vault") || t.equals("industrial") || t.equals("level_fun") || t.equals("cinema") || t.equals("mall") || t.equals("lights_out")
                     || t.equals("elevator") || t.equals("secure_storage") || t.equals("hideout") || hideoutFilter(t) >= 0;
             if (t.equals("corridor_hump")) {
@@ -956,6 +962,28 @@ public final class OfficeRoomsCommands {
                     continue;
                 }
                 switch (t) {
+                    case "deep_end", "deep_well", "deep_vault" -> {                    // 0.51.0
+                        de.officerooms.megastructure.Poolrooms.Site site = p.pools.site(rx, rz);
+                        if (site == null || site.deep == null) {
+                            continue;
+                        }
+                        var d = site.deep;
+                        if (t.equals("deep_well")) {
+                            x = bx + site.wellX - 1;
+                            z = bz + site.wellZ - 1;
+                            y = site.yBase + de.officerooms.megastructure.Poolrooms.FLOOR + 1;
+                        } else if (t.equals("deep_vault") && d.vault != null) {
+                            x = bx + d.doorX;
+                            z = bz + d.doorZ + 1;
+                            y = d.yBase + de.officerooms.megastructure.DeepEnd.WALK;
+                        } else {
+                            x = bx + d.exitX + 2;
+                            z = bz + d.exitZ + 2;
+                            y = d.yBase + de.officerooms.megastructure.DeepEnd.WALK;
+                        }
+                        st = p.storeyOf(y);
+                        what = "Deep End";
+                    }
                     case "poolrooms" -> {
                         de.officerooms.megastructure.Poolrooms.Site site = p.pools.site(rx, rz);
                         if (site == null) {

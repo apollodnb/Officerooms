@@ -1,0 +1,16 @@
+{
+ "replace": false,
+ "values": [
+  "office_rooms:chlorine_pearl",
+  "office_rooms:faded_photograph",
+  "office_rooms:thread_of_the_maze",
+  "office_rooms:room_key_000",
+  "office_rooms:humming_fuse",
+  "office_rooms:party_smile_badge",
+  "office_rooms:ticket_stub",
+  "office_rooms:you_are_here_pin",
+  "office_rooms:captains_compass",
+  "office_rooms:main_breaker_handle",
+  "office_rooms:rusted_drain_plug"
+ ]
+}
