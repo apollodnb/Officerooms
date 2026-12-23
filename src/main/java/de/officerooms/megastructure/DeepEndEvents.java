@@ -47,6 +47,9 @@ public final class DeepEndEvents {
     /** 0.54.0: the grand hotel: warm, weak light. */
     public static final ResourceKey<Biome> HOTEL_BIOME = ResourceKey.create(Registries.BIOME, new ResourceLocation(OfficeRoomsIds.MOD_ID, "grand_hotel"));
     public static volatile Holder<Biome> hotelBiome;
+    /** 0.55.0: the picture palace, with the same kind of light. */
+    public static final ResourceKey<Biome> CINEMA_BIOME = ResourceKey.create(Registries.BIOME, new ResourceLocation(OfficeRoomsIds.MOD_ID, "grand_cinema"));
+    public static volatile Holder<Biome> cinemaBiome;
 
     public static final RegistryObject<SoundEvent> FACELING = reg("deep.faceling");
     public static final RegistryObject<SoundEvent> AMBIENT = reg("deep.ambient");
@@ -69,12 +72,14 @@ public final class DeepEndEvents {
             poolBiome = reg.getHolder(POOL_BIOME).orElse(null);
             poolDarkBiome = reg.getHolder(POOL_DARK_BIOME).orElse(null);
             hotelBiome = reg.getHolder(HOTEL_BIOME).orElse(null);
+            cinemaBiome = reg.getHolder(CINEMA_BIOME).orElse(null);
         });
         MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
             biome = null;
             poolBiome = null;
             poolDarkBiome = null;
             hotelBiome = null;
+            cinemaBiome = null;
         });
         MinecraftForge.EVENT_BUS.addListener(DeepEndEvents::onPlayerTick);
     }

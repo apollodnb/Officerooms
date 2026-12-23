@@ -482,6 +482,12 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
                 chunk.fillBiomesFromNoise((qx, qy, qz, smp) -> (qy << 2) + 2 >= hs.yBase && (qy << 2) + 2 < hs.yBase + hs.h ? hotel : src.getNoiseBiome(qx, qy, qz, smp), randomState.sampler());
                 return chunk;
             }
+            de.officerooms.megastructure.Cinema.Site cs = ps == null ? p.cinema.site(p.regionOf(chunk.getPos().getMinBlockX()), p.regionOf(chunk.getPos().getMinBlockZ())) : null;
+            var cine = de.officerooms.megastructure.DeepEndEvents.cinemaBiome;
+            if (cs != null && cs.isGrand && cine != null) {                      // 0.55.0
+                chunk.fillBiomesFromNoise((qx, qy, qz, smp) -> cs.inBand((qy << 2) + 2) ? cine : src.getNoiseBiome(qx, qy, qz, smp), randomState.sampler());
+                return chunk;
+            }
             if (ps == null) {
                 chunk.fillBiomesFromNoise(src, randomState.sampler());
                 return chunk;
@@ -921,6 +927,28 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
         int rz = p.regionOf(bz);
         de.officerooms.megastructure.Cinema.Site site = p.cinema.site(rx, rz);
         if (site == null) {
+            return;
+        }
+        if (site.isGrand) {                                                    // 0.55.0
+            de.officerooms.megastructure.GrandCinema g = site.grand();
+            BlockState air = Blocks.AIR.defaultBlockState();
+            int ox = rx * p.regionBlocks, oz = rz * p.regionBlocks;
+            for (int dx = 0; dx < 16; dx++) {
+                for (int dz = 0; dz < 16; dz++) {
+                    int lx = bx + dx - ox;
+                    int lz = bz + dz - oz;
+                    if (lx == 0 || lz == 0) {
+                        continue;
+                    }
+                    int side = site.ringSide(lx, lz);
+                    for (int off = 0; off < de.officerooms.megastructure.Cinema.H; off++) {
+                        int y = site.yBase + off;
+                        int o = off % de.officerooms.megastructure.Cinema.FH;
+                        boolean door = side >= 0 && o >= 1 && o <= 3 && wallDoor(sampler, p, side, ox, oz, bx + dx, y, bz + dz);
+                        sections[chunk.getSectionIndex(y)].setBlockState(dx, y & 15, dz, door ? air : de.officerooms.megastructure.CinePalaceBlocks.state(g.at(lx, off, lz)), false);
+                    }
+                }
+            }
             return;
         }
         BlockState[] ps = cinemaStates;

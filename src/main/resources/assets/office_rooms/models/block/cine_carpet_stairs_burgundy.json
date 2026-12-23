@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "bottom": "office_rooms:block/cine_riser_burgundy",
+  "top": "office_rooms:block/cine_carpet_burgundy",
+  "side": "office_rooms:block/cine_riser_burgundy"
+ }
+}

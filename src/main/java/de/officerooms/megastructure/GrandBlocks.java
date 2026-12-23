@@ -488,6 +488,35 @@ public final class GrandBlocks {
         }
     }
 
+    /** What to put instead of a voxel when Refurbished Furniture is there: {id, front}, or null. */
+    interface Swap {
+        Object[] at(int lx, int y, int lz);
+    }
+
+    /** 0.55.0: replaces single voxels of a chunk by furniture of Refurbished Furniture. */
+    static void furbish(WorldGenLevel level, ChunkAccess chunk, int baseX, int baseZ, int yBase, int w, int h, Swap swap) {
+        if (!net.minecraftforge.fml.ModList.get().isLoaded("refurbished_furniture")) {
+            return;
+        }
+        int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
+        for (int dx = 0; dx < 16; dx++) {
+            for (int dz = 0; dz < 16; dz++) {
+                int lx = x0 + dx - baseX, lz = z0 + dz - baseZ;
+                if (lx < 3 || lz < 3 || lx > w - 3 || lz > w - 3) {
+                    continue;
+                }
+                for (int y = 0; y < h; y++) {
+                    Object[] o = swap.at(lx, y, lz);
+                    Block b = o == null ? Blocks.AIR : BuiltInRegistries.BLOCK.get(new ResourceLocation("refurbished_furniture", (String) o[0]));
+                    if (b != Blocks.AIR) {
+                        level.setBlock(new BlockPos(x0 + dx, yBase + y, z0 + dz),
+                                CityBlocks.with(b.defaultBlockState(), "facing", ((Direction) o[1]).getOpposite().getSerializedName()), 2);
+                    }
+                }
+            }
+        }
+    }
+
     static void storage(OfficePlanner p, WorldGenLevel level, BlockPos pos, BlockState s, String table) {
         level.setBlock(pos, s, 2);
         if (level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity be) {

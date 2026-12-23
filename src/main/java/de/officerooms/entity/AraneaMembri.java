@@ -59,6 +59,8 @@ public class AraneaMembri extends Monster implements software.bernie.geckolib.an
     private boolean anchored;
     private int dropCooldown;
     private int lostTicks;
+    private int stuckTicks;
+    private Vec3 lastSpot = Vec3.ZERO;
     private int scratchTimer = 60;
     private int screechTimer;
 
@@ -279,6 +281,20 @@ public class AraneaMembri extends Monster implements software.bernie.geckolib.an
                         }
                     }
                 }
+            }
+        }
+        if (has && tickCount % 10 == 0) {                                      // 0.55.0: cannot get to him at all: gives up instead of standing there
+            boolean near = distanceToSqr(t) < 9 && hasLineOfSight(t);
+            boolean moved = position().distanceToSqr(lastSpot) > 0.04;
+            stuckTicks = near || moved ? 0 : stuckTicks + 10;
+            lastSpot = position();
+            if (stuckTicks >= 200) {
+                stuckTicks = 0;
+                sl.playSound(null, getX(), getY() + 2, getZ(), ModSounds.ARANEA_SCRATCH.get(), SoundSource.HOSTILE, 1.0F, 0.7F);
+                setLurking(true);
+                dropCooldown = 3600;
+                lostTicks = 0;
+                return;
             }
         }
         if (has) {

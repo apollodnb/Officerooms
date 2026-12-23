@@ -1011,13 +1011,13 @@
 		}
 		{
 			id: "55ED0456A8F731D2"
-			title: "Screens 25 to 36"
+			title: "The top floor"
 			subtitle: "The top floor"
 			description: [
 				"The stairs in the cinema lobby climb past two galleries. Reach the third floor."
 				"Mind the railings. They are not everywhere."
 				""
-				"&6How: &rFind an Abandoned Cinema and climb the stairs in its lobby atrium to the third floor (screens 25 to 36)."
+				"&6How: &rFind an Abandoned Cinema and climb the staircases of its lobby to the third floor."
 			]
 			dependencies: [
 				"5873286181054F72"

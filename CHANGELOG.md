@@ -3,6 +3,30 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.55.0
+
+**The Abandoned Cinema is a picture palace now.** Same lobby in the middle, same three floors, same lost and found, but
+every room has been built again. The new building only exists in worlds made with 0.55.0 or newer.
+
+- **The great hall:** three floors high. Stalls, a balcony, a circle and twelve boxes look at a stage behind a gold arch,
+  with a velvet curtain, a chandelier and painted stars on the ceiling. Something small is standing on the screen.
+- **Halls of every size:** from little ones with six rows to a giant screen that reaches through two floors. You enter
+  underneath the seats and come out in front of the screen. About twenty in every cinema, no two alike.
+- **The projection corridor** runs behind the last rows on every floor: old 35 mm projectors, film cans, rewind benches,
+  and a window into each hall. A padded door marked STAFF ONLY leads up to it.
+- **Palace 1931:** the oldest wing, in green and gold. A hall with a balcony and dust sheets on the seats, two tiled stair
+  halls, a silent film without a film, and a tea room upstairs.
+- **Real stairs:** nothing floats any more. Broad marble staircases with a red carpet climb to the galleries on both sides
+  of the lobby, and columns carry the galleries.
+- **Behind the screens:** store rooms, a film archive, a canteen, and service corridors around the whole building.
+- **More in the lobby:** terrazzo floor, bands of light bulbs, star lamps, restrooms and a small arcade under the
+  mezzanine.
+- **82 new blocks**, drawn for the cinema: seats in four colours, curtains, projectors, gold ornament and more.
+- Aranea Membri still lives here. She no longer comes down behind windows or in closed booths, and gives up when she
+  cannot get to you.
+
+---
+
 ## 0.54.0
 
 **The Abandoned Hotel is a real grand hotel now.** Same place, same key, same vault in the cellar, but everything

@@ -17,7 +17,7 @@ import net.minecraftforge.event.level.LevelEvent;
  */
 public final class ContentVersion {
 
-    public static final int CURRENT = 12;             // 0.54.0: the grand hotel
+    public static final int CURRENT = 13;             // 0.55.0: the picture palace
     static final int LEGACY = 2;
     private static volatile int cap = Integer.MAX_VALUE;
 

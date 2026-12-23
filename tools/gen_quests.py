@@ -346,7 +346,7 @@ quest('card3', 'Level 3 Access Card', 'The deepest doors',
 quest('master', 'Master Key', 'Every door, for a while',
       ['Opens any security door. It will not last forever.'],
       [item('master_key')], [xp(150)], deps=['card2'], x=8, y=7.5)
-quest('cinema_top', 'Screens 25 to 36', 'The top floor',
+quest('cinema_top', 'The top floor', 'The top floor',
       ['The stairs in the cinema lobby climb past two galleries. Reach the third floor.', 'Mind the railings. They are not everywhere.'],
       [adv('cinema_top')], [give('office_coin', 4), xp(120)], deps=['find_cinema'], x=6.5, y=9, optional=True, icon='cinema_seat')
 quest('mall_top', 'Out of Order', 'Up the escalators',
@@ -663,7 +663,7 @@ HOW = {
     'ss_log': 'Read the Captain\'s Log on a lectern aboard (library on deck 8, captain\'s cabin on deck 10), then tick the box.',
     'ss_mascot': 'Aboard the SS Fun =): it hides in the ceiling vents. Walk under a dripping vent, or stare down a corridor.',
     'ss_escape': 'Find the one staircase that goes past deck 8, reach the promenade on deck 10 and right-click a red lifeboat handle.',
-    'cinema_top': 'Find an Abandoned Cinema and climb the stairs in its lobby atrium to the third floor (screens 25 to 36).',
+    'cinema_top': 'Find an Abandoned Cinema and climb the staircases of its lobby to the third floor.',
     'mall_top': 'Climb the escalators of a Dead Mall to the top floor.',
     'mall_memo': 'Read the memo on the lectern in the mall office (floor 1), then tick the box.',
     'art_ship': 'Captain\'s cabin on deck 10 of the SS Fun =): the chest next to the desk. Reach deck 10 through the one staircase that goes past deck 8.',

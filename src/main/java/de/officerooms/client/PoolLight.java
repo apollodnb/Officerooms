@@ -41,7 +41,8 @@ public final class PoolLight {
             if (Math.abs(target - amount) < 0.002F) {
                 amount = target;
             }
-            boolean g = mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.HOTEL_BIOME);
+            boolean g = mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.HOTEL_BIOME)
+                    || mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.CINEMA_BIOME);
             hotel += ((g ? 1F : 0F) - hotel) * 0.06F;
             if (Math.abs((g ? 1F : 0F) - hotel) < 0.002F) {
                 hotel = g ? 1F : 0F;

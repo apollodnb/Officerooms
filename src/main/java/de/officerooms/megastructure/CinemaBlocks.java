@@ -289,6 +289,10 @@ public final class CinemaBlocks {
         if (cx0 > baseX + 159 || cx0 + 15 < baseX || cz0 > baseZ + 159 || cz0 + 15 < baseZ) {
             return;
         }
+        if (s.isGrand) {                                             // 0.55.0
+            CinePalaceBlocks.decorate(p, s.grand(), level, chunk, baseX, baseZ, y);
+            return;
+        }
         // marquee lettering
         text(level, chunk, "TICKETS", baseX + 77, y + 6, baseZ + Cinema.BOX_Z1 + 1, Direction.SOUTH);
         text(level, chunk, "NOW SHOWING", baseX + 75, y + 8, baseZ + Cinema.LOBBY_Z0, Direction.SOUTH);
