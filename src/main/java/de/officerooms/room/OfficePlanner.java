@@ -67,7 +67,8 @@ public final class OfficePlanner {
     private final PlanCache<RegionLayout> layouts = new PlanCache<>(64);
     private final PlanCache<RegionPlan> plans = new PlanCache<>(48);
 
-    public OfficePlanner(long seed, GenSettings cfg, int minY, int height) {
+    public OfficePlanner(long seed, GenSettings settings, int minY, int height) {
+        GenSettings cfg = settings.tuned();                                      // 0.57.0
         this.seed = seed;
         this.cfg = cfg;
         this.minY = minY;

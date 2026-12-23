@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "office_rooms:block/office_desk_calendar"
+  },
+  "facing=east": {
+   "model": "office_rooms:block/office_desk_calendar",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "office_rooms:block/office_desk_calendar",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "office_rooms:block/office_desk_calendar",
+   "y": 270
+  }
+ }
+}

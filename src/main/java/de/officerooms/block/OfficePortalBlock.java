@@ -59,6 +59,11 @@ public final class OfficePortalBlock extends Block {
         if (level.isClientSide || !(entity instanceof ServerPlayer player) || player.isPassenger() || player.isVehicle()) {
             return;
         }
+        BlockPos at = pos.immutable();
+        de.officerooms.world.Travel.later(player, () -> travel(level, at, player));
+    }
+
+    private static void travel(Level level, BlockPos pos, ServerPlayer player) {
         CompoundTag data = player.getPersistentData();
         long now = level.getGameTime();
         if (data.getLong(COOLDOWN) > now && data.getString(COOLDOWN + "_dim").equals(level.dimension().location().toString())) {

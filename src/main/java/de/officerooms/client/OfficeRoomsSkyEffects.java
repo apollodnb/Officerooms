@@ -57,7 +57,13 @@ public final class OfficeRoomsSkyEffects extends DimensionSpecialEffects {
             // a curve of its own: the usual one is almost black at half the reach of a lamp
             float l = pixelX == 0 ? 0.09F : 0.13F + 0.87F * (float) Math.pow(pixelX / 15F, 0.6);
             l *= (0.97F + 0.03F * Math.min(1.5F, blockLightRedFlicker)) * dim;
-            colors.lerp(new org.joml.Vector3f(l * (1F - 0.04F * PoolLight.white), l * (0.86F + 0.08F * PoolLight.white), l * (0.62F + 0.24F * PoolLight.white)), g);
+            float o = PoolLight.house;
+            if (o > 0F) {                                                // 0.57.0: hotel and cinema as bright as the offices (user)
+                float k = (pixelX == 0 ? 0.16F : 0.36F + 0.64F * (float) Math.pow(pixelX / 15F, 0.62)) * dim;
+                l += (k - l) * o;
+            }
+            float warm = 0.45F * o;                                      // less yellow, too
+            colors.lerp(new org.joml.Vector3f(l * (1F - 0.04F * PoolLight.white), l * (0.86F + 0.08F * PoolLight.white + 0.14F * warm), l * (0.62F + 0.24F * PoolLight.white + 0.38F * warm)), g);
         }
         // 0.52.0: standing in a zone without lamps, unlit places are really dark; from a lit hall they are only dimmer
         float t = Math.min(1F, pixelX / 5F);

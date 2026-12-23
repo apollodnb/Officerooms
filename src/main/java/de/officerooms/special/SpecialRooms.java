@@ -126,7 +126,7 @@ public final class SpecialRooms {
         // 0.46.0: new room types (content version 5), own hash stream, about a third of the remaining rooms
         if (p.cfg.v5() && !darkStorey(p, r.bottom) && r.cells >= 6) {
             double v = Hashing.unit(Hashing.hash(p.seed, rx, rz, 0x5EE, r.index));
-            if (v < NEW_ROOMS) {
+            if (v < NEW_ROOMS * (p.cfg.v15() ? 0.55 : 1)) {              // 0.57.0: more ordinary offices
                 return newRoom(r, Hashing.unit(Hashing.hash(p.seed, rx, rz, 0x5EF, r.index)));
             }
         }

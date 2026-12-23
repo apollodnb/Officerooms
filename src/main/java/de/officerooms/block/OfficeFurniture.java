@@ -178,15 +178,22 @@ public final class OfficeFurniture {
         s.put(at(f, 0, d, 0), p(DESK, f, 1));
         s.put(at(f, 1, d, 0), p(DESK, f, 2));
         s.put(at(f, 0, d, 1), p(COMPUTER, f, hash(master, 5) % 14 == 0 ? 1 : 0));   // 0.47.0: a screen saver still running
-        BlockState left = switch (hash(master, 1) % 5) {
+        BlockState left = switch (hash(master, 1) % 9) {                          // 0.57.0: more things on the desks
             case 0 -> p(PHONE, f, 0);
             case 1 -> p(PAPERS, f, 0);
             case 2 -> RoomDecorBlocks.decor(de.officerooms.furnish.Decor.DESK_LAMP, f);
+            case 3 -> RoomDecorBlocks.decor(de.officerooms.furnish.Decor.LETTER_TRAY, f);
+            case 4, 5 -> RoomDecorBlocks.decor(de.officerooms.furnish.Decor.BINDER_ROW, f);
+            case 6 -> RoomDecorBlocks.decor(de.officerooms.furnish.Decor.DESK_SUPPLIES, f);
             default -> Blocks.AIR.defaultBlockState();
         };
-        BlockState right = switch (hash(master, 2) % 4) {
-            case 0 -> p(MUG, f, 0);
-            case 1 -> p(PAPERS, f.getClockWise(), 0);
+        BlockState right = switch (hash(master, 2) % 12) {
+            case 0, 1 -> p(MUG, f, 0);
+            case 2, 3 -> p(PAPERS, f.getClockWise(), 0);
+            case 4 -> RoomDecorBlocks.decor(de.officerooms.furnish.Decor.PHOTO_FRAME, f);     // always the same empty room
+            case 5 -> RoomDecorBlocks.decor(de.officerooms.furnish.Decor.DESK_CALENDAR, f);   // always the 14th
+            case 6, 7 -> RoomDecorBlocks.decor(de.officerooms.furnish.Decor.DESK_SUPPLIES, f);
+            case 8 -> RoomDecorBlocks.decor(de.officerooms.furnish.Decor.LETTER_TRAY, f);
             default -> Blocks.AIR.defaultBlockState();
         };
         s.put(at(f, -1, d, 1), left);

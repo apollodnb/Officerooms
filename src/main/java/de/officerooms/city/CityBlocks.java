@@ -549,7 +549,7 @@ public final class CityBlocks {
         @Override
         public void entityInside(BlockState s, Level level, BlockPos pos, Entity e) {
             if (e instanceof ServerPlayer p && !p.isPassenger()) {
-                CityEvents.passage(p, pos, s.getValue(KIND));
+                de.officerooms.world.Travel.later(p, () -> CityEvents.passage(p, pos.immutable(), s.getValue(KIND)));
             }
         }
 

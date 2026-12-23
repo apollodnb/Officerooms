@@ -165,6 +165,9 @@ public final class RoomFurnisher {
             if (rng.chance(f.waterCoolerChance()) && !lightsOnly) {
                 waterCooler();
             }
+            if (!lightsOnly && p.cfg.v15()) {
+                corridorSigns();                                         // 0.57.0
+            }
             if (!lightsOnly && !dark && p.cfg.v6()) {
                 corridorDetails();                                       // 0.47.0
             }
@@ -200,8 +203,18 @@ public final class RoomFurnisher {
         if (dark) {
             lighting = "none";
         }
+        boolean v15 = p.cfg.v15() && !lightsOnly;
+        if (v15 && r.cells >= 30 && (type == RoomType.OPEN_OFFICE || type == RoomType.RECEPTION || type == RoomType.EMPTY)) {
+            columns();                                                   // 0.57.0
+        }
         switch (lightsOnly ? RoomType.EMPTY : type) {
-            case STANDARD_OFFICE -> standardOffice();
+            case STANDARD_OFFICE -> {
+                if (v15) {
+                    office15();
+                } else {
+                    standardOffice();
+                }
+            }
             case OPEN_OFFICE -> openOffice();
             case MEETING_ROOM -> meetingRoom();
             case BREAK_ROOM -> breakRoom();
@@ -219,6 +232,9 @@ public final class RoomFurnisher {
         }
         if (!lightsOnly && !dark && p.cfg.v6()) {
             wallDetails(type);                                           // 0.47.0
+        }
+        if (v15) {
+            details15(type);                                             // 0.57.0
         }
         if (!lightsOnly && p.cfg.modern() && rng.chance(0.004)) {
             onWall(Decor.SLIDE_ENTRANCE, 0);                             // 0.35.0: rare
@@ -242,6 +258,11 @@ public final class RoomFurnisher {
         }
         int x = new Rng(Hashing.hash(p.seed, rx, rz, 0xFC, r.index)).nextInt(1000);
         return r.cells <= 9 ? x >= 25 && x < 85 : x >= 20 && x < 70;
+    }
+
+    /** 0.57.0: whether an ordinary room becomes a restroom (used by the window planner, without furnishing). */
+    public static boolean restroom(long seed, int rx, int rz, Room r) {
+        return r.cells <= 30 && new Rng(Hashing.hash(seed, rx, rz, 0xFC, r.index)).nextInt(1000) < (r.cells <= 9 ? 25 : 20);
     }
 
     private RoomType extraType() {
@@ -997,7 +1018,7 @@ public final class RoomFurnisher {
     static final double WORKPLACE_GAP = 0.35;
 
     private void openOffice() {
-        int variant = rng.nextInt(3);
+        int variant = rng.nextInt(p.cfg.v15() ? 4 : 3);
         int facingA = rng.chance(0.5) ? 1 : 3;
         switch (variant) {
             case 0 -> {
@@ -1022,6 +1043,15 @@ public final class RoomFurnisher {
                             continue;
                         }
                         place(null, new Spec(Item.DESK, bx, bz, 1, 0, 0), new Spec(Item.CHAIR, bx, bz + 1, 3, 0, rng.nextInt(2)));
+                    }
+                }
+            }
+            case 3 -> {
+                // 0.57.0: a call centre: narrow booths side by side, back to back in long rows
+                int row = 0;
+                for (int bz = 2; bz < gd - 1; bz += row % 2 == 0 ? 5 : 3, row++) {
+                    for (int bx = 2; bx < gw - 1; bx += 3) {
+                        place(Item.WORKSTATION, bx, bz, row % 2 == 0 ? 1 : 3, null);
                     }
                 }
             }
@@ -1143,6 +1173,13 @@ public final class RoomFurnisher {
                     new Spec(Item.SINK, w[0] + 2 * DX[right], w[1] + 2 * DZ[right], n, 0, 0),
                     new Spec(Item.COUNTER, w[0] + 3 * DX[right], w[1] + 3 * DZ[right], n, 0, 0),
                     new Spec(Item.COFFEE, w[0] + 3 * DX[right], w[1] + 3 * DZ[right], n, 1, 0)};
+            if (p.cfg.v15()) {                                                // 0.57.0: cabinets on the wall above
+                Spec[] more = java.util.Arrays.copyOf(row, row.length + 3);
+                for (int k = 1; k <= 3; k++) {
+                    more[row.length + k - 1] = deco(w[0] + k * DX[right], w[1] + k * DZ[right], n, 2, Decor.WALL_CABINET);
+                }
+                row = more;
+            }
             if (place(lootId, row)) {
                 kitchen = true;
                 break;
@@ -1158,6 +1195,18 @@ public final class RoomFurnisher {
         int[] c = centerTile();
         if (c != null) {
             smallTable(c);
+        }
+        if (p.cfg.v15()) {                                                     // 0.57.0: more tables in bigger rooms, a sofa, a clock
+            for (int bz = 3; bz < gd - 2; bz += 5) {
+                for (int bx = 3; bx < gw - 2; bx += 6) {
+                    if (rng.chance(0.7) && in(bx, bz) && !near(bx, bz, 2)) {
+                        smallTable(new int[]{bx, bz});
+                    }
+                }
+            }
+            int colour = 2 + rng.nextInt(2);
+            wallRow(3, 2, (t, j) -> new Spec[]{new Spec(Item.SOFA, t[0], t[1], t[2], 0, colour)});
+            onWall(Decor.WALL_CLOCK, wallY(2));
         }
         boolean cooler = rng.chance(0.7);
         boolean vending = rng.chance(0.3);
@@ -1188,13 +1237,16 @@ public final class RoomFurnisher {
 
     private void archive() {
         String lootId = loot(RoomType.ARCHIVE);
+        if (p.cfg.v15()) {
+            rollingShelves();
+        }
         // Schubladenwände mit Lücken (ca. 35 % der Wandfelder), optional eine Mittelreihe.
         for (int[] w : wallTiles()) {
             if (rng.chance(0.35)) {
                 place(Item.DRAWER_STACK, w[0], w[1], w[2], lootId);
             }
         }
-        if (gd >= 7 && gw >= 7 && rng.chance(0.5)) {
+        if (gd >= 7 && gw >= 7 && !p.cfg.v15() && rng.chance(0.5)) {
             int bz = gd / 2;
             for (int bx = 2; bx < gw - 2; bx++) {
                 place(Item.DRAWER_STACK, bx, bz, 3, lootId);
@@ -1206,6 +1258,301 @@ public final class RoomFurnisher {
         for (int[] w : wallTiles()) {
             if (place(Item.WATER_COOLER, w[0], w[1], w[2], null)) {
                 return;
+            }
+        }
+    }
+
+    // -------------------------------------------------------------------------------------------
+    // 0.57.0 (content version 15): offices of every size, built-in cupboards, columns, signs, things left behind
+    // -------------------------------------------------------------------------------------------
+
+    /** Whether something already stands within {@code q} tiles. */
+    private boolean near(int bx, int bz, int q) {
+        for (int dz = -q; dz <= q; dz++) {
+            for (int dx = -q; dx <= q; dx++) {
+                int i = idx(bx + dx, bz + dz);
+                if (i >= 0 && occupied[i]) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** A desk away from the wall, the chair behind it, now and then two chairs for visitors. */
+    private boolean freeDesk(int[] w, RoomType type) {
+        int n = w[2];
+        int right = (n + 1) % 4;
+        int dx = w[0] + DX[n];
+        int dz = w[1] + DZ[n];
+        if (!place(null, new Spec(Item.CHAIR, w[0], w[1], n, 0, rng.nextInt(2)), new Spec(Item.DESK, dx, dz, opposite(n), 0, 0))) {
+            return false;
+        }
+        if (rng.chance(0.6)) {
+            for (int side = -1; side <= 1; side += 2) {
+                place(null, new Spec(Item.SIDE_CHAIR, dx + DX[n] * 2 + DX[right] * side, dz + DZ[n] * 2 + DZ[right] * side, opposite(n), 0, 1));
+            }
+        }
+        if (!place(Item.DRAWER, w[0] + DX[right] * 2, w[1] + DZ[right] * 2, n, loot(type))) {
+            place(Item.DRAWER, w[0] - DX[right] * 2, w[1] - DZ[right] * 2, n, loot(type));
+        }
+        return true;
+    }
+
+    private void office15() {
+        RoomType type = RoomType.STANDARD_OFFICE;
+        List<int[]> walls = wallTiles();
+        if (r.cells > 12) {                                                    // a team: pairs of desks in the middle
+            for (int bz = 4; bz < gd - 4; bz += 6) {
+                for (int bx = 3; bx < gw - 3; bx += 5) {
+                    if (rng.chance(0.12)) {
+                        continue;
+                    }
+                    place(null, new Spec(Item.DESK, bx, bz, 3, 0, 0), new Spec(Item.CHAIR, bx, bz - 1, 1, 0, rng.nextInt(2)),
+                            new Spec(Item.DESK, bx, bz + 1, 1, 0, 0), new Spec(Item.CHAIR, bx, bz + 2, 3, 0, rng.nextInt(2)));
+                }
+            }
+        }
+        int want = r.cells <= 6 ? 1 : r.cells <= 12 ? 2 + rng.nextInt(2) : 1 + rng.nextInt(2);
+        boolean free = r.cells <= 9 && rng.chance(0.55);
+        for (int[] w : walls) {
+            if (want <= 0) {
+                break;
+            }
+            if (free ? freeDesk(w, type) : deskAtWall(w, type)) {
+                want--;
+                free = false;
+            }
+        }
+        if (rng.chance(0.65)) {
+            cupboards(r.cells <= 6 ? 3 : 6, true);
+        }
+        if (r.cells > 9 && rng.chance(0.4)) {
+            onWallItem(Item.BOARD);
+        }
+        if (rng.chance(0.3)) {
+            onWallItem(Item.PRINTER);
+        }
+        if (rng.chance(0.4)) {
+            onWall(Decor.PLANT, 0);
+        }
+    }
+
+    private boolean onWallItem(Item it) {
+        for (int[] w : wallTiles()) {
+            if (place(it, w[0], w[1], w[2], null)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Built-in cupboards along a wall, up to three blocks high, with open shelf niches in between. */
+    private boolean cupboards(int maxLen, boolean high) {
+        List<int[]> walls = wallTiles();
+        for (int len = maxLen; len >= 2; len--) {
+            for (int[] w : walls) {
+                int n = w[2];
+                int right = (n + 1) % 4;
+                List<Spec> g = new ArrayList<>();
+                boolean ok = true;
+                for (int j = 0; j < len && ok; j++) {
+                    int bx = w[0] + DX[right] * j;
+                    int bz = w[1] + DZ[right] * j;
+                    ok = in(bx, bz) && !in(bx - DX[n], bz - DZ[n]);
+                    g.add(deco(bx, bz, n, 0, Decor.CUPBOARD_LOW));
+                    if (high) {
+                        g.add(deco(bx, bz, n, 1, (j + w[0] + w[1]) % 3 == 1 ? Decor.NICHE_MID : Decor.CUPBOARD_MID));
+                        if (r.clear >= 4) {
+                            g.add(deco(bx, bz, n, 2, Decor.CUPBOARD_TOP));
+                        }
+                    }
+                }
+                if (ok && place(null, g.toArray(new Spec[0]))) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** Columns every eight blocks in big rooms, from the floor to the ceiling. */
+    private void columns() {
+        if (rng.chance(0.25)) {
+            return;
+        }
+        for (int bz = 0; bz < gd; bz++) {
+            for (int bx = 0; bx < gw; bx++) {
+                int i = idx(bx, bz);
+                if ((gx0 + bx) % 8 != 0 || (gz0 + bz) % 8 != 0 || !interior[i] || keep[i] || noFurniture[i] || occupied[i]
+                        || bx % 7 == 3 && bz % 7 == 3 || bx % 11 == 5 && bz % 11 == 5) {
+                    continue;                                                    // never where a lamp hangs
+                }
+                boolean clear = true;
+                for (int d = 0; d < 4; d++) {
+                    clear &= in(bx + DX[d], bz + DZ[d]) && in(bx + 2 * DX[d], bz + 2 * DZ[d]);
+                }
+                if (!clear) {
+                    continue;
+                }
+                occupied[i] = true;
+                if (!pathOk()) {
+                    occupied[i] = false;
+                    continue;
+                }
+                for (int y = floorY; y <= topY; y++) {
+                    out.add(new Placement(Item.DECOR, wx(bx), y, wz(bz), 0, y == floorY ? Decor.COLUMN_BASE : y == topY ? Decor.COLUMN_TOP : Decor.COLUMN, null));
+                }
+            }
+        }
+    }
+
+    /** Rows of rolling shelves with a handwheel at the end. */
+    private void rollingShelves() {
+        boolean alongX = gw >= gd;
+        int lenA = alongX ? gd : gw;
+        int lenB = alongX ? gw : gd;
+        int across = alongX ? 1 : 0;
+        for (int a = 2; a < lenA - 1; a += 3) {
+            boolean before = false;
+            for (int b = 2; b < lenB - 1; b++) {
+                int bx = alongX ? b : a;
+                int bz = alongX ? a : b;
+                boolean ok = b % 13 != 7 && place(null, deco(bx, bz, across, 0, Decor.SHELF_LOW), deco(bx, bz, across, 1, Decor.SHELF_HIGH));
+                if (ok && !before) {                                             // the wheel looks along the row
+                    int out2 = alongX ? 2 : 3;
+                    place(null, deco(bx + DX[out2], bz + DZ[out2], out2, 0, Decor.SHELF_END));
+                }
+                before = ok;
+            }
+        }
+    }
+
+    /** Kind of the sign beside the door of room {@code q} (see {@link Decor#SIGN}), cheap: nothing is furnished for it. */
+    static int signKind(OfficePlanner p, int rx, int rz, Room q) {
+        de.officerooms.special.SpecialType st = de.officerooms.special.SpecialRooms.of(p, rx, rz, q);
+        switch (st) {
+            case NONE -> {
+            }
+            case LAST_MEETING, MEETING_SUITE -> {
+                return 3;
+            }
+            case CANTEEN, SAFE_ROOM -> {
+                return 4;
+            }
+            case SERVER_HALL -> {
+                return 5;
+            }
+            case MAIL_ROOM -> {
+                return 1;
+            }
+            case LECTURE_HALL, PRESENTATION_HALL -> {
+                return 7;
+            }
+            case LOBBY -> {
+                return 9;
+            }
+            default -> {
+                return 11;
+            }
+        }
+        RoomFurnisher f2 = new RoomFurnisher(p, rx, rz, q, true);
+        RoomType t = f2.extraType();
+        if (t == null) {
+            GenSettings.Furnishing f = p.cfg.furnishing();
+            t = RoomType.byId(pick(f2.rng, q.cells <= 9 ? f.smallRooms() : q.cells <= 30 ? f.mediumRooms() : f.largeRooms(), "empty"));
+        }
+        return switch (t) {
+            case STANDARD_OFFICE -> 1;
+            case OPEN_OFFICE -> 2;
+            case MEETING_ROOM -> 3;
+            case BREAK_ROOM -> 4;
+            case SERVER_ROOM -> 5;
+            case ARCHIVE -> 6;
+            case TRAINING_ROOM -> 7;
+            case EXECUTIVE_OFFICE -> 8;
+            case RECEPTION -> 9;
+            case RESTROOM -> 10;
+            default -> 0;
+        };
+    }
+
+    private void corridorSigns() {
+        int sector = Math.min(3, de.officerooms.room.Zones.colourOf(p, wx(0), wz(0), r));
+        for (int[] o : openings) {
+            if (Openings.type(o[3]) != Openings.DOOR) {
+                continue;
+            }
+            Room q = cellRoom(o[0] + DX[o[2]], o[1] + DZ[o[2]]);
+            if (q == null || q.kind != Room.Kind.ROOM) {
+                continue;
+            }
+            int first = Openings.start(o[3]);
+            int last = first + Openings.width(o[3]) - 1;
+            int code = Decor.SIGN + 16 * sector + signKind(p, rx, rz, q);
+            for (int pos : new int[]{last + 1, first - 1}) {
+                int lx = o[2] == 0 ? (o[0] + 1) * unit - 1 : o[2] == 2 ? o[0] * unit + 1 : o[0] * unit + pos;
+                int lz = o[2] == 1 ? (o[1] + 1) * unit - 1 : o[2] == 3 ? o[1] * unit + 1 : o[1] * unit + pos;
+                int bx = lx - gx0;
+                int bz = lz - gz0;
+                if (in(bx, bz) && !in(bx + DX[o[2]], bz + DZ[o[2]]) && place(null, deco(bx, bz, opposite(o[2]), 1, code))) {
+                    break;
+                }
+            }
+        }
+        Rng d = new Rng(Hashing.hash(p.seed, rx, rz, 0x5705, r.index));
+        for (int k = 0; k < 1 + r.cells / 22; k++) {
+            wallDetail(d, Decor.SIGN + 16 * sector + 15, 1);
+        }
+        if (r.cells > 14 && d.chance(0.25)) {
+            wallDetail(d, Decor.COPIER, 0);
+        }
+    }
+
+    /** Bins beside the desks, a copier, cupboards; in some rooms traces of people who left in a hurry; rarely something odd. */
+    private void details15(RoomType type) {
+        Rng d = new Rng(Hashing.hash(p.seed, rx, rz, 0x5706, r.index));
+        boolean desks = type == RoomType.STANDARD_OFFICE || type == RoomType.OPEN_OFFICE;
+        if (desks) {
+            for (Placement q : List.copyOf(out)) {
+                if (q.item() == Item.DESK && d.chance(0.4)) {
+                    int right = (q.facing() + 1) % 4;
+                    int side = d.chance(0.5) ? 2 : -2;
+                    place(null, deco(q.x() - baseX - gx0 + DX[right] * side, q.z() - baseZ - gz0 + DZ[right] * side, q.facing(), 0, Decor.WASTE_BIN));
+                }
+            }
+        }
+        if (type == RoomType.OPEN_OFFICE) {
+            for (int k = 0; k < 1 + r.cells / 60; k++) {
+                cupboards(6, true);
+                wallDetail(d, Decor.COPIER, 0);
+                onWall(Decor.PLANT, 0);
+            }
+        } else if (type == RoomType.MEETING_ROOM) {
+            cupboards(5, false);
+            onWall(Decor.PLANT, 0);
+        } else if (type == RoomType.BREAK_ROOM) {
+            onWall(Decor.WASTE_BIN, 0);
+        } else if (type == RoomType.ARCHIVE || type == RoomType.EMPTY && d.chance(0.3)) {
+            for (int k = 0; k < 2 + d.nextInt(3); k++) {
+                wallDetail(d, d.chance(0.3) ? Decor.MOVING_BOX : Decor.MOVING_BOX_CLOSED, 0);
+            }
+        }
+        if ((desks || type == RoomType.MEETING_ROOM || type == RoomType.EMPTY) && d.chance(0.08)) {
+            int[] left = {Decor.CHAIR_FALLEN, Decor.FLOOR_PAPERS, Decor.MOVING_BOX, Decor.FLOOR_PAPERS, Decor.WASTE_BIN_TIPPED, Decor.FLOOR_PAPERS};
+            int n = 3 + d.nextInt(3);
+            for (int k = 0, t = 0; k < n && t < 40; t++) {
+                int bx = d.nextInt(gw);
+                int bz = d.nextInt(gd);
+                if (in(bx, bz) && place(null, deco(bx, bz, d.nextInt(4), 0, left[k % left.length]))) {
+                    k++;
+                }
+            }
+        }
+        if (desks || type == RoomType.MEETING_ROOM) {
+            double u = d.nextDouble();
+            if (u < 0.22) {
+                wallDetail(d, u < 0.06 ? Decor.CLOCK_BACKWARDS : Decor.WALL_CLOCK, wallY(2));
             }
         }
     }
@@ -1432,7 +1779,8 @@ public final class RoomFurnisher {
     private Result atrium() {
         Atrium a = r.atrium;
         boolean litAtrium = rng.chance(f.atriumLitChance());
-        if (!litAtrium || de.officerooms.special.SpecialRooms.darkStorey(p, a.s0)) {
+        boolean ceilingOnly = !litAtrium && p.cfg.v15();                       // 0.57.0: the ceiling can always be made out: it is closed
+        if (!litAtrium && !ceilingOnly || de.officerooms.special.SpecialRooms.darkStorey(p, a.s0)) {
             return new Result(RoomType.ATRIUM, "dark", List.of());
         }
         int top = p.yOf(a.s0, a.clear);
@@ -1448,7 +1796,7 @@ public final class RoomFurnisher {
             }
         }
         for (int o = 1; o < a.storeys; o++) {
-            if (a.walk[o] == null) {
+            if (ceilingOnly || a.walk[o] == null) {
                 continue;
             }
             boolean galleryLit = rng.chance(0.7);

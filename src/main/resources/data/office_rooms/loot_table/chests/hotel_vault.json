@@ -186,6 +186,15 @@
      "name": "office_rooms:special_event_detector"
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "office_rooms:room_key_000"
+    }
+   ]
   }
  ]
 }

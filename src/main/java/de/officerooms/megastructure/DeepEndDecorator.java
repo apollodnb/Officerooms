@@ -70,7 +70,7 @@ public final class DeepEndDecorator {
                 }
                 int x0 = baseX + s.vault[0] + 1, z0 = baseZ + s.vault[1] + 1, x1 = baseX + s.vault[2] - 1, z1 = baseZ + s.vault[3] - 1;
                 chest(p, level, chunk, new BlockPos(x1, walk, z0), Direction.WEST, "deep_end_vault");
-                chest(p, level, chunk, new BlockPos(x0, walk, z0), Direction.EAST, "deep_end_crate");
+                chest(p, level, chunk, new BlockPos(x0, walk, z0), Direction.EAST, "deep_end_vault");
                 lectern(level, chunk, new BlockPos(x1, walk, z1), Direction.WEST, 3);
                 for (int x = x0 + 1; x <= x1 - 1; x++) {                      // the filters along the back wall
                     if (in(chunk, x, z0)) {

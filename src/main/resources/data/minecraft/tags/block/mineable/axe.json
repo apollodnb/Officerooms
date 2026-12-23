@@ -125,6 +125,25 @@
   "office_rooms:galleria_palm_crown",
   "office_rooms:galleria_xmas_tree",
   "office_rooms:galleria_flamingo",
-  "office_rooms:galleria_picket_fence"
+  "office_rooms:galleria_picket_fence",
+  "office_rooms:office_letter_tray",
+  "office_rooms:office_binder_row",
+  "office_rooms:office_desk_supplies",
+  "office_rooms:office_photo_frame",
+  "office_rooms:office_desk_calendar",
+  "office_rooms:office_waste_bin",
+  "office_rooms:office_waste_bin_tipped",
+  "office_rooms:office_moving_box",
+  "office_rooms:office_moving_box_closed",
+  "office_rooms:office_floor_papers",
+  "office_rooms:office_chair_fallen",
+  "office_rooms:office_clock_backwards",
+  "office_rooms:office_cupboard_low",
+  "office_rooms:office_cupboard_mid",
+  "office_rooms:office_cupboard_top",
+  "office_rooms:office_niche_mid",
+  "office_rooms:office_wall_cabinet",
+  "office_rooms:office_room_sign",
+  "office_rooms:office_sector_sign"
  ]
 }

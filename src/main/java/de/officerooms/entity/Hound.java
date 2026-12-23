@@ -226,7 +226,7 @@ public class Hound extends Monster implements software.bernie.geckolib.animatabl
 
     @Override
     public int getAmbientSoundInterval() {
-        return 200;
+        return 420;                                                      // 0.57.0: was 200
     }
 
     @Override

@@ -42,7 +42,13 @@ final class MegBuilder {
 
     // --- helpers -------------------------------------------------------------------------------------------------
 
+    /** 0.57.0: only turning the furniture of an existing base, nothing else is touched. */
+    private boolean turning;
+
     private void set(int x, int y, int z, BlockState s) {
+        if (turning) {
+            return;
+        }
         l.setBlock(new BlockPos(x, y, z), s, 2);
     }
 
@@ -77,20 +83,60 @@ final class MegBuilder {
         return s;
     }
 
-    /** A Refurbished Furniture block facing d (or the stand-in when that mod is not installed). */
+    /**
+     * A Refurbished Furniture block whose user side looks towards d (or the stand-in when that mod is not installed).
+     * 0.57.0: that mod names the side the back points to (only the microwave names its front).
+     */
     private BlockState furn(String id, Direction d, BlockState fallback) {
         Block blk = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("refurbished_furniture", id));
         if (blk == null || blk == Blocks.AIR) {
             return fallback;
         }
         BlockState s = blk.defaultBlockState();
-        return d == null ? s : with(s, "facing", d.getSerializedName());
+        return d == null ? s : with(s, "facing", (id.endsWith("microwave") ? d : d.getOpposite()).getSerializedName());
     }
 
     private void put(int x, int y, int z, BlockState s) {
+        if (turning) {
+            turn(new BlockPos(x, y, z), s);
+            return;
+        }
         set(x, y, z, s);
         if (s.getBlock().builtInRegistryHolder().key().location().getNamespace().equals("refurbished_furniture")) {
             rf.add(new BlockPos(x, y, z));
+        }
+    }
+
+    /** Turns the piece at p around if it still stands exactly as an older version of the base left it. */
+    private void turn(BlockPos p, BlockState want) {
+        BlockState now = l.getBlockState(p);
+        Property<?> facing = null;
+        for (Property<?> q : want.getProperties()) {
+            if (q.getName().equals("facing")) {
+                facing = q;
+            }
+        }
+        if (facing == null || !now.is(want.getBlock()) || !want.getBlock().builtInRegistryHolder().key().location().getNamespace().equals("refurbished_furniture")
+                || !(want.getValue(facing) instanceof Direction w) || now.getValue(facing) != w.getOpposite()) {
+            return;
+        }
+        BlockState s = with(now, "facing", w.getSerializedName());
+        for (Property<?> q : want.getProperties()) {
+            if (q.getName().equals("type")) {
+                s = with(s, "type", want.getValue(q).toString().toLowerCase(java.util.Locale.ROOT));      // the bath
+            }
+        }
+        l.setBlock(p, s, 2 | 16);
+        rf.add(p);
+    }
+
+    private void join() {
+        for (BlockPos p : rf) {                                             // let sofas, tables and counters join up
+            BlockState s = l.getBlockState(p);
+            BlockState n = Block.updateFromNeighbourShapes(s, l, p);
+            if (n != s) {
+                l.setBlock(p, n, 2);
+            }
         }
     }
 
@@ -162,6 +208,17 @@ final class MegBuilder {
             set(40, Y + 1, 34, f(MegBlocks.VITRINE::get, E).setValue(MegBlocks.IDX, 11));
             set(40, Y + 7, 34, b(MegBlocks.LIGHT::get));
         }
+        if (from < 4) {                                                     // 0.57.0: sofas, chairs, computers the right way round
+            turning = true;
+            reception();
+            lounge();
+            kitchen();
+            conference();
+            restWing();
+            corridorAndOffices();
+            turning = false;
+            join();
+        }
     }
 
     void build() {
@@ -196,13 +253,7 @@ final class MegBuilder {
         conference();
         restWing();
         corridorAndOffices();
-        for (BlockPos p : rf) {                                             // let sofas, tables and counters join up
-            BlockState s = l.getBlockState(p);
-            BlockState n = Block.updateFromNeighbourShapes(s, l, p);
-            if (n != s) {
-                l.setBlock(p, n, 2);
-            }
-        }
+        join();
     }
 
     private void vestibule() {
@@ -484,7 +535,7 @@ final class MegBuilder {
         set(62, Y + 6, 35, b(MegBlocks.SHOWER::get));
         set(66, Y + 6, 35, b(MegBlocks.SHOWER::get));
         fill(64, Y + 1, 34, 64, Y + 4, 36, b(MegBlocks.GLASS::get));
-        put(69, Y + 1, 31, with(furn("white_bath", S, air), "type", "top"));
+        put(69, Y + 1, 31, with(furn("white_bath", S, air), "type", "head"));
         put(69, Y + 1, 32, with(furn("white_bath", S, air), "type", "bottom"));
         put(70, Y + 1, 35, furn("white_basin", W, air));
         for (int x = 61; x <= 63; x++) {

@@ -108,6 +108,15 @@
      "name": "office_rooms:you_are_here_pin"
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "office_rooms:ticket_stub"
+    }
+   ]
   }
  ]
 }

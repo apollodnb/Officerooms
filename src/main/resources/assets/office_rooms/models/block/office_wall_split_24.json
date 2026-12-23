@@ -1,0 +1,12 @@
+{
+ "parent": "minecraft:block/cube",
+ "textures": {
+  "north": "office_rooms:block/wallpaper_mint",
+  "south": "office_rooms:block/office_wainscot",
+  "east": "office_rooms:block/wallpaper_mint",
+  "west": "office_rooms:block/wallpaper_mint",
+  "up": "minecraft:block/quartz_block_side",
+  "down": "minecraft:block/quartz_block_side",
+  "particle": "office_rooms:block/wallpaper_mint"
+ }
+}

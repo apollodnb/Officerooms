@@ -156,11 +156,19 @@ public final class Liminal {
 
     // --- creatures you hear first -------------------------------------------------------------------------------
 
+    private static long lastHound = -100000;
+
     /** Plays the creature's own sound where it appeared, loud enough to carry through a few rooms. */
     public static void herald(ServerLevel level, Mob mob) {
         ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
         if (id == null || !id.getNamespace().equals("office_rooms")) {
             return;
+        }
+        if (id.getPath().equals("hound")) {                              // 0.57.0: they come and go often; not every one announces itself
+            if (level.getGameTime() - lastHound < 2400 && level.getGameTime() >= lastHound || level.random.nextFloat() > 0.4F) {
+                return;
+            }
+            lastHound = level.getGameTime();
         }
         SoundEvent s = switch (id.getPath()) {
             case "hound" -> ModSounds.HOUND_GROWL.get();

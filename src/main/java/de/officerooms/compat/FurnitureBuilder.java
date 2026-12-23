@@ -235,10 +235,9 @@ public final class FurnitureBuilder {
             return true;
         }
         boolean any = false;
-        BlockState tile = de.officerooms.block.RoomDecorBlocks.decor(de.officerooms.furnish.Decor.WALL_TILE, dir(pl.facing()));
         for (int h = 0; h < pl.variant(); h++) {
             if (de.officerooms.block.Atmos.isOfficeWall(level.getBlockState(pos.above(h)))) {
-                set(level, pos.above(h), tile);
+                set(level, pos.above(h), de.officerooms.block.OfficeDetails.tiled(level.getBlockState(pos.above(h)), dir(pl.facing())));   // 0.57.0: only on this side
                 any = true;
             }
         }

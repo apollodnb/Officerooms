@@ -49,9 +49,13 @@ public class UndersidePortalBlock extends Block {
 
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (!(entity instanceof ServerPlayer p) || p.isPassenger()) {
-            return;
+        if (entity instanceof ServerPlayer p && !p.isPassenger()) {
+            BlockPos at = pos.immutable();
+            de.officerooms.world.Travel.later(p, () -> travel(state, level, at, p));
         }
+    }
+
+    private static void travel(BlockState state, Level level, BlockPos pos, ServerPlayer p) {
         long now = level.getGameTime();
         if (p.getPersistentData().getLong(COOLDOWN) > now) {
             return;

@@ -188,9 +188,37 @@ public final class RoomDecorBlocks {
         piece("scrawl_warning", MapColor.NONE, SoundType.WOOL, 0, Fx.NONE, 0, 0, 15.8, 16, 16, 16);
         piece("blood_hand", MapColor.NONE, SoundType.WOOL, 0, Fx.NONE, 0, 0, 15.8, 16, 16, 16);
         piece("blood_streak", MapColor.NONE, SoundType.WOOL, 0, Fx.NONE, 0, 0, 15.8, 16, 16, 16);
+        // 0.57.0: the offices in more detail
+        piece("office_letter_tray", MapColor.COLOR_BLACK, SoundType.METAL, 0, Fx.NONE, 3, 0, 4, 13, 8, 13);
+        piece("office_binder_row", MapColor.COLOR_BLUE, SoundType.WOOL, 0, Fx.NONE, 2, 0, 5, 15, 9, 13);
+        piece("office_desk_supplies", MapColor.COLOR_BLACK, SoundType.METAL, 0, Fx.NONE, 3, 0, 4, 14, 4, 11);
+        piece("office_photo_frame", MapColor.WOOD, SoundType.WOOD, 0, Fx.NONE, 4, 0, 8, 12, 7, 11);
+        piece("office_desk_calendar", MapColor.SNOW, SoundType.WOOL, 0, Fx.NONE, 4, 0, 7, 12, 7, 11);
+        piece("office_waste_bin", MapColor.COLOR_GRAY, SoundType.METAL, 0, Fx.NONE, 5, 0, 5, 11, 9, 11);
+        piece("office_waste_bin_tipped", MapColor.COLOR_GRAY, SoundType.METAL, 0, Fx.NONE, 2, 0, 1, 14, 6, 15);
+        piece("office_moving_box", MapColor.WOOD, SoundType.WOOL, 0, Fx.NONE, 2, 0, 3, 14, 9, 13);
+        piece("office_moving_box_closed", MapColor.WOOD, SoundType.WOOL, 0, Fx.NONE, 2, 0, 3, 14, 9, 13);
+        piece("office_floor_papers", MapColor.SNOW, SoundType.WOOL, 0, Fx.NONE, 1, 0, 1, 15, 0.5, 15);
+        piece("office_chair_fallen", MapColor.COLOR_BLACK, SoundType.WOOL, 0, Fx.NONE, 2, 0, 0, 14, 14, 15);
+        piece("office_clock_backwards", MapColor.SNOW, SoundType.WOOD, 0, Fx.TICK, 3, 3, 15, 13, 13, 16);
+        piece("office_cupboard_low", MapColor.SNOW, SoundType.WOOD, 0, Fx.NONE, 0, 0, 2, 16, 16, 16);
+        piece("office_cupboard_mid", MapColor.SNOW, SoundType.WOOD, 0, Fx.NONE, 0, 0, 2, 16, 16, 16);
+        piece("office_cupboard_top", MapColor.SNOW, SoundType.WOOD, 0, Fx.NONE, 0, 0, 2, 16, 16, 16);
+        piece("office_niche_mid", MapColor.SNOW, SoundType.WOOD, 0, Fx.NONE, 0, 0, 2, 16, 16, 16);
+        piece("office_column_base", MapColor.QUARTZ, SoundType.STONE, 0, Fx.NONE, 0, 0, 0, 16, 16, 15.99);
+        piece("office_column", MapColor.QUARTZ, SoundType.STONE, 0, Fx.NONE, 1, 0, 1, 15, 16, 15);
+        piece("office_column_top", MapColor.QUARTZ, SoundType.STONE, 0, Fx.NONE, 0, 0, 0, 16, 16, 15.99);
+        piece("office_copier", MapColor.SAND, SoundType.METAL, 0, Fx.NONE, 0, 0, 2, 15, 15, 15);
+        piece("office_rolling_shelf_low", MapColor.METAL, SoundType.METAL, 0, Fx.NONE, 0, 0, 1, 16, 16, 15);
+        piece("office_rolling_shelf_high", MapColor.METAL, SoundType.METAL, 0, Fx.NONE, 0, 0, 1, 16, 16, 15);
+        piece("office_rolling_shelf_end", MapColor.METAL, SoundType.METAL, 0, Fx.NONE, 0, 0, 14.5, 16, 16, 16);
+        piece("office_wall_cabinet", MapColor.SNOW, SoundType.WOOD, 0, Fx.NONE, 0, 2, 8, 16, 16, 16);
     }
 
     public static BlockState decor(int index, Direction front) {
+        if (index >= de.officerooms.furnish.Decor.SIGN) {
+            return OfficeDetails.sign(index - de.officerooms.furnish.Decor.SIGN, front);          // 0.57.0
+        }
         return DECOR.get(index).get().defaultBlockState().setValue(DecorBlock.FACING, front);
     }
 

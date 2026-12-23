@@ -38,6 +38,7 @@ public final class OfficeRooms {
         de.officerooms.megastructure.LightsOutBlocks.init();              // 0.45.0
         de.officerooms.megastructure.HomeBlocks.init();                   // 0.46.0
         de.officerooms.block.RoomKit.init();                              // 0.46.0
+        de.officerooms.block.OfficeDetails.init();                        // 0.57.0
         de.officerooms.block.Atmos.init();                                // 0.47.0
         de.officerooms.block.Vertical.init();                             // 0.49.0
         de.officerooms.megastructure.DeepRegistry.init(modEventBus);      // 0.51.0

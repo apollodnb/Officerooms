@@ -1,0 +1,12 @@
+{
+ "parent": "minecraft:block/cube",
+ "textures": {
+  "north": "minecraft:block/quartz_block_side",
+  "south": "office_rooms:block/restroom_wall_tile",
+  "east": "minecraft:block/quartz_block_side",
+  "west": "minecraft:block/quartz_block_side",
+  "up": "minecraft:block/quartz_block_side",
+  "down": "minecraft:block/quartz_block_side",
+  "particle": "minecraft:block/quartz_block_side"
+ }
+}

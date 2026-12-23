@@ -26,8 +26,6 @@ public final class AtriumPlanner {
     }
 
     public static List<Atrium> plan(GenSettings cfg, Rng rng, int storeys) {
-        int ru = cfg.regionUnits();
-        int pitch = cfg.pitch();
         GenSettings.Atria a = cfg.atria();
         List<Atrium> out = new ArrayList<>();
         if (a.classes().isEmpty() || storeys < 5) {
@@ -42,34 +40,48 @@ public final class AtriumPlanner {
         }
         int attempts = (int) Math.round(storeys * a.density() * (cfg.v5() ? 3.4 : 1.0));   // 0.46.0: about 2.5x as many atria in new worlds (overlaps drop some)
         for (int i = 0; i < attempts; i++) {
-            GenSettings.AtriumClass c = pick(a.classes(), totalWeight, rng);
-            int w = rng.range(c.minW(), c.maxW());
-            int d = rng.range(c.minD(), c.maxD());
-            if (rng.chance(0.5)) {
-                int t = w;
-                w = d;
-                d = t;
+            attempt(cfg, a, a.classes(), totalWeight, rng, storeys, true, out);
+        }
+        if (cfg.v15()) {                                                       // 0.57.0: a few more, deep and empty; all others stay as they were
+            for (int i = 0; i < storeys * 14 / 100; i++) {
+                attempt(cfg, a, GenSettings.DEEP_ATRIA, 4, rng, storeys, false, out);
             }
-            w = Math.max(2, Math.min(w, ru - 2));
-            d = Math.max(2, Math.min(d, ru - 2));
-            int h = rng.range(Math.max(c.minH(), cfg.baseHeight() + 1), Math.max(c.maxH(), c.minH()));
-            int k = (h + 1 + pitch - 1) / pitch;
-            int maxK = storeys - 3;
-            if (k > maxK) {
-                k = maxK;
-                h = Math.min(h, k * pitch - 1);
-            }
-            int s0 = rng.range(1, storeys - 2 - k);
-            int ux = rng.range(1, ru - 1 - w);
-            int uz = rng.range(1, ru - 1 - d);
-            if (overlaps(out, ux, uz, w, d, s0, k)) {
-                continue;
-            }
-            Atrium at = new Atrium(out.size(), c.name(), ux, uz, w, d, s0, k, h);
-            planGalleries(at, a, rng, pitch, cfg.baseHeight());
-            out.add(at);
         }
         return out;
+    }
+
+    private static void attempt(GenSettings cfg, GenSettings.Atria a, List<GenSettings.AtriumClass> classes, int totalWeight, Rng rng, int storeys,
+                                boolean galleries, List<Atrium> out) {
+        int ru = cfg.regionUnits();
+        int pitch = cfg.pitch();
+        GenSettings.AtriumClass c = pick(classes, totalWeight, rng);
+        int w = rng.range(c.minW(), c.maxW());
+        int d = rng.range(c.minD(), c.maxD());
+        if (rng.chance(0.5)) {
+            int t = w;
+            w = d;
+            d = t;
+        }
+        w = Math.max(2, Math.min(w, ru - 2));
+        d = Math.max(2, Math.min(d, ru - 2));
+        int h = rng.range(Math.max(c.minH(), cfg.baseHeight() + 1), Math.max(c.maxH(), c.minH()));
+        int k = (h + 1 + pitch - 1) / pitch;
+        int maxK = storeys - 3;
+        if (k > maxK) {
+            k = maxK;
+            h = Math.min(h, k * pitch - 1);
+        }
+        int s0 = rng.range(1, storeys - 2 - k);
+        int ux = rng.range(1, ru - 1 - w);
+        int uz = rng.range(1, ru - 1 - d);
+        if (overlaps(out, ux, uz, w, d, s0, k)) {
+            return;
+        }
+        Atrium at = new Atrium(out.size(), c.name(), ux, uz, w, d, s0, k, h);
+        if (galleries) {
+            planGalleries(at, a, rng, pitch, cfg.baseHeight());
+        }
+        out.add(at);
     }
 
     private static GenSettings.AtriumClass pick(List<GenSettings.AtriumClass> list, int total, Rng rng) {
