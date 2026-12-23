@@ -3,6 +3,40 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.51.0
+
+**Level 37.1, "The Deep End"**, beneath the Poolrooms, and **the Poolrooms in a new light**. The Deep End only
+appears in worlds made with 0.51.0 or newer; the brighter Poolrooms appear wherever Poolrooms chunks are generated
+from now on.
+
+- **The Deep End:** five storeys under every Poolrooms site, a neglected copy of them, built after the descriptions on
+  the Backrooms wikis: haphazard rooms, murky deep green water everywhere, mixed tiles (white, dark blue, yellowed,
+  grey), cracked and missing tiles, filthy grout, unfinished halls of bare concrete with rebar and plank bridges,
+  long narrow channels under a low ceiling that end blind, arcades in shallow water, and rooms joined by small
+  half-submerged tunnels with one block of air. The only light comes from sparse glowing openings in the walls and
+  cold strips in the channel ceilings.
+- **The way in:** somewhere in the Poolrooms, in a dark corner without lamps, an extremely deep pool with a sign
+  (DEEP END, NO DIVING). At its bottom there is a dark opening. Swim down.
+- **The way out:** a spiral staircase that climbs up into a drained pool of the Poolrooms.
+- **Stale air:** after two minutes down there you are lightly poisoned. A gas mask with a filter keeps it out.
+- **Facelings:** people with empty faces. They wander the ledges and swim the pools, and now and then one follows you
+  for a while. They never attack.
+- **The filtration room:** the vault of the Deep End, a concrete box standing in the water of the pool hall farthest
+  from the way in (security door level 3). It holds the eleventh artifact, the **Rusted Drain Plug**, a
+  **Rebreather** (hold it in either hand to breathe under water) and the night shift's log.
+- Notes of the construction crew on lecterns, crates with supplies on the ledges.
+- **Any artifacts for the key:** the Key Blank now takes any five different artifacts, the Underside Key the blank and
+  any five more. However many artifacts there are, you still need ten.
+- **The Poolrooms, brighter (from your photos):** cream-white tiles with fine grey grout, larger floor tiles,
+  turquoise water, a bright warm base light and a cream haze while you are inside. Leave them and it fades back to
+  the old darkness. The Deep End stays dark.
+- The M.E.G. base gets an eleventh vitrine and the Deep End on its survey board (existing bases too).
+- The Wayfinder can point to the Deep End (its well).
+- Quests: "The Deep End" and its artifact join the megastructure chapter, plus "Count the Turns", "Somebody Behind
+  You" and "Rebreather". The Key Blank and Underside Key quests explain the new rule.
+
+---
+
 ## 0.50.0
 
 **The M.E.G. base: the executive floor at the very top of the Office Rooms.** Works in existing worlds too (the base

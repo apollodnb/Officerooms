@@ -22,6 +22,7 @@ public final class ClientSetup {
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
+        PoolLight.init();                                              // 0.51.0
         ClientAudio.register();
         RoomReverb.register();                                     // 0.31.0
         PoolFx.register();
@@ -67,6 +68,8 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.OBSERVER.get(), ctx -> new GeoMobRenderer<>(ctx, "observer", 0.0F, 1.0F, false, false));
         event.registerEntityRenderer(ModEntities.HOUND.get(), ctx -> new GeoMobRenderer<>(ctx, "hound", 0.5F, 1.0F, false, false));
         event.registerEntityRenderer(ModEntities.SKINSTEALER.get(), SkinstealerRenderer::new);                       // 0.45.0
+        event.registerEntityRenderer(de.officerooms.megastructure.DeepRegistry.FACELING.get(),
+                ctx -> new GeoMobRenderer<>(ctx, "faceling", 0.5F, 1.0F, false, false));                         // 0.51.0
         event.registerEntityRenderer(ModEntities.ARANEA.get(), ctx -> new GeoMobRenderer<>(ctx, "aranea_membri", 1.2F, 1.0F, false, false));
         event.registerEntityRenderer(ModEntities.MASCOT.get(), ctx -> new GeoMobRenderer<>(ctx, "mascot", 0.8F, 1.0F, false, false));
         event.registerEntityRenderer(ModEntities.SMILER.get(), ctx -> new GeoMobRenderer<>(ctx, "smiler", 0.0F, 1.0F, false, false));

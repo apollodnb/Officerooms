@@ -1,0 +1,39 @@
+package de.officerooms.client;
+
+import de.officerooms.megastructure.DeepEndEvents;
+import net.minecraft.client.Minecraft;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
+/**
+ * 0.51.0: the Poolrooms are bright. While the player stands in the Poolrooms biome, the light of the whole view is
+ * lifted to a soft, sunny base level and the haze turns cream; it fades back over about two seconds when you leave
+ * (the offices and the Deep End stay as dark as before).
+ */
+public final class PoolLight {
+
+    /** 0 = normal office darkness, 1 = full Poolrooms light. */
+    public static volatile float amount;
+    /** 0 = elsewhere, 1 = in the Deep End (darker, greener, closer haze). */
+    public static volatile float deep;
+
+    private PoolLight() {
+    }
+
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.NORMAL, false, ClientTickEvent.Post.class, e -> {
+            Minecraft mc = Minecraft.getInstance();
+            boolean in = mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.POOL_BIOME);
+            float target = in ? 1F : 0F;
+            amount += (target - amount) * 0.06F;
+            if (Math.abs(target - amount) < 0.002F) {
+                amount = target;
+            }
+            boolean d = mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.BIOME);
+            deep += ((d ? 1F : 0F) - deep) * 0.06F;
+            if (Math.abs((d ? 1F : 0F) - deep) < 0.002F) {
+                deep = d ? 1F : 0F;
+            }
+        });
+    }
+}

@@ -71,6 +71,11 @@ public final class MobSpawner {
                 if (p.lightsOut.at(player.getBlockX(), player.getBlockY(), player.getBlockZ()) != null) {
                     continue;                                       // 0.46.0: only the loudspeaker Flayed live in Lights Out
                 }
+                de.officerooms.megastructure.DeepEnd.Site deep = p.pools.deepAt(player.getBlockX(), player.getBlockY(), player.getBlockZ());
+                if (deep != null) {
+                    deepEnd(level, p, deep, player);                  // 0.51.0: only Facelings live in the Deep End
+                    continue;
+                }
                 if (p.cfg.v8() && de.officerooms.world.Liminal.safeAt(p, player.getBlockX(), player.getBlockY(), player.getBlockZ())) {
                     continue;                                       // 0.49.0: nothing appears while you rest in a safe room
                 }
@@ -353,6 +358,41 @@ public final class MobSpawner {
             mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null);
             level.addFreshEntity(mob);
             de.officerooms.world.Liminal.herald(level, mob);                 // 0.49.0: you hear it first
+            return;
+        }
+    }
+
+    /** 0.51.0: up to three Facelings around a player in the Deep End, on ledges or at the surface of the water. */
+    private static void deepEnd(ServerLevel level, OfficePlanner p, de.officerooms.megastructure.DeepEnd.Site s, ServerPlayer player) {
+        EntityType<de.officerooms.entity.Faceling> type = de.officerooms.megastructure.DeepRegistry.FACELING.get();
+        if (level.getEntities(type, player.getBoundingBox().inflate(48, 16, 48), e -> e.isAlive()).size() >= 3
+                || level.random.nextDouble() > 0.35) {
+            return;
+        }
+        int baseX = s.rx * p.regionBlocks;
+        int baseZ = s.rz * p.regionBlocks;
+        for (int attempt = 0; attempt < 16; attempt++) {
+            double a = level.random.nextDouble() * Math.PI * 2;
+            double d = 14 + level.random.nextDouble() * 26;
+            int x = (int) Math.floor(player.getX() + Math.cos(a) * d);
+            int z = (int) Math.floor(player.getZ() + Math.sin(a) * d);
+            if (x < baseX + 4 || z < baseZ + 4 || x > baseX + p.regionBlocks - 5 || z > baseZ + p.regionBlocks - 5) {
+                continue;
+            }
+            BlockPos ledge = new BlockPos(x, s.yBase + de.officerooms.megastructure.DeepEnd.WALK, z);
+            BlockPos water = new BlockPos(x, s.yBase + de.officerooms.megastructure.DeepEnd.WL, z);
+            BlockPos pos = level.getBlockState(ledge.below()).isSolid() ? ledge : level.getFluidState(water).isSource() ? water : null;
+            if (pos == null || !level.isPositionEntityTicking(pos) || level.getNearestPlayer(x + 0.5, pos.getY(), z + 0.5, 12, false) != null
+                    || !level.getBlockState(pos.above()).isAir() || !level.getBlockState(pos.above(2)).isAir() && pos == ledge) {
+                continue;
+            }
+            de.officerooms.entity.Faceling f = type.create(level);
+            if (f == null) {
+                return;
+            }
+            f.moveTo(x + 0.5, pos.getY(), z + 0.5, level.random.nextFloat() * 360F, 0F);
+            f.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null);
+            level.addFreshEntity(f);
             return;
         }
     }

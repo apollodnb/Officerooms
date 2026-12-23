@@ -70,6 +70,9 @@ public final class Milestones {
                     Megastructures.Kind k = Megastructures.kindOf(pl, pl.regionOf(p.getBlockX()), pl.regionOf(p.getBlockZ()));
                     if (k != Megastructures.Kind.NONE) {
                         grant(p, "discover_" + k.name().toLowerCase(Locale.ROOT));
+                        if (pl.pools.deepAt(p.getBlockX(), p.getBlockY(), p.getBlockZ()) != null) {
+                            grant(p, "discover_deep_end");                // 0.51.0
+                        }
                     }
                     // 0.38.0: the top floor of the cinema and the top storey of the hotel
                     var cs = pl.cinema.at(p.getBlockX(), p.getBlockY(), p.getBlockZ());

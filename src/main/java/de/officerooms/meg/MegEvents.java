@@ -51,14 +51,14 @@ public final class MegEvents {
     private static final String RETURN = "office_rooms_meg_return";
     /** Ten vitrines, one for each artifact. */
     static final String[] VITRINES = {"chlorine_pearl", "faded_photograph", "thread_of_the_maze", "room_key_000", "humming_fuse",
-            "party_smile_badge", "ticket_stub", "you_are_here_pin", "captains_compass", "main_breaker_handle"};
+            "party_smile_badge", "ticket_stub", "you_are_here_pin", "captains_compass", "main_breaker_handle", "rusted_drain_plug"};
     static final String[] VITRINE_HOME = {"the Poolrooms", "the Neighbourhood", "the Maze", "the Hotel", "the Industrial Complex",
-            "Level Fun", "the Abandoned Cinema", "the Dead Mall", "the SS Fun", "Lights Out"};
+            "Level Fun", "the Abandoned Cinema", "the Dead Mall", "the SS Fun", "Lights Out", "the Deep End"};
     /** Checklist: name and the advancement that marks it as found. */
     private static final String[][] PLACES = {{"Poolrooms", "discover_poolrooms"}, {"Neighbourhood", "discover_neighbourhood"},
             {"Maze", "discover_maze"}, {"Hotel", "discover_hotel"}, {"Industrial Complex", "discover_industrial"},
             {"Level Fun", "discover_level_fun"}, {"Cinema", "discover_cinema"}, {"Dead Mall", "discover_mall"},
-            {"Lights Out", "discover_lights_out"}, {"SS Fun", "ship_boarded"}};
+            {"Lights Out", "discover_lights_out"}, {"SS Fun", "ship_boarded"}, {"The Deep End", "discover_deep_end"}};
 
     private record Ride(long at, boolean up, BlockPos from) {
     }
@@ -418,6 +418,13 @@ public final class MegEvents {
         if (d.built >= MegData.VERSION) {
             return;
         }
+        if (d.built > 0) {
+            new MegBuilder(meg).upgrade(d.built);
+            d.built = MegData.VERSION;
+            d.setDirty();
+            updateVitrines(meg, d);
+            return;
+        }
         try {
             new MegBuilder(meg).build();
         } catch (RuntimeException ex) {
@@ -444,7 +451,7 @@ public final class MegEvents {
     }
 
     private static void updateVitrines(ServerLevel meg, MegData d) {
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < VITRINES.length; i++) {
             BlockPos pos = new BlockPos(40, MegBase.Y + 1, 23 + i);
             BlockState s = meg.getBlockState(pos);
             boolean f = d.found.contains(VITRINES[i]);

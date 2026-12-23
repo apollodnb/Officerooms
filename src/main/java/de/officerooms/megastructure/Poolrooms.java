@@ -110,6 +110,10 @@ public final class Poolrooms {
         public boolean modern;
         /** 0.48.0 (content version 7): round halls, domes, curved passages, light shafts and dark zones. */
         public boolean v7;
+        /** 0.51.0 (content version 9): the Deep End (Level 37.1) beneath, its well (6 x 6, corner) and exit (centre). */
+        public boolean v9;
+        public int wellX = -1, wellZ = -1, exitX = -1, exitZ = -1;
+        public DeepEnd.Site deep;
         /** 0.48.0: light shafts (off of the skylight block, 0 = none), aged tiles, dark zones (for tests and spawns). */
         final byte[] sunTop = new byte[W * W];
         final boolean[] aged = new boolean[W * W];
@@ -366,7 +370,19 @@ public final class Poolrooms {
         }
         int b = r.kind == Room.Kind.ATRIUM && r.atrium != null ? r.atrium.s0 : r.bottom;
         int t = r.kind == Room.Kind.ATRIUM && r.atrium != null ? r.atrium.top() : r.top();
-        return t >= s.s0 && b <= s.s0 + STOREYS - 1;
+        int lo = s.deep != null ? s.s0 - DeepEnd.STOREYS : s.s0;           // 0.51.0: the Deep End below
+        return t >= lo && b <= s.s0 + STOREYS - 1;
+    }
+
+    /** 0.51.0: the Deep End at this position (inside its band), or null. */
+    public DeepEnd.Site deepAt(int x, int y, int z) {
+        Site s = site(p.regionOf(x), p.regionOf(z));
+        if (s == null || s.deep == null || !s.deep.inBand(y)) {
+            return null;
+        }
+        int lx = x - s.rx * p.regionBlocks;
+        int lz = z - s.rz * p.regionBlocks;
+        return lx != 0 && lz != 0 ? s.deep : null;
     }
 
     /** Ob die Weltposition im Band einer Fundstelle liegt (und nicht auf deren Bürowandlinie). */
@@ -374,7 +390,7 @@ public final class Poolrooms {
         int rx = p.regionOf(x);
         int rz = p.regionOf(z);
         Site s = site(rx, rz);
-        if (s == null || !s.inBand(y)) {
+        if (s == null || !(s.inBand(y) || s.deep != null && s.deep.inBand(y))) {
             return false;
         }
         int lx = x - rx * p.regionBlocks;
@@ -396,11 +412,16 @@ public final class Poolrooms {
             return null;
         }
         Hashing.Rng rng = new Hashing.Rng(Hashing.hash(p.seed, rx, rz, 0x9002, 0));
-        int s0 = rng.range(lo, hi);
+        boolean v9 = p.cfg.modern() && p.cfg.v7() && p.cfg.v9() && hi > lo + DeepEnd.STOREYS;
+        int s0 = rng.range(v9 ? lo + DeepEnd.STOREYS : lo, hi);       // 0.51.0: room for the Deep End beneath
         Site s = new Site(rx, rz, s0, p.floorY(s0) + 1);
         s.modern = p.cfg.modern();
         s.v7 = s.modern && p.cfg.v7();
+        s.v9 = v9;
         new Builder(s, rng).run();
+        if (s.v9 && s.wellX >= 0 && s.exitX >= 0) {
+            s.deep = DeepEnd.build(s, p.floorY(s0 - DeepEnd.STOREYS) + 1);
+        }
         return s;
     }
 
@@ -503,10 +524,89 @@ public final class Poolrooms {
                     }
                 }
             }
+            if (s.v9) {
+                deepSpots();                                                   // 0.51.0
+            }
         }
 
         static int area(int[] r) {
             return (r[2] - r[0]) * (r[3] - r[1]);
+        }
+
+        /** 0.51.0: whether the area [x0, x0 + n) x [z0, z0 + n) (plus a margin of 2) is plain open hall floor. */
+        boolean plain(int x0, int z0, int n) {
+            if (x0 < 12 || z0 < 12 || x0 + n > W - 12 || z0 + n > W - 12) {
+                return false;
+            }
+            for (int z = z0 - 1; z < z0 + n + 1; z++) {
+                for (int x = x0 - 1; x < x0 + n + 1; x++) {
+                    int i = Site.i(x, z);
+                    if (s.kind[i] != K_OPEN || s.ceil[i] < FLOOR + 6 || s.pool[i] != 0 || s.maze[i] != M_NONE || s.stairK[i] != 0
+                            || s.slideRole[i] != 0 || s.deco[i] != 0 || s.balcony[i] || s.sunTop[i] != 0 || s.drained[i]) {
+                        return false;
+                    }
+                }
+            }
+            return Math.abs(x0 + n / 2 - s.hallX) > n + 4 || Math.abs(z0 + n / 2 - s.hallZ) > n + 4;
+        }
+
+        /**
+         * 0.51.0: the way down to the Deep End (an extremely deep pool with a dark opening at the bottom, in a dark
+         * corner without lamps, the tiles aged) and the way back up (a drained pool with the spiral staircase in it).
+         */
+        void deepSpots() {
+            Hashing.Rng r = new Hashing.Rng(Hashing.hash(s.yBase * 7L + 9, s.rx, s.rz, 0x9371, 0));
+            for (int attempt = 0; attempt < 3000 && s.wellX < 0; attempt++) {
+                int x = r.range(12, W - 18);
+                int z = r.range(12, W - 18);
+                if (plain(x, z, 6)) {
+                    s.wellX = x;
+                    s.wellZ = z;
+                }
+            }
+            for (int attempt = 0; attempt < 3000 && s.wellX >= 0 && s.exitX < 0; attempt++) {
+                int x = r.range(14, W - 15);
+                int z = r.range(14, W - 15);
+                if (Math.abs(x - s.wellX) + Math.abs(z - s.wellZ) >= 50 && plain(x - 2, z - 2, 5)) {
+                    s.exitX = x;
+                    s.exitZ = z;
+                }
+            }
+            if (s.wellX < 0 || s.exitX < 0) {
+                s.wellX = -1;
+                s.exitX = -1;
+                return;
+            }
+            for (int z = s.wellZ - 4; z < s.wellZ + 10; z++) {
+                for (int x = s.wellX - 4; x < s.wellX + 10; x++) {
+                    int i = Site.i(x, z);
+                    s.lights[i] = false;
+                    s.dark[i] = true;
+                    boolean in = x >= s.wellX && x < s.wellX + 6 && z >= s.wellZ && z < s.wellZ + 6;
+                    if (in) {
+                        s.pool[i] = (byte) (FLOOR - 1);
+                        s.lantern[i] = false;
+                    } else if (s.kind[i] == K_OPEN && s.pool[i] == 0) {
+                        s.aged[i] = true;
+                    }
+                }
+            }
+            for (int z = s.exitZ - 2; z <= s.exitZ + 2; z++) {
+                for (int x = s.exitX - 2; x <= s.exitX + 2; x++) {
+                    int i = Site.i(x, z);
+                    s.pool[i] = 2;
+                    s.drained[i] = true;
+                    s.lantern[i] = false;
+                    s.aged[i] = true;
+                }
+            }
+            s.chests.removeIf(c -> near(c.lx(), c.lz()));
+            s.lecterns.removeIf(c -> near(c.lx(), c.lz()));
+        }
+
+        boolean near(int lx, int lz) {
+            return lx >= s.wellX - 3 && lx <= s.wellX + 8 && lz >= s.wellZ - 3 && lz <= s.wellZ + 8
+                    || Math.abs(lx - s.exitX) <= 4 && Math.abs(lz - s.exitZ) <= 4;
         }
 
         /** BSP-Teilung von [x0,x1) × [z0,z1); Trennwände liegen auf einer Linie. */

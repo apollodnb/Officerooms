@@ -16,7 +16,9 @@ import de.officerooms.room.Room;
 public final class Megastructures {
 
     public enum Kind {
-        NONE, POOLROOMS, NEIGHBOURHOOD, MAZE, HOTEL, INDUSTRIAL, LEVEL_FUN, CINEMA, MALL, LIGHTS_OUT
+        NONE, POOLROOMS, NEIGHBOURHOOD, MAZE, HOTEL, INDUSTRIAL, LEVEL_FUN, CINEMA, MALL, LIGHTS_OUT,
+        /** 0.51.0: beneath a Poolrooms site (never a region kind of its own). */
+        DEEP_END
     }
 
     private Megastructures() {
@@ -61,6 +63,11 @@ public final class Megastructures {
 
     /** 0.41.0 (/locate markers): entrance point {x, y, z} of the megastructure of this kind in region (rx, rz), or null if the region has none. */
     public static int[] anchor(OfficePlanner p, Megastructures.Kind kind, int rx, int rz) {
+        if (kind == Kind.DEEP_END) {                                        // 0.51.0: its entrance is the well in the Poolrooms
+            var s = kindOf(p, rx, rz) == Kind.POOLROOMS ? p.pools.site(rx, rz) : null;
+            return s == null || s.deep == null ? null
+                    : new int[]{rx * p.regionBlocks + s.wellX + 3, s.yBase + Poolrooms.FLOOR + 1, rz * p.regionBlocks + s.wellZ + 3};
+        }
         if (kind == Kind.NONE || kindOf(p, rx, rz) != kind) {
             return null;
         }

@@ -29,8 +29,11 @@ public final class OfficeRoomsSkyEffects extends DimensionSpecialEffects {
 
     @Override
     public Vec3 getBrightnessDependentFogColor(Vec3 fogColor, float brightness) {
-        return HAZE;
+        float a = PoolLight.amount;                                     // 0.51.0: cream haze in the Poolrooms
+        return a <= 0F ? HAZE : HAZE.lerp(POOL_HAZE, a);
     }
+
+    public static final Vec3 POOL_HAZE = new Vec3(0.86, 0.85, 0.78);
 
     /**
      * 0.16.0: a much steeper light curve. Full lamp light stays as it is, but everything further away from a lamp
@@ -47,7 +50,16 @@ public final class OfficeRoomsSkyEffects extends DimensionSpecialEffects {
         // blackouts and the STOP of Lights Out stay dark
         float lift = 0.2F + 0.3F * Math.min(1F, b * 5F);                 // 0.47.3: 50 % / 20 % (user: another 10 %)
         f = f + (1F - f) * lift;
+        float a = PoolLight.amount;
         colors.mul(f * dim);
+        if (a > 0F) {
+            // 0.51.0: the Poolrooms: a bright, slightly warm base light everywhere (the colour coming in is ~black where
+            // no lamp reaches, so it needs a floor, not a factor); lamps still add on top
+            float x = Math.max(colors.x(), 0.70F * a * dim);
+            float y = Math.max(colors.y(), 0.68F * a * dim);
+            float z = Math.max(colors.z(), 0.60F * a * dim);
+            colors.set(x + (1F - x) * 0.15F * a, y + (1F - y) * 0.14F * a, z + (0.95F - z) * 0.10F * a);
+        }
     }
 
     @Override

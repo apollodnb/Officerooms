@@ -2,21 +2,21 @@
 
 *An endless office full of empty halls, strange megastructures and things that move when you're not looking. You feel alone. Unfortunately, you're not.*
 
-**NEW in 0.50.0: the M.E.G. base.** Cut an M.E.G. keycard with the Key Blank, hold it when you call an elevator, and ride all the way up to the executive floor: a safe, hypermodern high-security base with a lounge above the fog, a kitchen, a spa, sleep pods, a dog by the fire, a wandering quartermaster, vitrines for your artifacts, and four corner offices for you and your friends. Plus new quest chapters (Curiosities II, M.E.G.).
+**NEW in 0.51.0: Level 37.1, the Deep End.** Dive through the dark opening at the bottom of an extremely deep pool and find a rotten copy of the Poolrooms beneath them: murky water everywhere, broken tiles, blind channels, half-flooded tunnels, stale air, and the Facelings. Plus brighter, turquoise Poolrooms and an eleventh artifact (any ten artifacts make the key now).
 
-*0.49.0: three times as many ways between floors, the Wayfinder, room hums, haze, wall marks and safe rooms.*
+*0.50.0: the M.E.G. base, the executive floor at the very top.*
 
 ## Your goal in one minute
 
 1. **Get in.** Drop **sand onto a sculk sensor**. A Liminal Rift opens and pulls you into the Office Rooms.
 2. **Survive the offices.** Grey carpet, humming lights, corridors that go on forever, and creatures that hunt you. Food, water and gear lie in desks, cabinets and hidden rooms. Caution tape on a wall means you can walk through it.
 3. **Find the ten artifacts.** Each one lies in one of the big places (megastructures) hidden in the offices, usually in a vault behind a security door. You open those doors with Level Access Cards.
-4. **Build the Underside Key.** First, five artifacts make a **Key Blank**. Then the blank and the other five make the **Underside Key**.
+4. **Build the Underside Key.** First, any five different artifacts make a **Key Blank**. Then the blank and five more make the **Underside Key**.
 5. **Go down.** Use the key on the **bedrock under the lowest floor** and fall into the void. Below it is **The Underside** and the thing that lives there. Defeat it to get out.
 
 **The quest book (FTB Quests, optional) walks you through all of it, step by step.** Survivor notes scattered through the offices tell you how each place works.
 
-## The ten artifacts
+## The artifacts
 
 | Artifact | Where |
 |---|---|
@@ -30,6 +30,7 @@
 | You Are Here | The Dead Mall: the department store on the top floor |
 | Captain's Compass | The SS Fun =): the captain's chest on deck 10. You board the ship through a departure gate in the offices |
 | Main Breaker Handle | Lights Out: the Wages Office in the middle of the yard |
+| Rusted Drain Plug | The Deep End (Level 37.1, under the Poolrooms): the filtration room behind a level 3 door |
 
 **Tip:** `/locate structure office_rooms:<name>` works for every megastructure, and Explorer's Compass does too.
 

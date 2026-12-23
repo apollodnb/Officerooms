@@ -30,8 +30,11 @@ public final class OfficeFog {
             return;
         }
         float far = e.getFarPlaneDistance();
-        e.setNearPlaneDistance(far * 0.3F);
-        e.setFarPlaneDistance(far * 0.97F);
+        float a = PoolLight.amount;                                    // 0.51.0: the Poolrooms: a clear, bright view
+        float d = PoolLight.deep;                                      // 0.51.0: the Deep End: murk close by
+        float near = 0.3F + 0.45F * a - 0.25F * d;
+        e.setNearPlaneDistance(far * near);
+        e.setFarPlaneDistance(far * (0.97F - 0.45F * d));
         e.setCanceled(true);
     }
 
@@ -40,8 +43,13 @@ public final class OfficeFog {
             return;
         }
         float dim = de.officerooms.hazard.BlackoutState.dim;
-        e.setRed(0.20F * dim);
-        e.setGreen(0.19F * dim);
-        e.setBlue(0.16F * dim);
+        float a = PoolLight.amount;
+        float d = PoolLight.deep;
+        float r = 0.20F + (0.86F - 0.20F) * a + (0.04F - 0.20F) * d;
+        float g = 0.19F + (0.85F - 0.19F) * a + (0.08F - 0.19F) * d;
+        float b = 0.16F + (0.76F - 0.16F) * a + (0.07F - 0.16F) * d;
+        e.setRed(r * dim);
+        e.setGreen(g * dim);
+        e.setBlue(b * dim);
     }
 }

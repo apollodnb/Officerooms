@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "bottom": "office_rooms:block/deep_tile_grey",
+  "top": "office_rooms:block/deep_tile_grey",
+  "side": "office_rooms:block/deep_tile_grey"
+ }
+}

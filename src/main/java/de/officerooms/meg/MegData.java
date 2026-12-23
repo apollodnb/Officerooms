@@ -18,7 +18,7 @@ import net.minecraft.world.level.saveddata.SavedData;
  */
 public class MegData extends SavedData {
 
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;               // 0.51.0: eleventh vitrine (the Deep End)
     public int built;
     public final UUID[] owners = new UUID[4];
     public final Set<String> found = new HashSet<>();
