@@ -97,6 +97,8 @@ public class WayfinderItem extends Item {
                 level.playSound(null, player.blockPosition(), SoundEvents.LODESTONE_COMPASS_LOCK, SoundSource.PLAYERS, 0.6F, 1.2F);
                 save(stack, tag);
                 player.displayClientMessage(cityStatus(k, t, player), true);
+            } else {
+                player.displayClientMessage(Component.literal(CITY_NAMES[c] + ": not in this part of the city.").withStyle(ChatFormatting.GRAY), true);
             }
             return;
         }
@@ -155,8 +157,9 @@ public class WayfinderItem extends Item {
     }
 
     private static final de.officerooms.city.CityPlan.Kind[] CITY = {de.officerooms.city.CityPlan.Kind.TOWER, de.officerooms.city.CityPlan.Kind.HOTEL,
-            de.officerooms.city.CityPlan.Kind.CINEMA, de.officerooms.city.CityPlan.Kind.MALL, de.officerooms.city.CityPlan.Kind.OFFICES};
-    private static final String[] CITY_NAMES = {"The tallest tower", "Way out: HOTEL", "Way out: CINEMA", "Way out: MALL", "Way out: OFFICES"};
+            de.officerooms.city.CityPlan.Kind.CINEMA, de.officerooms.city.CityPlan.Kind.MALL, de.officerooms.city.CityPlan.Kind.OFFICES,
+            de.officerooms.city.CityPlan.Kind.SHOPS, de.officerooms.city.CityPlan.Kind.SCHOOL, de.officerooms.city.CityPlan.Kind.HOSPITAL, de.officerooms.city.CityPlan.Kind.BASE};
+    private static final String[] CITY_NAMES = {"The tallest tower", "Way out: HOTEL", "Way out: CINEMA", "Way out: MALL", "Way out: OFFICES", "Shopping street", "School", "Hospital", "M.E.G. Base Beta"};
 
     private static Component cityStatus(int k, int[] t, Entity e) {
         return Component.literal(CITY_NAMES[k % CITY.length] + ": " + Math.round(Math.hypot(t[0] - e.getX(), t[2] - e.getZ())) + " m").withStyle(ChatFormatting.AQUA);

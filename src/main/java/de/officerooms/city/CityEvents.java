@@ -65,6 +65,13 @@ public final class CityEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> DISTANT = reg("city.distant");
     public static final DeferredHolder<SoundEvent, SoundEvent> SILENCE = reg("city.broken");
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> RADIO = reg("city.radio");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAR = reg("city.car");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TRAIN = reg("city.train");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GEIGER = reg("city.geiger");
+    public static final DeferredHolder<EntityType<?>, EntityType<CityCar>> CAR_ENTITY = ModEntities.ENTITIES.register("city_car",
+            () -> EntityType.Builder.<CityCar>of(CityCar::new, net.minecraft.world.entity.MobCategory.MISC).sized(2F, 1.5F).clientTrackingRange(10).updateInterval(2).noSave().build("city_car"));
+
     private static final int BREAK_RADIUS = 64;
     private static final int BREAK_TICKS = 20 * 150;
     private static volatile CityPlan plan = new CityPlan(0, false);
@@ -166,13 +173,120 @@ public final class CityEvents {
             if (p.getBlockY() >= CityPlan.floorY(CityPlan.T_VAULT) && plan.kind(CityPlan.cell(p.getBlockX()), CityPlan.cell(p.getBlockZ())) == CityPlan.Kind.TOWER) {
                 Milestones.grant(p, "level_11_top");
             }
+            places(l, p);
+            if (p.getBlockY() > CityPlan.G - 4) {
+                cars(l, p);
+            }
             spawn(l, p, DeepRegistry.FACELING.get(), 9);
             spawn(l, p, ModEntities.HOUND.get(), 2);
             if (l.random.nextInt(22) == 0) {
                 double a = l.random.nextDouble() * Math.PI * 2;
-                l.playSound(null, p.getX() + Math.cos(a) * 30, p.getY() + 6, p.getZ() + Math.sin(a) * 30, DISTANT.get(), SoundSource.AMBIENT, 2.2F,
+                l.playSound(null, p.getX() + Math.cos(a) * 30, p.getY() + 6, p.getZ() + Math.sin(a) * 30, p.getBlockY() < CityPlan.G - 6 ? TRAIN.get() : DISTANT.get(), SoundSource.AMBIENT, 2.2F,
                         0.9F + l.random.nextFloat() * 0.2F);
             }
+        }
+    }
+
+    /** 0.53.0: milestones of the special places, and the radiation of the power plant. */
+    private static void places(ServerLevel l, ServerPlayer p) {
+        int cx = CityPlan.cell(p.getBlockX());
+        int cz = CityPlan.cell(p.getBlockZ());
+        int lx = Math.floorMod(p.getBlockX(), CityPlan.CELL);
+        int lz = Math.floorMod(p.getBlockZ(), CityPlan.CELL);
+        int y = p.getBlockY();
+        if (y < CityPlan.G - 8 && (plan.line(cx) || plan.places && Math.floorMod(cz, 3) == 0)) {
+            Milestones.grant(p, "level_11_subway");
+        }
+        boolean in = lx > 18 && lz > 24 && lz < 61;
+        switch (plan.kind(cx, cz)) {
+            case SCHOOL -> {
+                if (in) {
+                    Milestones.grant(p, "level_11_school");
+                }
+            }
+            case HOSPITAL -> {
+                if (in) {
+                    Milestones.grant(p, "level_11_hospital");
+                }
+            }
+            case BASE -> {
+                if (in) {
+                    Milestones.grant(p, "level_11_base");
+                }
+            }
+            case SKY -> {
+                if (y > CityPlan.G + 60) {
+                    Milestones.grant(p, "level_11_sky");
+                }
+            }
+            case PLANT -> {
+                if (lx > 16 && lz > 16) {
+                    Milestones.grant(p, "level_11_plant");
+                    radiation(l, p, lz > 41);
+                }
+            }
+            default -> {
+            }
+        }
+    }
+
+    private static final String DOSE = "office_rooms_city_dose";
+
+    private static void radiation(ServerLevel l, ServerPlayer p, boolean inside) {
+        l.playSound(null, p.blockPosition(), GEIGER.get(), SoundSource.AMBIENT, inside ? 0.9F : 0.4F, 1F);
+        int t = p.getPersistentData().getInt(DOSE) + 1;
+        p.getPersistentData().putInt(DOSE, t);
+        if (!inside) {
+            return;
+        }
+        if (t % 5 == 0) {
+            p.displayClientMessage(Component.literal("The air tastes of metal.").withStyle(ChatFormatting.DARK_GREEN), true);
+        }
+        ItemStack head = p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD);
+        if (head.getItem() instanceof de.officerooms.item.HazardHeadgear h && h.gasMask && de.officerooms.item.HazardHeadgear.filter(head) > 0) {
+            if (t % 3 == 0) {
+                de.officerooms.item.HazardHeadgear.useFilter(head);
+            }
+        } else if (!p.isCreative()) {
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER, 60, 1, false, true, true));
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 600, 0, false, true, true));
+        }
+    }
+
+    /** Up to six empty cars on the lanes around a player; they appear where nobody is looking. */
+    private static void cars(ServerLevel l, ServerPlayer p) {
+        for (CityCar c : l.getEntities(CAR_ENTITY.get(), p.getBoundingBox().inflate(200, 40, 200), net.minecraft.world.entity.Entity::isAlive)) {
+            if (!l.isPositionEntityTicking(c.blockPosition()) && !c.observed()) {
+                c.discard();                                                   // drove out of the world that is still awake
+            }
+        }
+        if (l.getEntities(CAR_ENTITY.get(), p.getBoundingBox().inflate(96, 40, 96), net.minecraft.world.entity.Entity::isAlive).size() >= 6) {
+            return;
+        }
+        for (int t = 0; t < 8; t++) {
+            boolean ns = l.random.nextBoolean();
+            boolean back = l.random.nextBoolean();
+            boolean parked = l.random.nextInt(3) == 0;
+            int cx = CityPlan.cell(p.getBlockX()) + l.random.nextInt(3) - 1;
+            int cz = CityPlan.cell(p.getBlockZ()) + l.random.nextInt(3) - 1;
+            double along = 20 + l.random.nextInt(38);
+            double lane = parked ? (back ? 11.9 : 4.1) : back ? 10.5 : 5.5;
+            double x = cx * CityPlan.CELL + (ns ? lane : along);
+            double z = cz * CityPlan.CELL + (ns ? along : lane);
+            if (!ns && plan.canal(cz) || p.distanceToSqr(x, p.getY(), z) < 24 * 24 || !l.isPositionEntityTicking(BlockPos.containing(x, CityPlan.G + 1, z))) {
+                continue;
+            }
+            CityCar c = CAR_ENTITY.get().create(l);
+            if (c == null) {
+                return;
+            }
+            // right-hand traffic: south and west on the low side of the street, north and east on the high side
+            c.place(x, CityPlan.G + 1, z, ns ? (back ? 180F : 0F) : (back ? -90F : 90F), l.random.nextInt(CityBlocks.CarModel.PAINTS), parked);
+            if (c.observed() || !l.getEntities(CAR_ENTITY.get(), c.getBoundingBox().inflate(3), net.minecraft.world.entity.Entity::isAlive).isEmpty()) {
+                continue;
+            }
+            l.addFreshEntity(c);
+            return;
         }
     }
 
@@ -312,7 +426,7 @@ public final class CityEvents {
         switch (k[0]) {
             case "chest" -> {
                 String rf = k[1].equals("city_shop") ? "oak_crate" : "dark_oak_drawer";
-                BlockState s = k[1].equals("city_vault") ? Canvas.st("city_safe", d) : Canvas.st("refurbished_furniture:" + rf, d.getOpposite());
+                BlockState s = k[1].equals("city_medic") || k[1].equals("city_base") || k[1].equals("city_plant") ? Canvas.st("city_filing_cabinet", d) : k[1].equals("city_vault") ? Canvas.st("city_safe", d) : Canvas.st("refurbished_furniture:" + rf, d.getOpposite());
                 level.setBlock(pos, s.isAir() ? Canvas.st("city_filing_cabinet", d) : s, 2);
                 if (level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity be) {
                     be.setLootTable(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(OfficeRoomsIds.MOD_ID, "chests/" + k[1])), plan.seed ^ pos.asLong());
@@ -328,6 +442,7 @@ public final class CityEvents {
                 String[] q = k[1].split(";");
                 level.setBlock(pos, Canvas.st("refurbished_furniture:" + q[0], d, q.length > 1 ? q[1] : null), 2);
             }
+            case "billboard" -> level.setBlock(pos, Canvas.st("city_billboard", d), 2);
             case "sign" -> MegaDecorator.sign(level, pos, d, k[1].split("\\|"));
             case "door3" -> {
                 var lower = ModBlocks.SECURITY_DOOR.get().defaultBlockState().setValue(DoorBlock.FACING, d).setValue(SecurityDoorBlock.LEVEL, 3);

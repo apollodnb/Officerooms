@@ -36,6 +36,26 @@ class CityPlanTest {
     }
 
     @Test
+    void specialPlacesExistAndThePlantIsRare() {
+        CityPlan p = new CityPlan(4711, true);
+        Map<CityPlan.Kind, Integer> n = new EnumMap<>(CityPlan.Kind.class);
+        int stations = 0;
+        for (int x = -100; x < 100; x++) {
+            for (int z = -100; z < 100; z++) {
+                n.merge(p.kind(x, z), 1, Integer::sum);
+                stations += p.station(x, z) ? 1 : 0;
+                assertTrue(!(p.station(x, z) && p.canal(z)), "station under a canal");
+            }
+        }
+        System.out.println("city 0.53.0: " + n + " stations " + stations);
+        for (CityPlan.Kind k : new CityPlan.Kind[]{CityPlan.Kind.SHOPS, CityPlan.Kind.SCHOOL, CityPlan.Kind.HOSPITAL, CityPlan.Kind.BASE, CityPlan.Kind.SKY}) {
+            assertTrue(n.getOrDefault(k, 0) > 40000 / 25 / 10, k + " too rare: " + n);
+        }
+        int plants = n.getOrDefault(CityPlan.Kind.PLANT, 0);
+        assertTrue(plants > 5 && plants < 120, "power plants: " + plants);
+    }
+
+    @Test
     void arrivalIsOnASuburbanRoadAndTowersAreFound() {
         CityPlan p = new CityPlan(4711, false);
         for (int i = -20; i <= 20; i++) {

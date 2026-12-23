@@ -141,6 +141,38 @@ public final class CityBlocks {
             hard(MapColor.WOOD, SoundType.WOOD)));
     public static final DeferredHolder<Block, Block> TANK = shell("city_water_tank", MapColor.WOOD);
     public static final DeferredHolder<Block, Block> TANK_ROOF = piece("city_water_tank_roof", MapColor.COLOR_GRAY, 0, 0, 0, 0, 16, 8, 16);
+    // --- 0.53.0: subway, canals, school, hospital, base, plant
+    public static final DeferredHolder<Block, Block> RAIL = reg("city_rail", () -> new DecorBlock(hard(MapColor.STONE, SoundType.METAL), Shapes.block()));
+    public static final DeferredHolder<Block, Block> SUBWAY_TILE = shell("city_subway_tile", MapColor.QUARTZ);
+    public static final DeferredHolder<Block, Block> SUBWAY_TILE_LINE = shell("city_subway_tile_line", MapColor.COLOR_GREEN);
+    public static final DeferredHolder<Block, Block> TACTILE = shell("city_tactile", MapColor.COLOR_YELLOW);
+    public static final DeferredHolder<Block, Block> SUBWAY_SIGN = reg("city_subway_sign", () -> new Post(hard(MapColor.COLOR_GREEN, SoundType.METAL).noOcclusion().lightLevel(s -> s.getValue(Tall.UPPER) ? 9 : 0)));
+    public static final DeferredHolder<Block, Block> TRAIN_PANEL = shell("city_train_panel", MapColor.METAL);
+    public static final DeferredHolder<Block, Block> TRAIN_WINDOW = reg("city_train_window", () -> new net.minecraft.world.level.block.TransparentBlock(hard(MapColor.NONE, SoundType.GLASS).noOcclusion()
+            .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
+    public static final DeferredHolder<Block, Block> TRAIN_SEAT = piece("city_train_seat", MapColor.COLOR_ORANGE, 0, 0, 0, 5, 16, 16, 16);
+    public static final DeferredHolder<Block, Block> RAILING = piece("city_railing", MapColor.METAL, 0, 0, 0, 0, 16, 16, 2);
+    public static final DeferredHolder<Block, Block> CANAL_WALL = shell("city_canal_wall", MapColor.STONE);
+    public static final DeferredHolder<Block, Block> SIDEWALK_STAIRS = reg("city_sidewalk_stairs", () -> new net.minecraft.world.level.block.StairBlock(CONCRETE_GREY.get().defaultBlockState(),
+            hard(MapColor.COLOR_LIGHT_GRAY, SoundType.STONE)));
+    public static final DeferredHolder<Block, Block> LOCKER = reg("city_locker", () -> new Tall(hard(MapColor.COLOR_GREEN, SoundType.METAL).noOcclusion()));
+    public static final DeferredHolder<Block, Block> CHALKBOARD = reg("city_chalkboard", () -> new Parts(hard(MapColor.COLOR_GREEN, SoundType.WOOD).noOcclusion(), 0, 0, 14, 16, 16, 16));
+    public static final DeferredHolder<Block, Block> HOSPITAL_BED = reg("city_hospital_bed", () -> new Parts(hard(MapColor.SNOW, SoundType.METAL).noOcclusion(), 0, 0, 0, 16, 11, 16));
+    public static final DeferredHolder<Block, Block> IV_STAND = piece("city_iv_stand", MapColor.METAL, 0, 6, 0, 6, 10, 16, 10);
+    public static final DeferredHolder<Block, Block> CURTAIN = piece("city_curtain", MapColor.COLOR_LIGHT_GREEN, 0, 0, 0, 7, 16, 16, 9);
+    public static final DeferredHolder<Block, Block> WHEELCHAIR = piece("city_wheelchair", MapColor.COLOR_BLACK, 0, 2, 0, 1, 14, 16, 15);
+    public static final DeferredHolder<Block, Block> SURGERY_LAMP = piece("city_surgery_lamp", MapColor.SNOW, 13, 2, 6, 2, 14, 16, 14);
+    public static final DeferredHolder<Block, Block> RADIO = reg("city_radio", () -> new Radio(hard(MapColor.COLOR_GREEN, SoundType.METAL).noOcclusion().lightLevel(s -> 5)));
+    public static final DeferredHolder<Block, Block> RADIATION_SIGN = piece("city_radiation_sign", MapColor.COLOR_YELLOW, 0, 2, 0, 6, 14, 16, 10);
+    public static final DeferredHolder<Block, Block> FENCE = piece("city_fence", MapColor.METAL, 0, 0, 0, 7, 16, 16, 9);
+    public static final DeferredHolder<Block, Block> CONTROL_ROD = shell("city_control_rod", MapColor.METAL);
+    public static final DeferredHolder<Block, Block> RED_PANEL = shell("city_red_panel", MapColor.COLOR_RED);
+    /** Billboard: one block, drawn 5 x 3 blocks large by {@link CityClient}; AD is only used by the drawing. */
+    public static final DeferredHolder<Block, Block> BILLBOARD = reg("city_billboard", () -> new Billboard(hard(MapColor.SNOW, SoundType.METAL).noOcclusion().noCollission()));
+    public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.world.level.block.entity.BlockEntityType<BillboardEntity>> BILLBOARD_ENTITY = ModBlocks.BLOCK_ENTITIES.register("city_billboard",
+            () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(BillboardEntity::new, BILLBOARD.get()).build(null));
+    /** Only a model holder for {@link CityCar}: part 0 front half, 1 rear half. */
+    public static final DeferredHolder<Block, Block> CAR_MODEL = ModBlocks.BLOCKS.register("city_car", () -> new CarModel(hard(MapColor.METAL, SoundType.METAL).noOcclusion().noCollission()));
     // storage
     public static final DeferredHolder<Block, Block> CABINET = reg("city_filing_cabinet", () -> new Storage(soft(MapColor.METAL, SoundType.METAL).noOcclusion()));
     public static final DeferredHolder<Block, Block> SAFE = reg("city_safe", () -> new Storage(hard(MapColor.METAL, SoundType.METAL).noOcclusion()));
@@ -162,6 +194,94 @@ public final class CityBlocks {
 
     private static Block.Properties leaf(MapColor c) {
         return hard(c, SoundType.GRASS).noOcclusion().isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false);
+    }
+
+    /** A thin pole of two blocks. */
+    public static final class Post extends Tall {
+        public Post(Properties p) {
+            super(p);
+        }
+
+        @Override
+        public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+            return Block.box(6, 0, 6, 10, 16, 10);
+        }
+    }
+
+    public static final class Billboard extends DecorBlock implements net.minecraft.world.level.block.EntityBlock {
+        public static final int ADS = 8;
+        public static final IntegerProperty AD = IntegerProperty.create("ad", 0, ADS - 1);
+        public static final BooleanProperty RIGHT = BooleanProperty.create("right");
+
+        public Billboard(Properties p) {
+            super(p, Block.box(0, 0, 0, 16, 16, 4));
+            registerDefaultState(defaultBlockState().setValue(AD, 0).setValue(RIGHT, false));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            super.createBlockStateDefinition(b);
+            b.add(AD, RIGHT);
+        }
+
+        @Override
+        public net.minecraft.world.level.block.RenderShape getRenderShape(BlockState s) {
+            return net.minecraft.world.level.block.RenderShape.ENTITYBLOCK_ANIMATED;
+        }
+
+        @Override
+        public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState s) {
+            return new BillboardEntity(pos, s);
+        }
+    }
+
+    /** Client side memory of one billboard: which ad it shows and when it was last looked at. */
+    public static final class BillboardEntity extends net.minecraft.world.level.block.entity.BlockEntity {
+        int ad = -1;
+        long seen;
+
+        public BillboardEntity(BlockPos pos, BlockState s) {
+            super(BILLBOARD_ENTITY.get(), pos, s);
+        }
+
+    }
+
+    public static final class CarModel extends DecorBlock {
+        public static final int PAINTS = 5;
+        public static final IntegerProperty PAINT = IntegerProperty.create("paint", 0, PAINTS - 1);
+        public static final BooleanProperty REAR = BooleanProperty.create("rear");
+
+        public CarModel(Properties p) {
+            super(p, Shapes.block());
+            registerDefaultState(defaultBlockState().setValue(PAINT, 0).setValue(REAR, false));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            super.createBlockStateDefinition(b);
+            b.add(PAINT, REAR);
+        }
+    }
+
+    /** The radio of Base Beta: the last messages, over and over. */
+    public static final class Radio extends DecorBlock {
+        private static final String[] LINES = {"\"Base Beta, this is Alpha. Please respond. ... Please respond.\"", "\"... all personnel to the subway. I repeat, do not run. They notice when you run.\"",
+                "\"It is twelve o'clock. This is an automated message. It is twelve o'clock.\"", "\"Who hit it? Who hit the dog?\"", "\"We can see the tower from here. There is somebody in the top window.\"",
+                "A long hiss. Then somebody breathes in, as if about to speak.", "\"If you hear this, there are still beds. The kitchen is stocked. Nobody is angry with you.\""};
+
+        public Radio(Properties p) {
+            super(p, Block.box(1, 0, 3, 15, 11, 13));
+        }
+
+        @Override
+        protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (!level.isClientSide) {
+                level.playSound(null, pos, CityEvents.RADIO.get(), net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 1F);
+                player.displayClientMessage(net.minecraft.network.chat.Component.literal(LINES[level.random.nextInt(LINES.length)])
+                        .withStyle(net.minecraft.ChatFormatting.GREEN, net.minecraft.ChatFormatting.ITALIC), true);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
     }
 
     /** Several pieces side by side. */

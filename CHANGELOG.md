@@ -3,6 +3,29 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.53.0
+
+**Level 11, part two.** The subway, the canals, the special places and the anomalies of the Endless City. They only
+exist in worlds made with 0.53.0 or newer (cars also drive in 0.52.0 worlds).
+
+- **Subway:** green signs mark the stairs. Tiled stations with an empty train or without one, long tunnels between
+  them, and service tunnels that connect the lines.
+- **Canals** with bridges, railings and steps down to the water.
+- **Shopping streets:** ten open shops face each other: deli, coffee, books, laundry, pharmacy, bakery, records,
+  barber, STORE and SAME STORE.
+- **School:** classrooms, a science room, a canteen, lockers. **Hospital:** five floors of made beds.
+- **M.E.G. Base Beta:** abandoned. The table is still laid and the field radio still talks. Good supplies.
+- **The power plant:** extremely rare. Two cooling towers, a dead reactor, a control room behind a level 3 door. The
+  hall is radioactive: a gas mask with a filter helps.
+- **Cars** stand in the streets, empty. They only move while nobody is looking.
+- **Billboards** on the roofs show something else every time you look back.
+- **Things that should not be there:** houses floating above their gardens, a tower standing inside four other
+  buildings, stairs and doors in the parks that lead nowhere, and a sidewalk that climbs into the sky.
+- The Wayfinder also finds shopping streets, schools, hospitals and Base Beta. Not the power plant.
+- Six optional quests.
+
+---
+
 ## 0.52.0
 
 **Level 11, "The Endless City".** A dimension of its own, built after the descriptions of the community: a city that

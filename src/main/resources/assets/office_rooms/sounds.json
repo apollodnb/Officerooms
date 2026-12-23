@@ -2035,5 +2035,35 @@
   "sounds": [
    "office_rooms:city/broken"
   ]
+ },
+ "city.radio": {
+  "subtitle": "subtitles.office_rooms.city.radio",
+  "sounds": [
+   "office_rooms:city/radio1",
+   "office_rooms:city/radio2",
+   "office_rooms:city/radio3"
+  ]
+ },
+ "city.car": {
+  "subtitle": "subtitles.office_rooms.city.car",
+  "sounds": [
+   "office_rooms:city/car1",
+   "office_rooms:city/car2"
+  ]
+ },
+ "city.train": {
+  "subtitle": "subtitles.office_rooms.city.train",
+  "sounds": [
+   "office_rooms:city/train1",
+   "office_rooms:city/train2"
+  ]
+ },
+ "city.geiger": {
+  "subtitle": "subtitles.office_rooms.city.geiger",
+  "sounds": [
+   "office_rooms:city/geiger1",
+   "office_rooms:city/geiger2",
+   "office_rooms:city/geiger3"
+  ]
  }
 }

@@ -364,6 +364,28 @@ public final class Stories {
                     "From up here you can see that it does not end. The streets go on into the white in every direction and the same blocks come back again and again.",
                     "My watch stopped when I reached the top. I put it in the box. It seemed wrong to be the only one down there who knew what time it was.",
             }),
+            new Book("city_5", "Class Register", "Room 12", new String[]{
+                    "Present: 26.\nAbsent: 0.\n\nToday we learned to count to eleven.",
+                    "Present: 26.\nAbsent: 0.\n\nNobody asked when the bell would ring. It was noon. It is always nearly lunch.",
+                    "Present: 0.\nAbsent: 0.",
+            }),
+            new Book("city_6", "Surgery Report", "St. Somewhere Hospital", new String[]{
+                    "Patient has no complaints. Patient has no mouth to make them with. Vital signs excellent.",
+                    "Operation postponed. We could not find anything that was wrong. We could not find a face to put the mask on.",
+            }),
+            new Book("city_7", "Duty Roster, Base Beta", "M.E.G.", new String[]{
+                    "Sunday: noon to noon. Monday: noon to noon. We gave up on shifts. Whoever is tired goes to bed and draws the curtain.",
+                    "Reminder: the residents are not to be touched, pushed, photographed from up close or called names. The dogs may be petted.",
+            }),
+            new Book("city_8", "Radio Log, Last Page", "Operator 4", new String[]{
+                    "Somebody lost his nerve on the corner and swung a wrench. The whole street stopped. I watched it from the window: hundreds of them, all turning at once.",
+                    "They did not break the door down. They waited in the street until we opened it. The others went out one after another, with their hands up, and then I could not tell which of them were ours.",
+                    "It has been quiet since. I left the table laid. If you come here: there is enough of everything.",
+            }),
+            new Book("city_9", "Shutdown Checklist", "Control room", new String[]{
+                    "[x] Rods in.\n[x] Turbines stopped.\n[x] Personnel sent home.\n[ ] Lights in the city out.",
+                    "They did not go out. We cut the grid an hour ago and every lamp is still burning. Whatever lights this place, it was never us.",
+            }),
     };
 
     private Stories() {

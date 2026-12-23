@@ -24,7 +24,7 @@ public final class CityPlan {
     public enum Kind {
         SUBURB, MID, HIGH, PARK, TOWER, HOTEL, CINEMA, MALL, OFFICES,
         /** 0.53.0. */
-        SHOPS, SCHOOL, HOSPITAL, BASE, PLANT
+        SHOPS, SCHOOL, HOSPITAL, BASE, PLANT, SKY
     }
 
     static final Kind[] EXIT_KINDS = {Kind.HOTEL, Kind.CINEMA, Kind.MALL, Kind.OFFICES};
@@ -131,6 +131,9 @@ public final class CityPlan {
             if (k == 9 && h(9, gx, gz) < 0.03) {
                 return Kind.PLANT;
             }
+            if (k == 10 && h(10, gx, gz) < 0.5) {
+                return Kind.SKY;
+            }
         }
         if (h(5, cx, cz) < 0.08) {
             return Kind.PARK;
@@ -169,6 +172,23 @@ public final class CityPlan {
             c = new int[]{cell(x), cell(z)};
         }
         return new int[]{c[0] * CELL + 8, G + 1, c[1] * CELL + 34};
+    }
+
+    // --- 0.53.0: below and between the streets -----------------------------------------------------------------------
+
+    /** A subway line runs under the north-south street of every third column of cells. */
+    public boolean line(int cx) {
+        return places && Math.floorMod(cx, 3) == 1;
+    }
+
+    /** Stations: on every line, every third cell. A service tunnel leads east and west from each of them. */
+    public boolean station(int cx, int cz) {
+        return line(cx) && Math.floorMod(cz, 3) == 0;
+    }
+
+    /** Instead of a road, a canal runs along the east-west street of every ninth row of cells. */
+    public boolean canal(int cz) {
+        return places && Math.floorMod(cz, 9) == 4;
     }
 
     /** Road, crosswalk or sidewalk at (lx, lz) of a cell; only for the street strips. */

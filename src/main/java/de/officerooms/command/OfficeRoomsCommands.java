@@ -238,7 +238,7 @@ public final class OfficeRoomsCommands {
                         .then(Commands.argument("type", com.mojang.brigadier.arguments.StringArgumentType.word())
                                 .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                                         java.util.stream.Stream.concat(java.util.Arrays.stream(de.officerooms.furnish.RoomType.values()).map(t -> t.id),
-                                                java.util.stream.Stream.concat(java.util.stream.Stream.of("poolrooms", "poolrooms_maze", "deep_end", "deep_well", "deep_vault", "city", "city_gate", "city_tower", "city_vault", "city_suburb", "city_mid", "city_high", "city_park", "city_hotel", "city_cinema", "city_mall", "city_offices", "neighbourhood", "maze", "maze_vault", "hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "lights_out", "hideout", "elevator", "secure_storage",
+                                                java.util.stream.Stream.concat(java.util.stream.Stream.of("poolrooms", "poolrooms_maze", "deep_end", "deep_well", "deep_vault", "city", "city_gate", "city_tower", "city_vault", "city_suburb", "city_mid", "city_high", "city_park", "city_hotel", "city_cinema", "city_mall", "city_offices", "city_shops", "city_school", "city_hospital", "city_base", "city_plant", "city_sky", "neighbourhood", "maze", "maze_vault", "hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "lights_out", "hideout", "elevator", "secure_storage",
                                                         "fuse_box", "hazard_zone", "outpost", "shrine", "ship"), java.util.Arrays.stream(HIDEOUT_IDS))), b))
                                 .executes(ctx -> gotoType(ctx, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "type")))))
                 .then(Commands.literal("ship")                       // 0.42.0: SS Fun =)
@@ -643,7 +643,7 @@ public final class OfficeRoomsCommands {
             boolean vault = typeId.equals("city_vault");
             de.officerooms.city.CityPlan.Kind k = vault ? de.officerooms.city.CityPlan.Kind.TOWER
                     : de.officerooms.city.CityPlan.Kind.valueOf(typeId.substring(5).toUpperCase(java.util.Locale.ROOT));
-            int[] c = plan.find(k, de.officerooms.city.CityPlan.cell(f.getX()), de.officerooms.city.CityPlan.cell(f.getZ()), 16);
+            int[] c = plan.find(k, de.officerooms.city.CityPlan.cell(f.getX()), de.officerooms.city.CityPlan.cell(f.getZ()), 60);
             if (c == null) {
                 return fail(src, "No " + typeId + " found nearby.");
             }

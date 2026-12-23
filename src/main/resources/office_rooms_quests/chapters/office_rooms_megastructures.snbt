@@ -1,10 +1,10 @@
 {
 	images: [
 		{
-			x: 4.75d
-			y: 7.5d
-			width: 48.0d
-			height: 27.0d
+			x: 7.0d
+			y: 8.25d
+			width: 50.67d
+			height: 28.5d
 			rotation: 0.0d
 			image: "office_rooms:textures/gui/quests/atrium_2.png"
 			color: 16777215
@@ -1369,6 +1369,245 @@
 			]
 			x: 9.5d
 			y: 18.0d
+		}
+		{
+			id: "03F535CD1844D912"
+			title: "Mind the Gap"
+			subtitle: "Under the streets"
+			description: [
+				"Green signs mark the stairs down. The trains do not run. Listen anyway."
+				""
+				"&8Only in worlds made with 0.53.0 or newer."
+				""
+				"&6How: &rGo down into the subway of Level 11."
+			]
+			dependencies: [
+				"669FD074AF9E3AE3"
+			]
+			optional: true
+			icon: "office_rooms:city_subway_sign"
+			tasks: [
+				{
+					id: "14FC853C2DD64239"
+					type: "advancement"
+					advancement: "office_rooms:milestones/level_11_subway"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "3ABA88248D8F3A05"
+					type: "item"
+					item: "office_rooms:glowstick"
+					count: 4
+				}
+				{
+					id: "2AE806E161212B93"
+					type: "xp"
+					xp: 200
+				}
+			]
+			x: 6.5d
+			y: 19.5d
+		}
+		{
+			id: "6CB320482723FC8F"
+			title: "Keep to the Sidewalk"
+			subtitle: "It goes up"
+			description: [
+				"Somewhere in the city a sidewalk leaves the ground and climbs around a whole block. Follow it into the haze."
+				""
+				"&8Only in worlds made with 0.53.0 or newer."
+				""
+				"&6How: &rClimb the rising sidewalk of Level 11 to its last bend."
+			]
+			dependencies: [
+				"669FD074AF9E3AE3"
+			]
+			optional: true
+			icon: "office_rooms:city_sidewalk_stairs"
+			tasks: [
+				{
+					id: "67A286336F3901B6"
+					type: "advancement"
+					advancement: "office_rooms:milestones/level_11_sky"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "08A470CBC0F426C3"
+					type: "item"
+					item: "office_rooms:research_file"
+				}
+				{
+					id: "316116F2C5161E05"
+					type: "xp"
+					xp: 200
+				}
+			]
+			x: 8.0d
+			y: 19.5d
+		}
+		{
+			id: "189CDE043F196848"
+			title: "Present: 26"
+			subtitle: "Room 12"
+			description: [
+				"There is a school. Every clock in it is right."
+				""
+				"&8Only in worlds made with 0.53.0 or newer."
+				""
+				"&6How: &rEnter a school in Level 11 (the Wayfinder knows them)."
+			]
+			dependencies: [
+				"669FD074AF9E3AE3"
+			]
+			optional: true
+			icon: "office_rooms:city_chalkboard"
+			tasks: [
+				{
+					id: "188913072BF1C97C"
+					type: "advancement"
+					advancement: "office_rooms:milestones/level_11_school"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "172DC62ED7FD7553"
+					type: "item"
+					item: "office_rooms:office_coin"
+					count: 6
+				}
+				{
+					id: "3A2E2300555DE0FF"
+					type: "xp"
+					xp: 200
+				}
+			]
+			x: 9.5d
+			y: 19.5d
+		}
+		{
+			id: "600DBAAB8D887FA4"
+			title: "No Complaints"
+			subtitle: "Five floors of made beds"
+			description: [
+				"There is a hospital. The beds are made and nobody is ill."
+				""
+				"&8Only in worlds made with 0.53.0 or newer."
+				""
+				"&6How: &rEnter a hospital in Level 11 (the Wayfinder knows them)."
+			]
+			dependencies: [
+				"669FD074AF9E3AE3"
+			]
+			optional: true
+			icon: "office_rooms:city_wheelchair"
+			tasks: [
+				{
+					id: "64AAC88320A640C1"
+					type: "advancement"
+					advancement: "office_rooms:milestones/level_11_hospital"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "361D082854EA941D"
+					type: "item"
+					item: "office_rooms:bandage"
+					count: 4
+				}
+				{
+					id: "0C7AF622BCEE826E"
+					type: "xp"
+					xp: 200
+				}
+			]
+			x: 11.0d
+			y: 19.5d
+		}
+		{
+			id: "46D4981997F3E54A"
+			title: "Base Beta"
+			subtitle: "Somebody laid the table"
+			description: [
+				"The M.E.G. had a second base down here. Find out why nobody answers the radio."
+				""
+				"&8Only in worlds made with 0.53.0 or newer."
+				""
+				"&6How: &rEnter M.E.G. Base Beta in Level 11 (the Wayfinder knows it)."
+			]
+			dependencies: [
+				"669FD074AF9E3AE3"
+			]
+			optional: true
+			icon: "office_rooms:city_radio"
+			tasks: [
+				{
+					id: "61E25A70C703A030"
+					type: "advancement"
+					advancement: "office_rooms:milestones/level_11_base"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "6BF68B0225F61112"
+					type: "item"
+					item: "office_rooms:research_file"
+					count: 2
+				}
+				{
+					id: "7C87566B08F73242"
+					type: "xp"
+					xp: 200
+				}
+			]
+			x: 12.5d
+			y: 19.5d
+		}
+		{
+			id: "21946559E4ABA18F"
+			title: "Lights Still On"
+			subtitle: "Very rare"
+			description: [
+				"Two cooling towers without steam. Put a gas mask on before you go in. The Wayfinder does not show this one."
+				""
+				"&8Only in worlds made with 0.53.0 or newer."
+				""
+				"&6How: &rFind the shut-down power plant of Level 11. Extremely rare."
+			]
+			dependencies: [
+				"669FD074AF9E3AE3"
+			]
+			optional: true
+			icon: "office_rooms:city_radiation_sign"
+			tasks: [
+				{
+					id: "639DD66F51E87ADF"
+					type: "advancement"
+					advancement: "office_rooms:milestones/level_11_plant"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "49D1BE33D09A874F"
+					type: "item"
+					item: "office_rooms:glitched_ingot"
+					count: 2
+				}
+				{
+					id: "7B90B6B29D3BDC96"
+					type: "xp"
+					xp: 200
+				}
+			]
+			x: 14.0d
+			y: 19.5d
 		}
 		{
 			id: "1CF3922AD9A36E5C"

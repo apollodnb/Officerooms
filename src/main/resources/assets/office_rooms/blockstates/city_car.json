@@ -1,0 +1,154 @@
+{
+ "variants": {
+  "facing=north,paint=0,rear=false": {
+   "model": "office_rooms:block/city_car_0_front"
+  },
+  "facing=north,paint=0,rear=true": {
+   "model": "office_rooms:block/city_car_0_rear"
+  },
+  "facing=north,paint=1,rear=false": {
+   "model": "office_rooms:block/city_car_1_front"
+  },
+  "facing=north,paint=1,rear=true": {
+   "model": "office_rooms:block/city_car_1_rear"
+  },
+  "facing=north,paint=2,rear=false": {
+   "model": "office_rooms:block/city_car_2_front"
+  },
+  "facing=north,paint=2,rear=true": {
+   "model": "office_rooms:block/city_car_2_rear"
+  },
+  "facing=north,paint=3,rear=false": {
+   "model": "office_rooms:block/city_car_3_front"
+  },
+  "facing=north,paint=3,rear=true": {
+   "model": "office_rooms:block/city_car_3_rear"
+  },
+  "facing=north,paint=4,rear=false": {
+   "model": "office_rooms:block/city_car_4_front"
+  },
+  "facing=north,paint=4,rear=true": {
+   "model": "office_rooms:block/city_car_4_rear"
+  },
+  "facing=east,paint=0,rear=false": {
+   "model": "office_rooms:block/city_car_0_front",
+   "y": 90
+  },
+  "facing=east,paint=0,rear=true": {
+   "model": "office_rooms:block/city_car_0_rear",
+   "y": 90
+  },
+  "facing=east,paint=1,rear=false": {
+   "model": "office_rooms:block/city_car_1_front",
+   "y": 90
+  },
+  "facing=east,paint=1,rear=true": {
+   "model": "office_rooms:block/city_car_1_rear",
+   "y": 90
+  },
+  "facing=east,paint=2,rear=false": {
+   "model": "office_rooms:block/city_car_2_front",
+   "y": 90
+  },
+  "facing=east,paint=2,rear=true": {
+   "model": "office_rooms:block/city_car_2_rear",
+   "y": 90
+  },
+  "facing=east,paint=3,rear=false": {
+   "model": "office_rooms:block/city_car_3_front",
+   "y": 90
+  },
+  "facing=east,paint=3,rear=true": {
+   "model": "office_rooms:block/city_car_3_rear",
+   "y": 90
+  },
+  "facing=east,paint=4,rear=false": {
+   "model": "office_rooms:block/city_car_4_front",
+   "y": 90
+  },
+  "facing=east,paint=4,rear=true": {
+   "model": "office_rooms:block/city_car_4_rear",
+   "y": 90
+  },
+  "facing=south,paint=0,rear=false": {
+   "model": "office_rooms:block/city_car_0_front",
+   "y": 180
+  },
+  "facing=south,paint=0,rear=true": {
+   "model": "office_rooms:block/city_car_0_rear",
+   "y": 180
+  },
+  "facing=south,paint=1,rear=false": {
+   "model": "office_rooms:block/city_car_1_front",
+   "y": 180
+  },
+  "facing=south,paint=1,rear=true": {
+   "model": "office_rooms:block/city_car_1_rear",
+   "y": 180
+  },
+  "facing=south,paint=2,rear=false": {
+   "model": "office_rooms:block/city_car_2_front",
+   "y": 180
+  },
+  "facing=south,paint=2,rear=true": {
+   "model": "office_rooms:block/city_car_2_rear",
+   "y": 180
+  },
+  "facing=south,paint=3,rear=false": {
+   "model": "office_rooms:block/city_car_3_front",
+   "y": 180
+  },
+  "facing=south,paint=3,rear=true": {
+   "model": "office_rooms:block/city_car_3_rear",
+   "y": 180
+  },
+  "facing=south,paint=4,rear=false": {
+   "model": "office_rooms:block/city_car_4_front",
+   "y": 180
+  },
+  "facing=south,paint=4,rear=true": {
+   "model": "office_rooms:block/city_car_4_rear",
+   "y": 180
+  },
+  "facing=west,paint=0,rear=false": {
+   "model": "office_rooms:block/city_car_0_front",
+   "y": 270
+  },
+  "facing=west,paint=0,rear=true": {
+   "model": "office_rooms:block/city_car_0_rear",
+   "y": 270
+  },
+  "facing=west,paint=1,rear=false": {
+   "model": "office_rooms:block/city_car_1_front",
+   "y": 270
+  },
+  "facing=west,paint=1,rear=true": {
+   "model": "office_rooms:block/city_car_1_rear",
+   "y": 270
+  },
+  "facing=west,paint=2,rear=false": {
+   "model": "office_rooms:block/city_car_2_front",
+   "y": 270
+  },
+  "facing=west,paint=2,rear=true": {
+   "model": "office_rooms:block/city_car_2_rear",
+   "y": 270
+  },
+  "facing=west,paint=3,rear=false": {
+   "model": "office_rooms:block/city_car_3_front",
+   "y": 270
+  },
+  "facing=west,paint=3,rear=true": {
+   "model": "office_rooms:block/city_car_3_rear",
+   "y": 270
+  },
+  "facing=west,paint=4,rear=false": {
+   "model": "office_rooms:block/city_car_4_front",
+   "y": 270
+  },
+  "facing=west,paint=4,rear=true": {
+   "model": "office_rooms:block/city_car_4_rear",
+   "y": 270
+  }
+ }
+}
