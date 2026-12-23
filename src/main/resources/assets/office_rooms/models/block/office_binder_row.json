@@ -1,0 +1,81 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "f": "office_rooms:block/office_binder_backs",
+  "k": "office_rooms:block/office_plastic_dark",
+  "a": "office_rooms:block/office_paper",
+  "particle": "office_rooms:block/office_binder_backs"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    5
+   ],
+   "to": [
+    14,
+    9,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#f",
+     "uv": [
+      2,
+      0,
+      14,
+      12
+     ]
+    },
+    "south": {
+     "texture": "#k"
+    },
+    "east": {
+     "texture": "#k"
+    },
+    "west": {
+     "texture": "#k"
+    },
+    "up": {
+     "texture": "#a"
+    },
+    "down": {
+     "texture": "#k"
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    0,
+    5
+   ],
+   "to": [
+    15,
+    7,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#k"
+    },
+    "south": {
+     "texture": "#k"
+    },
+    "east": {
+     "texture": "#k"
+    },
+    "west": {
+     "texture": "#k"
+    },
+    "up": {
+     "texture": "#k"
+    },
+    "down": {
+     "texture": "#k"
+    }
+   }
+  }
+ ]
+}

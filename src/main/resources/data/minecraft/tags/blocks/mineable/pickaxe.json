@@ -191,6 +191,15 @@
   "office_rooms:galleria_gumball_machine",
   "office_rooms:galleria_payphone",
   "office_rooms:galleria_photo_booth",
-  "office_rooms:galleria_pet_cage"
+  "office_rooms:galleria_pet_cage",
+  "office_rooms:office_column",
+  "office_rooms:office_column_base",
+  "office_rooms:office_column_top",
+  "office_rooms:office_copier",
+  "office_rooms:office_rolling_shelf_low",
+  "office_rooms:office_rolling_shelf_high",
+  "office_rooms:office_rolling_shelf_end",
+  "office_rooms:office_glass_blinds",
+  "office_rooms:office_wall_split"
  ]
 }

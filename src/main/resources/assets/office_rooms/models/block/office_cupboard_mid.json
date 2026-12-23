@@ -1,0 +1,53 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "s": "office_rooms:block/office_white_lacquer",
+  "a": "office_rooms:block/office_cupboard_low",
+  "b": "office_rooms:block/office_cupboard_mid",
+  "c": "office_rooms:block/office_cupboard_top",
+  "o": "office_rooms:block/office_desk_top",
+  "f": "office_rooms:block/office_binder_backs",
+  "d": "office_rooms:block/office_brown_card",
+  "particle": "office_rooms:block/office_white_lacquer"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    2
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#s"
+    },
+    "east": {
+     "texture": "#s"
+    },
+    "west": {
+     "texture": "#s"
+    },
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    }
+   }
+  }
+ ]
+}

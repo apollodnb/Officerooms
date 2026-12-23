@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "open=true": {
+   "model": "office_rooms:block/office_glass_blinds_open"
+  },
+  "open=false": {
+   "model": "office_rooms:block/office_glass_blinds_closed"
+  }
+ }
+}

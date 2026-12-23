@@ -50,6 +50,34 @@ public final class Decor {
     public static final int SCRAWL_WARNING = 42;
     public static final int BLOOD_HAND = 43;
     public static final int BLOOD_STREAK = 44;
+    /** 0.57.0: details of the offices (content version 15). */
+    public static final int LETTER_TRAY = 45;
+    public static final int BINDER_ROW = 46;
+    public static final int DESK_SUPPLIES = 47;
+    public static final int PHOTO_FRAME = 48;
+    public static final int DESK_CALENDAR = 49;
+    public static final int WASTE_BIN = 50;
+    public static final int WASTE_BIN_TIPPED = 51;
+    public static final int MOVING_BOX = 52;
+    public static final int MOVING_BOX_CLOSED = 53;
+    public static final int FLOOR_PAPERS = 54;
+    public static final int CHAIR_FALLEN = 55;
+    public static final int CLOCK_BACKWARDS = 56;
+    public static final int CUPBOARD_LOW = 57;
+    public static final int CUPBOARD_MID = 58;
+    public static final int CUPBOARD_TOP = 59;
+    public static final int NICHE_MID = 60;
+    public static final int COLUMN_BASE = 61;
+    public static final int COLUMN = 62;
+    public static final int COLUMN_TOP = 63;
+    public static final int COPIER = 64;
+    public static final int SHELF_LOW = 65;
+    public static final int SHELF_HIGH = 66;
+    public static final int SHELF_END = 67;
+    public static final int WALL_CABINET = 68;
+    /** 0.57.0: signs: SIGN + 16 * sector + kind (0 vacant, 1 office, 2 open plan, 3 meeting, 4 break, 5 servers, 6 archive,
+     *  7 training, 8 director, 9 reception, 10 WC, 11 no entry), kind 15 = the sector sign. */
+    public static final int SIGN = 200;
 
     private Decor() {
     }

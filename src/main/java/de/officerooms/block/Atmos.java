@@ -94,7 +94,7 @@ public final class Atmos {
     public static boolean isOfficeWall(BlockState s) {
         return s.is(net.minecraft.world.level.block.Blocks.QUARTZ_BLOCK) || s.is(WP_GREYBLUE.get()) || s.is(WP_MINT.get()) || s.is(WP_PINSTRIPE.get())
                 || s.is(WP_GREYBLUE_STAINED.get()) || s.is(WP_MINT_STAINED.get()) || s.is(WP_PINSTRIPE_STAINED.get()) || s.is(WAINSCOT.get())
-                || s.is(WALL_STAINED.get());
+                || s.is(WALL_STAINED.get()) || s.is(OfficeDetails.WALL_SPLIT.get());
     }
 
     /** Whether the block is a generated office ceiling tile (or one of its 0.47 variants). */

@@ -3,6 +3,42 @@ Newest version first. Versions before 0.6.0 were early development builds.
 
 ---
 
+## 0.57.0
+
+The offices in more detail, and a long list of fixes from play testing. New architecture appears in **new worlds** only;
+fixes, light, desk details and commands work everywhere.
+
+### The offices
+- **Every room has one wall colour.** The offices are divided into sectors A, B, C and D. Each room keeps the colour of
+  its sector on all its walls, and the colour changes where the next sector begins.
+- **More ordinary offices** in different sizes, team offices and open-plan floors with columns, and call centres.
+  Fewer empty rooms.
+- **More windows** into other offices, corridors and atriums. Many offices have glazed fronts with **blinds**: right click
+  to open or close them.
+- **More atriums**: a few deep, empty ones in addition to the ones you know. Their ceilings can be made out from below.
+- **Signs**: room signs beside the doors tell you what is behind them, and sector signs hang in the corridors.
+- **Built-in cupboards** with shelf niches, office copiers, kitchen wall cabinets, and archives with rolling shelves.
+- **On the desks**: letter trays, binders, staplers and calculators, waste paper bins beside them. Now and then somebody
+  left in a hurry. Take a closer look at the photographs, the calendars and some of the clocks.
+
+### Changes
+- The hotel and the cinema are as bright as the offices.
+- Distant Hounds are heard much less often.
+- Looking up in a tall atrium no longer shows grey haze that looked like an open sky.
+- **Vaults always hold their artifact**: both boxes in the hotel, Poolrooms and Deep End vaults, the generator halls, the
+  captain's cabin, and the box office and lost and found of the cinema.
+- `/officerooms goto` and `/officerooms locate` know all the new places: rooms of the hotel, halls of the cinema, shops
+  of the mall, places in Level 11, the M.E.G. base and the other levels.
+
+### Fixes
+- Walking from the Neighbourhood into Level 11 dropped you from high up in the air. The same fault is fixed for all
+  other walk-in portals.
+- Sofas, chairs, computers and televisions in the M.E.G. headquarters were turned the wrong way round. Existing bases are
+  corrected; furniture you moved stays where it is.
+- Magazines floated above the low tables in lobbies.
+- Ceiling projectors hang from a proper mount and no longer float in presentation halls.
+- Restroom tiles no longer show on the corridor side of the wall.
+
 ## 0.56.0
 
 **The Dead Mall has been rebuilt.** The plan is the same: two concourses, three floors of shops, service corridors, four

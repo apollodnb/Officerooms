@@ -20,6 +20,8 @@ public final class PoolLight {
     public static volatile float deep;
     /** 0.54.0: 1 = in the grand hotel: lamps reach further and are yellower, places without lamps stay dark. */
     public static volatile float hotel;
+    /** 0.57.0: 1 = in the hotel or the cinema: as bright as the offices, only a little warmer. */
+    public static volatile float house;
     /** 0.56.0: 0 = lamp yellow (hotel, cinema), 1 = the cold tubes of the mall. */
     public static volatile float white;
 
@@ -51,6 +53,10 @@ public final class PoolLight {
             boolean g = mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.HOTEL_BIOME)
                     || mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.CINEMA_BIOME);
             boolean ml = mc.level != null && mc.player != null && mc.level.getBiome(mc.player.blockPosition()).is(DeepEndEvents.MALL_BIOME);
+            house += ((g ? 1F : 0F) - house) * 0.06F;
+            if (Math.abs((g ? 1F : 0F) - house) < 0.002F) {
+                house = g ? 1F : 0F;
+            }
             g |= ml;
             if (g) {
                 white += ((ml ? 1F : 0F) - white) * 0.06F;

@@ -211,7 +211,8 @@ public final class PlanVerifier {
         boolean atriumB = b != null && b.kind == Room.Kind.ATRIUM;
         boolean roomA = a != null && a.isWalkableRoom();
         boolean roomB = b != null && b.isWalkableRoom();
-        boolean officePair = a != null && b != null && a != b && a.kind == Room.Kind.ROOM && b.kind == Room.Kind.ROOM;
+        boolean officePair = a != null && b != null && a != b && a.isWalkableRoom() && b.isWalkableRoom()
+                && (a.kind == Room.Kind.ROOM || b.kind == Room.Kind.ROOM);          // 0.57.0: also between an office and a corridor
         if (officePair) {
             res.officeGlass++;
         }

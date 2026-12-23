@@ -4,6 +4,8 @@
 
 **NEW in 0.56.0: the mall has been rebuilt.** Bridges and escalators that belong to the building, neon and palms, four department stores over three floors, a carousel that turns when nobody is near, a guard room with working cameras, and a great many shop window dummies. **0.55.0:** the Cinema is a picture palace. **0.54.0:** the Hotel is a nine-storey grand hotel. (New worlds only.)
 
+*0.57.0: the offices in more detail.* Sectors with one wall colour each, more offices of every size, glazed fronts with blinds, room signs, built-in cupboards, deep atriums, and a long list of fixes.
+
 *0.52.0: Level 11, the Endless City.* Follow the road signs out of the Neighbourhood into a dimension of its own: a city without an end, at eternal noon under a white sky, with sealed facades, open houses, faceless passers-by who leave you alone as long as you leave them alone, and a tower whose upper floors belong somewhere else. (New worlds only.)
 
 *0.51.0: Level 37.1, the Deep End.* Dive through the dark opening at the bottom of an extremely deep pool and find a rotten copy of the Poolrooms beneath them: murky water everywhere, broken tiles, blind channels, half-flooded tunnels, stale air, and the Facelings. Plus brighter, turquoise Poolrooms and an eleventh artifact (any ten artifacts make the key now).
@@ -30,7 +32,7 @@
 | Room Key 000 | The Abandoned Hotel: the vault in the cellar |
 | Humming Fuse | The Industrial Complex: the first generator hall |
 | Party Smile Badge | Level Fun: one of the dark rooms marked =) |
-| Ticket Stub | The Abandoned Cinema: the lost and found boxes |
+| Ticket Stub | The Abandoned Cinema: the box office and the lost and found boxes |
 | You Are Here | The Dead Mall: the department store on the top floor |
 | Captain's Compass | The SS Fun =): the captain's chest on deck 10. You board the ship through a departure gate in the offices |
 | Main Breaker Handle | Lights Out: the Wages Office in the middle of the yard |

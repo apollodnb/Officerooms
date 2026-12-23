@@ -80,6 +80,11 @@ public record GenSettings(
         return contentVersion >= 14;
     }
 
+    /** 0.57.0: one wall colour per area, more offices, windows with blinds, deep atriums, details. */
+    public boolean v15() {
+        return contentVersion >= 15;
+    }
+
     /** 0.55.0: the cinema as a picture palace. */
     public boolean v13() {
         return contentVersion >= 13;
@@ -183,6 +188,9 @@ public record GenSettings(
                           int hideoutAttempts) {
     }
 
+    /** 0.57.0: additional atriums of content version 15: deep and empty. */
+    public static final List<AtriumClass> DEEP_ATRIA = List.of(new AtriumClass("deep", 3, 4, 6, 4, 7, 60, 110), new AtriumClass("abyss", 1, 8, 12, 8, 12, 80, 130));
+
     public static final GenSettings DEFAULT = new GenSettings(
             new Grid(4, 40, 4, 0),
             List.of(
@@ -225,6 +233,38 @@ public record GenSettings(
                     0.55, 0.12, 7, 11),
             new Special(0.03, 24, 0.15, 12, 9, 0.004, 6, 40, 0.0008, 9, 5, 0.004, 0.06, 0.08, 0.07, 6),
             0);
+
+    /**
+     * 0.57.0: the stock tables of content version 15: more offices of different sizes, fewer empty rooms, more windows.
+     * (The additional deep atriums are planned in {@code AtriumPlanner}, after all the others.) Only replaces tables that still have the stock values (data packs keep theirs), and only
+     * in worlds of that version: the dimension JSON itself is also read by older worlds and therefore stays as it was.
+     */
+    public GenSettings tuned() {
+        if (!v15()) {
+            return this;
+        }
+        List<RoomSize> sizes = !roomSizes.equals(DEFAULT.roomSizes) ? roomSizes : List.of(
+                new RoomSize("small_square", 20, 2, 3, 2, 3),
+                new RoomSize("small_rect", 18, 2, 3, 3, 5),
+                new RoomSize("office", 22, 4, 4, 4, 4),
+                new RoomSize("office_varied", 20, 3, 5, 3, 6),
+                new RoomSize("rect_office", 12, 6, 8, 4, 4),
+                new RoomSize("team_office", 10, 5, 7, 5, 6),
+                new RoomSize("open_plan", 12, 8, 8, 8, 8),
+                new RoomSize("large_open", 9, 12, 12, 8, 8),
+                new RoomSize("huge_open", 4, 16, 16, 12, 12),
+                new RoomSize("vast_open", 1, 16, 20, 12, 16));
+        Windows win = windows.equals(DEFAULT.windows) ? new Windows(0.8, 3, windows.officePairChance()) : windows;
+        Furnishing f = furnishing;
+        if (f.smallRooms().equals(DEFAULT.furnishing.smallRooms()) && f.mediumRooms().equals(DEFAULT.furnishing.mediumRooms())
+                && f.largeRooms().equals(DEFAULT.furnishing.largeRooms())) {
+            f = new Furnishing(List.of(new Weighted("empty", 12), new Weighted("standard_office", 62), new Weighted("archive", 10), new Weighted("break_room", 9), new Weighted("server_room", 7)),
+                    List.of(new Weighted("empty", 8), new Weighted("standard_office", 50), new Weighted("meeting_room", 17), new Weighted("break_room", 10), new Weighted("archive", 9), new Weighted("server_room", 6)),
+                    List.of(new Weighted("empty", 6), new Weighted("open_office", 74), new Weighted("meeting_room", 7), new Weighted("break_room", 6), new Weighted("archive", 7)),
+                    f.roomLighting(), f.corridorLighting(), f.atriumLitChance(), f.waterCoolerChance(), f.lightSpacing(), f.dimLightSpacing());
+        }
+        return new GenSettings(grid, roomHeights, sizes, compositeChance, corridors, stairsPerStorey, atria, doors, win, f, special, contentVersion);
+    }
 
     // ---------------------------------------------------------------------------------------
     // Abgeleitete, abgesicherte Werte

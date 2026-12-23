@@ -1020,7 +1020,7 @@ public final class SpecialDecorator {
             }
             f.set(mid + (f.across > 4 ? 2 : 0), floorY + 1, 1, de.officerooms.block.RoomKit.f(de.officerooms.block.RoomKit.LECTERN, f.back()));
             if (f.depth > 6) {
-                f.set(mid, topY - 1, f.depth / 2 + 1, decor("ceiling_projector", toFront));
+                f.set(mid, topY, f.depth / 2 + 1, decor("ceiling_projector", toFront));
             }
             presentationRows(f);
         }
@@ -1174,7 +1174,7 @@ public final class SpecialDecorator {
             }
         }
 
-        /** Lobby: a reception counter on a raised step, rows of waiting chairs, magazines, plants, a queue display. */
+        /** Lobby: a reception counter on a raised step, rows of waiting chairs, a low table, plants, a queue display. */
         void lobby() {
             int[] rc = rect(4);
             if (rc == null) {
@@ -1204,7 +1204,6 @@ public final class SpecialDecorator {
                 for (int a = 1; a < f.across - 1; a++) {
                     if (a == f.across / 2) {
                         f.set(a, floorY, b, de.officerooms.megastructure.HomeBlocks.p(de.officerooms.megastructure.HomeBlocks.COFFEE_TABLE, fr, 0));
-                        f.set(a, floorY + 1, b, decor("magazine_stack", fr));
                         continue;
                     }
                     f.set(a, floorY, b, decor("waiting_chair", fr));

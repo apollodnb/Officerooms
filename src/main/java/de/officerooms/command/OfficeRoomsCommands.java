@@ -61,7 +61,7 @@ public final class OfficeRoomsCommands {
                         .then(Commands.argument("minHeight", IntegerArgumentType.integer(0, 4000))
                                 .executes(ctx -> window(ctx, IntegerArgumentType.getInteger(ctx, "minHeight")))))
                 .then(Commands.literal("locate").then(Commands.argument("type", com.mojang.brigadier.arguments.StringArgumentType.word())
-                        .suggests((c, b2) -> net.minecraft.commands.SharedSuggestionProvider.suggest(LOCATE_TYPES, b2))
+                        .suggests((c, b2) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.stream.Stream.of(LOCATE_TYPES, de.officerooms.megastructure.MegaSpots.names(), CITY_TYPES).flatMap(java.util.List::stream), b2))
                         .executes(ctx -> locate(ctx, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "type")))))
                 .then(Commands.literal("hazard")
                         .then(Commands.literal("status").executes(ctx -> hazard(ctx.getSource(), "status")))
@@ -239,7 +239,8 @@ public final class OfficeRoomsCommands {
                                 .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                                         java.util.stream.Stream.concat(java.util.Arrays.stream(de.officerooms.furnish.RoomType.values()).map(t -> t.id),
                                                 java.util.stream.Stream.concat(java.util.stream.Stream.of("poolrooms", "poolrooms_maze", "deep_end", "deep_well", "deep_vault", "city", "city_gate", "city_tower", "city_vault", "city_suburb", "city_mid", "city_high", "city_park", "city_hotel", "city_cinema", "city_mall", "city_offices", "city_shops", "city_school", "city_hospital", "city_base", "city_plant", "city_sky", "neighbourhood", "maze", "maze_vault", "hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "lights_out", "hideout", "elevator", "secure_storage",
-                                                        "fuse_box", "hazard_zone", "outpost", "shrine", "ship"), java.util.Arrays.stream(HIDEOUT_IDS))), b))
+                                                        "city_subway", "city_canal", "meg_base", "level_0", "sea", "underside",
+                                                        "fuse_box", "hazard_zone", "outpost", "shrine", "ship"), java.util.stream.Stream.concat(java.util.Arrays.stream(HIDEOUT_IDS), de.officerooms.megastructure.MegaSpots.names().stream()))), b))
                                 .executes(ctx -> gotoType(ctx, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "type")))))
                 .then(Commands.literal("ship")                       // 0.42.0: SS Fun =)
                         .then(Commands.literal("board").executes(ctx -> {
@@ -569,6 +570,24 @@ public final class OfficeRoomsCommands {
         if (java.util.List.of("fuse_box", "hazard_zone", "outpost", "shrine").contains(typeId)) {
             return gotoSpecial(ctx, typeId);
         }
+        switch (typeId) {                                      // 0.57.0: the other levels
+            case "meg_base" -> {
+                de.officerooms.meg.MegEvents.enterBase(ctx.getSource().getPlayerOrException());
+                return 1;
+            }
+            case "level_0" -> {
+                ServerPlayer pl = ctx.getSource().getPlayerOrException();
+                de.officerooms.level0.Level0Events.enter(pl, pl.getBlockX(), pl.getBlockZ());
+                return 1;
+            }
+            case "underside" -> {
+                de.officerooms.underside.UndersideEvents.enter(ctx.getSource().getPlayerOrException(), false);
+                return 1;
+            }
+            case "sea" -> typeId = "ship";
+            default -> {
+            }
+        }
         if ("ship".equals(typeId)) {                          // 0.42.0: nearest SS Fun =) (from here when at sea)
             CommandSourceStack src = ctx.getSource();
             ServerPlayer player = src.getPlayerOrException();
@@ -640,6 +659,12 @@ public final class OfficeRoomsCommands {
                 player.teleportTo(city, a[0] + 0.5, a[1], a[2] + 0.5, 0F, 0F);
                 return 1;
             }
+            if (typeId.equals("city_subway") || typeId.equals("city_canal")) {               // 0.57.0
+                int[] q = cityPlace(plan, typeId, f);
+                player.teleportTo(city, q[0] + 0.5, q[1], q[2] + 0.5, 0F, 0F);
+                say(src, typeId + " at " + q[0] + " " + q[1] + " " + q[2]);
+                return 1;
+            }
             boolean vault = typeId.equals("city_vault");
             de.officerooms.city.CityPlan.Kind k = vault ? de.officerooms.city.CityPlan.Kind.TOWER
                     : de.officerooms.city.CityPlan.Kind.valueOf(typeId.substring(5).toUpperCase(java.util.Locale.ROOT));
@@ -654,7 +679,7 @@ public final class OfficeRoomsCommands {
             say(src, typeId + " in cell " + c[0] + " " + c[1] + ", block " + cx + " " + cz);
             return 1;
         }
-        if (java.util.List.of("hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "lights_out", "hideout", "elevator", "secure_storage", "deep_end", "deep_well", "deep_vault", "city_gate").contains(typeId) || hideoutFilter(typeId) >= 0) {
+        if (java.util.List.of("hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "lights_out", "hideout", "elevator", "secure_storage", "deep_end", "deep_well", "deep_vault", "city_gate").contains(typeId) || de.officerooms.megastructure.MegaSpots.has(typeId) || hideoutFilter(typeId) >= 0) {
             BlockPos from = player.level() == level ? player.blockPosition() : BlockPos.ZERO;
             java.util.List<Hit> hits = new java.util.ArrayList<>();
             megaHits(p, typeId, from, 30, hits);
@@ -768,6 +793,28 @@ public final class OfficeRoomsCommands {
         return 1;
     }
 
+    /** 0.57.0: nearest subway platform or canal of Level 11: {x, y, z}. */
+    private static int[] cityPlace(de.officerooms.city.CityPlan plan, String id, BlockPos f) {
+        int cx = de.officerooms.city.CityPlan.cell(f.getX());
+        int cz = de.officerooms.city.CityPlan.cell(f.getZ());
+        int[] best = null;
+        for (int r = 0; best == null && r < 12; r++) {
+            for (int dx = -r; dx <= r && best == null; dx++) {
+                for (int dz = -r; dz <= r && best == null; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) == r && (id.equals("city_canal") ? plan.canal(cz + dz) : plan.station(cx + dx, cz + dz))) {
+                        best = new int[]{cx + dx, cz + dz};
+                    }
+                }
+            }
+        }
+        if (best == null) {                                                      // worlds from before the subway: the street
+            return plan.arrival(f.getX(), f.getZ());
+        }
+        int x = best[0] * de.officerooms.city.CityPlan.CELL;
+        int z = best[1] * de.officerooms.city.CityPlan.CELL;
+        return id.equals("city_canal") ? new int[]{x + 40, de.officerooms.city.CityPlan.G + 1, z + 1} : new int[]{x + 2, de.officerooms.city.CityPlan.G - 15, z + 34};
+    }
+
     /** Nearest spot (same height first, then ±1) with two free blocks and solid ground, searching up to 6 blocks around. */
     private static BlockPos safeSpot(ServerLevel level, BlockPos c) {
         level.getChunk(c);
@@ -797,7 +844,9 @@ public final class OfficeRoomsCommands {
             "maze_vault", "hotel", "hotel_vault", "industrial", "level_fun", "cinema", "mall", "lights_out", "elevator", "secure_storage", "hideout", "villager_outpost", "lush_cave", "water_office", "sculk_office", "abandoned_camp", "oasis", "exit_room",
             "maintenance_room", "supply_closet", "forgotten_break_room", "security_office", "research_lab", "concealed_room",
             "cold_storage", "last_meeting", "mail_room", "rain_room", "canteen", "arcade", "departure_gate", "outpost", "shrine", "ship",
-            "lecture_hall", "presentation_hall", "lab", "meeting_suite", "lobby", "server_hall", "corridor_hump");
+            "lecture_hall", "presentation_hall", "lab", "meeting_suite", "lobby", "server_hall", "safe_room", "survivor_camp", "city_gate", "deep_end", "deep_well", "deep_vault", "corridor_hump");
+    private static final java.util.List<String> CITY_TYPES = java.util.List.of("city_tower", "city_vault", "city_suburb", "city_mid", "city_high", "city_park", "city_hotel",
+            "city_cinema", "city_mall", "city_offices", "city_shops", "city_school", "city_hospital", "city_base", "city_plant", "city_sky", "city_subway", "city_canal");
 
     private record Hit(String what, int x, int y, int z, int storey, double dist) {
     }
@@ -830,6 +879,29 @@ public final class OfficeRoomsCommands {
             }
             say(src, "Board one through a departure gate in the Office Rooms, or with /officerooms goto ship.");
             return n;
+        }
+        if (CITY_TYPES.contains(typeId)) {            // 0.57.0: places in Level 11
+            ServerLevel city = src.getServer().getLevel(de.officerooms.city.CityEvents.LEVEL_KEY);
+            if (city == null) {
+                return fail(src, "Level 11 does not exist in this world.");
+            }
+            de.officerooms.city.CityPlan plan = de.officerooms.city.CityEvents.plan();
+            BlockPos f = src.getLevel() == city ? BlockPos.containing(src.getPosition()) : BlockPos.ZERO;
+            int[] at;
+            if (typeId.equals("city_subway") || typeId.equals("city_canal")) {
+                at = cityPlace(plan, typeId, f);
+            } else {
+                int[] c = plan.find(typeId.equals("city_vault") ? de.officerooms.city.CityPlan.Kind.TOWER
+                        : de.officerooms.city.CityPlan.Kind.valueOf(typeId.substring(5).toUpperCase(java.util.Locale.ROOT)),
+                        de.officerooms.city.CityPlan.cell(f.getX()), de.officerooms.city.CityPlan.cell(f.getZ()), 60);
+                if (c == null) {
+                    return fail(src, "No " + typeId + " found nearby.");
+                }
+                at = new int[]{c[0] * de.officerooms.city.CityPlan.CELL + 40, typeId.equals("city_vault") ? de.officerooms.city.CityPlan.floorY(de.officerooms.city.CityPlan.T_VAULT) + 1
+                        : de.officerooms.city.CityPlan.G + 1, c[1] * de.officerooms.city.CityPlan.CELL + 14};
+            }
+            say(src, "  " + typeId + ": " + at[0] + " " + at[1] + " " + at[2] + "  (" + Math.round(Math.hypot(at[0] - f.getX(), at[2] - f.getZ())) + " blocks, in office_rooms:level_11)");
+            return 1;
         }
         if (typeId.equals("outpost")) {               // 0.41.0: research outposts generated so far (all dimensions)
             java.util.List<String> lines = new java.util.ArrayList<>();
@@ -874,13 +946,13 @@ public final class OfficeRoomsCommands {
         if (s == null) {
             return fail(src, "Office Rooms generator not active.");
         }
-        if (!LOCATE_TYPES.contains(typeId)) {
+        if (!LOCATE_TYPES.contains(typeId) && !de.officerooms.megastructure.MegaSpots.has(typeId)) {
             return fail(src, "Unknown type " + typeId + ". Use: " + String.join(", ", LOCATE_TYPES));
         }
         OfficePlanner p = s.planner();
         BlockPos from = src.getLevel() == level ? BlockPos.containing(src.getPosition()) : BlockPos.ZERO;
         boolean all = typeId.equals("all");
-        java.util.List<String> types = all ? LOCATE_TYPES.subList(1, LOCATE_TYPES.size() - 3) : java.util.List.of(typeId);
+        java.util.List<String> types = all ? LOCATE_TYPES.stream().filter(k -> !java.util.List.of("all", "outpost", "shrine", "ship", "server_hall", "corridor_hump").contains(k)).toList() : java.util.List.of(typeId);
         say(src, "Office Rooms locate (from " + from.getX() + " " + from.getY() + " " + from.getZ() + "):");
         int total = 0;
         for (String t : types) {
@@ -906,7 +978,7 @@ public final class OfficeRoomsCommands {
                     }
                 }
             }
-            boolean mega = t.equals("poolrooms") || t.startsWith("deep_") || t.equals("neighbourhood") || t.equals("maze") || t.equals("maze_vault")
+            boolean mega = de.officerooms.megastructure.MegaSpots.has(t) || t.equals("city_gate") || t.equals("poolrooms") || t.startsWith("deep_") || t.equals("neighbourhood") || t.equals("maze") || t.equals("maze_vault")
                     || t.equals("hotel") || t.equals("hotel_vault") || t.equals("industrial") || t.equals("level_fun") || t.equals("cinema") || t.equals("mall") || t.equals("lights_out")
                     || t.equals("elevator") || t.equals("secure_storage") || t.equals("hideout") || hideoutFilter(t) >= 0;
             if (t.equals("corridor_hump")) {
@@ -939,6 +1011,20 @@ public final class OfficeRoomsCommands {
     private static void megaHits(OfficePlanner p, String t, BlockPos from, int radius, java.util.List<Hit> out) {
         int rx0 = p.regionOf(from.getX());
         int rz0 = p.regionOf(from.getZ());
+        if (de.officerooms.megastructure.MegaSpots.has(t)) {                     // 0.57.0: from the inside out, only the nearest buildings
+            for (int r = 0; r <= radius && out.size() < 3; r++) {
+                for (int dx = -r; dx <= r; dx++) {
+                    for (int dz = -r; dz <= r; dz++) {
+                        int[] a = Math.max(Math.abs(dx), Math.abs(dz)) == r ? de.officerooms.megastructure.MegaSpots.at(p, t, rx0 + dx, rz0 + dz) : null;
+                        if (a != null) {
+                            out.add(new Hit(de.officerooms.megastructure.MegaSpots.label(t), a[0], a[1], a[2], p.storeyOf(a[1]),
+                                    Math.sqrt(from.distSqr(new BlockPos(a[0], a[1], a[2])))));
+                        }
+                    }
+                }
+            }
+            return;
+        }
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
                 int rx = rx0 + dx;

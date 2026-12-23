@@ -171,7 +171,7 @@ public final class Level0Blocks {
         @Override
         public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
             if (entity instanceof ServerPlayer p) {
-                Level0Events.escape(p);
+                de.officerooms.world.Travel.later(p, () -> Level0Events.escape(p));
             }
         }
 

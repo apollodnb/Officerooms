@@ -85,6 +85,9 @@ public final class WindowPlanner {
             }
         }
         count += planOfficeWindows(cfg, seed, layout, edges);
+        if (cfg.v15()) {
+            count += planCorridorWindows(cfg, seed, layout, edges);
+        }
         return count;
     }
 
@@ -96,7 +99,7 @@ public final class WindowPlanner {
     private static int planOfficeWindows(GenSettings cfg, long seed, RegionLayout layout, byte[] edges) {
         double chance = cfg.windows().officePairChance();
         if (cfg.v6()) {
-            chance = Math.max(chance, 0.25);                           // 0.47.0: windows between rooms are common in new worlds
+            chance = Math.max(chance, cfg.v15() ? 0.3 : 0.25);        // 0.47.0: windows between rooms are common in new worlds
         }
         if (chance <= 0) {
             return 0;
@@ -152,6 +155,64 @@ public final class WindowPlanner {
             }
             edges[key] = Openings.window(ww, wh, 1 + rng.nextInt(unit - ww));
             count++;
+        }
+        return count;
+    }
+
+    /**
+     * 0.57.0 (content version 15): glazed offices: many small and medium rooms look onto their corridor through a row of
+     * wide windows (with blinds, see the chunk generator). Restrooms keep their walls.
+     */
+    private static int planCorridorWindows(GenSettings cfg, long seed, RegionLayout layout, byte[] edges) {
+        int ru = layout.ru;
+        int unit = cfg.unit();
+        int pitch = cfg.pitch();
+        java.util.Map<Long, List<Integer>> pairs = new java.util.LinkedHashMap<>();
+        for (int s = 0; s < layout.storeys; s++) {
+            for (int z = 0; z < ru; z++) {
+                for (int x = 0; x < ru; x++) {
+                    for (int axis = 0; axis < 2; axis++) {
+                        if ((axis == 0 && x == 0) || (axis == 1 && z == 0)) {
+                            continue;
+                        }
+                        Room a = axis == 0 ? layout.room(s, x - 1, z) : layout.room(s, x, z - 1);
+                        Room b = layout.room(s, x, z);
+                        if (a == null || b == null || a.bottom != s || b.bottom != s) {
+                            continue;
+                        }
+                        Room office = a.kind == Room.Kind.ROOM ? a : b;
+                        Room hall = office == a ? b : a;
+                        if (office.kind != Room.Kind.ROOM || hall.kind != Room.Kind.CORRIDOR || office.cells > 30
+                                || de.officerooms.furnish.RoomFurnisher.restroom(seed, layout.rx, layout.rz, office)) {
+                            continue;
+                        }
+                        int key = layout.edgeKey(s, x, z, axis);
+                        if (edges[key] == 0) {
+                            pairs.computeIfAbsent(((long) office.index << 32) | hall.index, k -> new ArrayList<>()).add(key);
+                        }
+                    }
+                }
+            }
+        }
+        int count = 0;
+        for (java.util.Map.Entry<Long, List<Integer>> e : pairs.entrySet()) {
+            long h = Hashing.hash(seed, layout.rx, layout.rz, 0xF2, e.getKey());
+            if (Hashing.unit(h) >= 0.27) {
+                continue;
+            }
+            Room office = layout.rooms.get((int) (e.getKey() >>> 32));
+            int wh = pitch - 1 >= 4 && office.clear >= 4 ? 3 : 2;
+            if (1 + wh > pitch - 1 || 1 + wh > office.clear) {
+                continue;
+            }
+            int left = 4;
+            for (int key : e.getValue()) {
+                if (left-- <= 0) {
+                    break;
+                }
+                edges[key] = Openings.window(Math.min(3, unit - 1), wh, 1);
+                count++;
+            }
         }
         return count;
     }

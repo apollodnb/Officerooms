@@ -21,6 +21,18 @@ public final class Zones {
         return r == null ? 0 : colourOf(p, x, z, r);
     }
 
+    /**
+     * 0.57.0 (content version 15): the sector (0 A quartz, 1 B grey-blue, 2 C mint, 3 D pinstripe with a wainscot) at
+     * unit (cx, cz): areas of 20 x 20 units (80 blocks), four storeys deep. Neighbouring areas never share a colour, so
+     * the change is always visible, and a room or corridor network belongs to one area as a whole.
+     */
+    public static int sector(OfficePlanner p, long cx, long cz, int storey) {
+        long zx = Math.floorDiv(cx, 20L);
+        long zz = Math.floorDiv(cz, 20L);
+        long v = Math.floorDiv(storey, 4);
+        return (int) Math.floorMod(zx + 2 * zz + 3 * v + (Hashing.mix(p.seed ^ 0x570L) & 3), 4L);
+    }
+
     /** 0.47.0: the room whose grid cell contains (x, y, z), or null. */
     public static Room roomAt(OfficePlanner p, int x, int y, int z) {
         int s = p.storeyOf(y);
@@ -46,6 +58,9 @@ public final class Zones {
         int[] b = l.bounds(r, r.bottom);
         long cx = (long) rx * l.ru + (b[0] + b[2]) / 2;
         long cz = (long) rz * l.ru + (b[1] + b[3]) / 2;
+        if (p.cfg.v15()) {
+            return sector(p, cx, cz, r.bottom);
+        }
         double u = Hashing.unit(Hashing.hash(p.seed, Math.floorDiv(cx, 9), Math.floorDiv(cz, 9), 0x2046, Math.floorDiv(r.bottom, 3)));
         int total = 0;
         for (int w : WEIGHTS) {

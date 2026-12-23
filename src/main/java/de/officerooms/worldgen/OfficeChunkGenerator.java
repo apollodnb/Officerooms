@@ -224,9 +224,177 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
             return 0;
         }
 
+        /** 0.57.0: the column being filled (for looking at the blocks above and below) and the plan of the last region. */
+        byte[] column;
+        int columnY;
+        private int lastRx = Integer.MIN_VALUE;
+        private int lastRz;
+        private de.officerooms.room.RegionLayout last;
+
+        private de.officerooms.room.Room roomAt(int x, int y, int z) {
+            int rx = p.regionOf(x);
+            int rz = p.regionOf(z);
+            if (rx != lastRx || rz != lastRz) {
+                last = p.layout(rx, rz);
+                lastRx = rx;
+                lastRz = rz;
+            }
+            int s = p.storeyOf(y);
+            return s < 0 || s >= last.storeys ? null : last.room(s, Math.floorMod(x, p.regionBlocks) / p.unit, Math.floorMod(z, p.regionBlocks) / p.unit);
+        }
+
+        /** Per column and storey: 1 = the slab edge is wall (see {@link #slabInTallRoom}), 0 = not. */
+        private final it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap slabs = new it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap();
+
+        // --- 0.57.0 (content version 15): every room has one wall colour ------------------------------------------------
+
+        private int sectorAt(int x, int y, int z) {
+            de.officerooms.room.Room r = roomAt(x, y, z);
+            return r == null ? -1 : zone.computeIfAbsent(r, q -> de.officerooms.room.Zones.colourOf(p, x, z, q));
+        }
+
+        /** Both sides of the wall column (x, z): a (west or north) + 8 * b (east or south) + 64 if it runs along z (sides west/east). */
+        private int sides(int x, int y, int z) {
+            int s = p.storeyOf(y);
+            long key = ((long) (x & 0xFFFFF) << 40) | ((long) (z & 0xFFFFF) << 20) | (s & 0xFFFFF);
+            int v = wallZone.getOrDefault(key, Integer.MIN_VALUE);
+            if (v != Integer.MIN_VALUE) {
+                return v;
+            }
+            int yy = p.floorY(s) + 2;
+            boolean lx = Math.floorMod(x, p.unit) == 0;
+            boolean lz = Math.floorMod(z, p.unit) == 0;
+            int a;
+            int b;
+            boolean ns = lx && !lz;                                              // the wall line runs north-south
+            if (lx != lz) {
+                a = sectorAt(ns ? x - 1 : x, yy, ns ? z : z - 1);
+                b = sectorAt(ns ? x + 1 : x, yy, ns ? z : z + 1);
+            } else if (!lx) {
+                a = b = sectorAt(x, yy, z);                                      // a wall inside a room (hidden rooms)
+            } else {
+                int nw = sectorAt(x - 1, yy, z - 1), ne = sectorAt(x + 1, yy, z - 1), sw = sectorAt(x - 1, yy, z + 1), se = sectorAt(x + 1, yy, z + 1);
+                // where walls meet: a face is only open where both quarters beside it belong together
+                boolean ew = nw == ne || sw == se;
+                ns = !ew && (nw == sw || ne == se);
+                a = nw != -1 ? nw : ns ? sw : ne;
+                b = se != -1 ? se : ns ? ne : sw;
+                if (nw == ne && !ns) {
+                    a = nw;
+                    b = sw == se ? sw : sw != -1 ? sw : se;
+                } else if (sw == se && !ns) {
+                    b = sw;
+                }
+                if (!ns && !ew) {
+                    b = -2;
+                }
+            }
+            if (b == -2) {                                                       // a corner where different areas meet: a white pillar
+                v = -2;
+            } else {
+                a = a < 0 ? b < 0 ? 0 : b : a;
+                b = b < 0 ? a : b;
+                v = a + 8 * b + (ns ? 64 : 0);
+            }
+            wallZone.put(key, v);
+            return v;
+        }
+
+        private static int surface(int sector, boolean low) {
+            return sector == 3 && low ? 4 : sector;
+        }
+
+        /** The room at (x, z) has its floor in this storey (the wainscot runs once around a tall room, not on every storey). */
+        private boolean ground(int x, int y, int z) {
+            de.officerooms.room.Room r = roomAt(x, y, z);
+            return r == null || r.bottom == p.storeyOf(y);
+        }
+
+        /** The slab edge between two storeys, seen from inside a tall room or an atrium: it is wall there. */
+        private boolean slabInTallRoom(int x, int y, int z) {
+            if (Math.floorMod(x, p.unit) != 0 && Math.floorMod(z, p.unit) != 0) {
+                return false;
+            }
+            int s = p.storeyOf(y);
+            int ai = p.floorY(s) + 1 - columnY;
+            byte above = column != null && ai >= 0 && ai < column.length ? column[ai] : BlockKind.AIR;
+            if (above != BlockKind.WALL && above != BlockKind.PILLAR) {
+                return false;                                                    // a doorway or an open passage
+            }
+            long key = ((long) (x & 0xFFFFF) << 40) | ((long) (z & 0xFFFFF) << 20) | (s & 0xFFFFF);
+            int known = slabs.getOrDefault(key, -1);
+            if (known < 0) {
+                known = tallBeside(x, y, z, s) ? 1 : 0;
+                slabs.put(key, known);
+            }
+            return known == 1;
+        }
+
+        private boolean tallBeside(int x, int y, int z, int s) {
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    if (dx != 0 || dz != 0) {
+                        de.officerooms.room.Room r = roomAt(x + dx, y, z + dz);
+                        if (r != null && r.bottom < s && r.kind != de.officerooms.room.Room.Kind.STAIRS) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+
+        private BlockState wall15(byte k, int x, int y, int z) {
+            int v = sides(x, y, z);
+            if (v == -2 || k == BlockKind.PILLAR && (v & 7) == 0) {
+                return Blocks.QUARTZ_PILLAR.defaultBlockState();
+            }
+            int s = p.storeyOf(y);
+            boolean low = y == p.floorY(s) + 1;
+            int a = v & 7;
+            int b = v >> 3 & 7;
+            if (a != b) {
+                boolean ns = (v & 64) != 0;
+                return de.officerooms.block.OfficeDetails.split(ns ? Direction.Axis.X : Direction.Axis.Z,
+                        surface(a, low && ground(ns ? x - 1 : x, y, ns ? z : z - 1)), surface(b, low && ground(ns ? x + 1 : x, y, ns ? z : z + 1)));
+            }
+            double depth = 1.0 - Math.max(0, Math.min(1, s / (double) Math.max(1, p.storeys)));
+            if (a == 3 && low) {
+                boolean ns = (v & 64) != 0;
+                boolean ga = ground(ns ? x - 1 : x, y, ns ? z : z - 1), gb = ground(ns ? x + 1 : x, y, ns ? z : z + 1);
+                if (!ga && !gb) {
+                    low = false;
+                } else if (ga != gb) {
+                    return de.officerooms.block.OfficeDetails.split(ns ? Direction.Axis.X : Direction.Axis.Z, surface(3, ga), surface(3, gb));
+                }
+            }
+            return de.officerooms.block.Atmos.wall(a, low, h(x, y, z, 0x4701) < 0.004 + 0.08 * Math.pow(depth, 1.5));
+        }
+
         /** Replacement state for kind k at (x, y, z), or null to keep the default. */
         BlockState state(byte k, int x, int y, int z, byte below) {
             cables = false;
+            if (p.cfg.v15()) {
+                if (k == BlockKind.WALL || k == BlockKind.PILLAR || k == BlockKind.FLOOR && slabInTallRoom(x, y, z)) {
+                    return wall15(k, x, y, z);
+                }
+                if (k == BlockKind.GLASS) {
+                    boolean ns = Math.floorMod(x, p.unit) == 0;
+                    de.officerooms.room.Room ra = roomAt(ns ? x - 1 : x, y, ns ? z : z - 1);
+                    de.officerooms.room.Room rb = roomAt(ns ? x + 1 : x, y, ns ? z : z + 1);
+                    if (ra != null && rb != null && ra.kind != rb.kind && (ra.kind == de.officerooms.room.Room.Kind.CORRIDOR || rb.kind == de.officerooms.room.Room.Kind.CORRIDOR)
+                            && (ra.kind == de.officerooms.room.Room.Kind.ROOM || rb.kind == de.officerooms.room.Room.Kind.ROOM)) {
+                        de.officerooms.room.Room office = ra.kind == de.officerooms.room.Room.Kind.ROOM ? ra : rb;
+                        int id = office.index * 31 + p.regionOf(x) * 7 + p.regionOf(z);
+                        if (h(id, office.bottom, 0, 0x5702) < 0.6) {                // open, half of the windows closed, or all closed
+                            double q = h(id, office.bottom, 1, 0x5703);
+                            boolean open = q < 0.45 || q < 0.8 && h(Math.floorDiv(x, p.unit), office.bottom, Math.floorDiv(z, p.unit), 0x5704) < 0.5;
+                            return de.officerooms.block.OfficeDetails.blinds(open);
+                        }
+                        return de.officerooms.block.Atmos.GLASS.get().defaultBlockState();
+                    }
+                }
+            }
             if (k == BlockKind.WALL) {
                 int s = p.storeyOf(y);
                 boolean low = y == p.floorY(s) + 1;
@@ -326,6 +494,10 @@ public final class OfficeChunkGenerator extends ChunkGenerator {
             for (int dx = 0; dx < 16; dx++) {
                 for (int dz = 0; dz < 16; dz++) {
                     sampler.column(bx + dx, bz + dz, col);
+                    if (surfaces != null) {
+                        surfaces.column = col;
+                        surfaces.columnY = minY;
+                    }
                     for (int i = 0; i < height; i++) {
                         byte k = col[i];
                         if (k == BlockKind.AIR) {

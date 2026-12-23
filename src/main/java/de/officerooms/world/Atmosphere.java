@@ -143,6 +143,9 @@ public final class Atmosphere {
         if (level.random.nextDouble() > 0.25 + 0.55 * closeness) {
             return;
         }
+        if (hood != null && level.random.nextFloat() > 0.08F) {
+            return;                                                    // 0.57.0: distant hounds once in a minute or two, not every few seconds
+        }
         float volume = (float) (0.25 + 0.75 * closeness);
         double dy = ps < s0 ? 6 : -6;
         double x = player.getX() + (level.random.nextDouble() - 0.5) * 6;

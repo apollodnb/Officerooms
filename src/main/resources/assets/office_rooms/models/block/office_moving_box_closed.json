@@ -1,0 +1,52 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "c": "office_rooms:block/office_brown_card",
+  "t": "office_rooms:block/office_card_tape",
+  "f": "office_rooms:block/office_photo",
+  "b": "office_rooms:block/office_binder_backs",
+  "a": "office_rooms:block/office_paper",
+  "g": "office_rooms:block/office_mug",
+  "particle": "office_rooms:block/office_brown_card"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    3
+   ],
+   "to": [
+    14,
+    9,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c"
+    },
+    "south": {
+     "texture": "#c"
+    },
+    "east": {
+     "texture": "#c"
+    },
+    "west": {
+     "texture": "#c"
+    },
+    "up": {
+     "texture": "#t",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#c"
+    }
+   }
+  }
+ ]
+}

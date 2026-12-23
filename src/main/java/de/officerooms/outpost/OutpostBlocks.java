@@ -353,9 +353,13 @@ public final class OutpostBlocks {
                 }
                 p.getPersistentData().putLong("office_rooms_gateway_cd", now + 80);
                 level.playSound(null, pos, ModSounds.GATEWAY_OPEN.get(), SoundSource.BLOCKS, 1.0F, 1.4F);
-                if (UndersidePortalBlock.sendToOffice(p, pos.getX(), pos.getZ())) {
-                    p.displayClientMessage(Component.literal("DESTINATION: UNKNOWN"), true);
-                }
+                int x = pos.getX();
+                int z = pos.getZ();
+                de.officerooms.world.Travel.later(p, () -> {
+                    if (UndersidePortalBlock.sendToOffice(p, x, z)) {
+                        p.displayClientMessage(Component.literal("DESTINATION: UNKNOWN"), true);
+                    }
+                });
             }
         }
 
