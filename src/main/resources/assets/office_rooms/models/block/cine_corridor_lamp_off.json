@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "office_rooms:block/cine_service_floor",
+  "bottom": "office_rooms:block/cine_corridor_lamp_off",
+  "side": "office_rooms:block/cine_service_floor"
+ }
+}

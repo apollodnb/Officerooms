@@ -532,6 +532,12 @@ public final class MobSpawner {
             if (foot == null || !level.isPositionEntityTicking(foot)) {
                 continue;
             }
+            // 0.55.0: never behind a pane or in a closed booth: from there nothing solid may stand between her and him
+            net.minecraft.world.phys.Vec3 from = new net.minecraft.world.phys.Vec3(x + 0.5, foot.getY() + 0.9, z + 0.5);
+            if (attempt < 55 && level.clip(new net.minecraft.world.level.ClipContext(from, player.position().add(0, 0.9, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                    net.minecraft.world.level.ClipContext.Fluid.NONE, player)).getType() != net.minecraft.world.phys.HitResult.Type.MISS) {
+                continue;
+            }
             int up = 0;
             while (up < 7 && level.noCollision(type.getSpawnAABB(x + 0.5, foot.getY() + up + 1, z + 0.5))) {
                 up++;
