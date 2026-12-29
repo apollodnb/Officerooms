@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Office Rooms: CurseForge-Seite</title><style>
+body{margin:0;background:#1b1b1b;color:#ddd;font:16px/1.6 Lato,"Segoe UI",Arial,sans-serif}main{max-width:960px;margin:auto;padding:20px}
+img{max-width:100%;height:auto}figure{margin:14px 0}figure p{margin:0}hr{border:0;border-top:1px solid #444;margin:28px 0}td,th{border:1px solid #444;padding:8px 10px}table{border-collapse:collapse}li{margin:6px 0}code{background:#333;padding:2px 5px}
+header{position:sticky;top:0;z-index:2;background:#262015;border-bottom:2px solid #d9a93a;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{background:#d9a93a;color:#1b1406;border:0;border-radius:4px;padding:10px 16px;font:bold 15px inherit;cursor:pointer}button.b{background:#4a4030;color:#fff}button:focus-visible,input:focus-visible{outline:2px solid #fff}
+label{display:flex;gap:10px;align-items:center;font-size:14px;color:#d9a93a;background:#262015;padding:6px 10px}input{flex:1;min-width:0;background:#111;color:#fff;border:1px solid #555;padding:7px;font:14px monospace}label b{min-width:74px;text-align:right}</style></head><body>
+<header><button id="rich">Für WYSIWYG kopieren</button><button id="src" class="b">HTML-Quelltext kopieren</button><span id="st" role="status"></span></header><main id="m">%%PAGE%%</main><script>
+const F=[...document.querySelectorAll('figure')],st=document.getElementById('st');let msg='';
+const store={get(k){try{return localStorage.getItem('or_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('or_'+k,v)}catch(e){}}};
+function count(){const ok=F.filter(f=>f.ok).length;st.textContent=ok+' von '+F.length+' Bildern erreichbar'+(msg?' · '+msg:'')}
+function check(f){const i=f.querySelector('input'),b=f.querySelector('b'),u=i.value.trim();f.ok=false;store.set(f.dataset.n,u);b.textContent=u?'prüfe …':'fehlt';b.style.color=u?'#ccc':'#e07a76';count();
+ if(!u)return;const t=new Image();t.onload=()=>{if(i.value.trim()!==u)return;f.ok=true;b.textContent='✓ passt';b.style.color='#6cc58a';count()};t.onerror=()=>{if(i.value.trim()!==u)return;b.textContent='✗ lädt nicht';b.style.color='#e07a76'};t.src=u}
+F.forEach((f,k)=>{const i=f.querySelector('input'),s=store.get(f.dataset.n);if(s)i.value=s;i.addEventListener('input',()=>check(f));
+ i.addEventListener('paste',e=>{const l=(e.clipboardData.getData('text').match(/https?:\/\/\S+/g)||[]);if(l.length>1){e.preventDefault();l.forEach((u,j)=>{if(F[k+j]){F[k+j].querySelector('input').value=u;check(F[k+j])}})}});check(f)});
+function page(){const m=document.getElementById('m').cloneNode(true);m.querySelectorAll('figure').forEach((f,k)=>{const u=F[k].querySelector('input').value.trim(),p=f.querySelector('p');
+ if(u)p.querySelector('img').setAttribute('src',u);else p.textContent='[[ BANNER: '+f.dataset.n+' ]]';f.replaceWith(p)});return m.innerHTML.trim()}
+function copy(rich){const h=page();let ok=false;const on=e=>{e.preventDefault();if(rich){const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('[style]').forEach(x=>x.setAttribute('data-mce-style',x.getAttribute('style')));
+  e.clipboardData.setData('text/html',d.innerHTML);e.clipboardData.setData('text/plain',d.textContent)}else e.clipboardData.setData('text/plain',h);ok=true};
+ document.addEventListener('copy',on);document.execCommand('copy');document.removeEventListener('copy',on);msg=ok?'Kopiert! Jetzt auf CurseForge einfügen.':'Kopieren hat nicht geklappt, bitte in Chrome oder Edge öffnen.';count()}
+document.getElementById('rich').onclick=()=>copy(true);document.getElementById('src').onclick=()=>copy(false);
+</script></body></html>
