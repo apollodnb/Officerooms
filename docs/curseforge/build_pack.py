@@ -7,7 +7,9 @@ page = [
  img('Banner_new', 'Office Rooms: Official Experience'), GAP,
  h('The Official Experience'),
  lead('Office Rooms the way it is meant to be played.<br />Lights low. Sound on. Nobody at their desk.', '#e5e5e5'),
- lead('You will feel completely alone.', '#a8a8a8'), h('Unfortunately, you&#39;re not.', RED), '&nbsp;<br />', *HRG,
+ lead('You will feel completely alone.', '#a8a8a8'), h('Unfortunately, you&#39;re not.', RED), '&nbsp;<br />',
+ lead('How to start'),
+ f'Create a new world, open the {c("quest book")} from your inventory and follow the first chapter. To get in, drop {B("sand onto a sculk sensor")}: a Liminal Rift opens and pulls you into the Office Rooms. From there, 170 quests lead you step by step, from your first day at the office down to the Underside.', END, *HRG,
 
  img('The Office rooms new', 'The Office Rooms'), GAP,
  lead('One mod in the centre. Everything else sets the mood.'),
