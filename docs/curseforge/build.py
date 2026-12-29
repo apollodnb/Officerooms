@@ -8,7 +8,6 @@ used = []
 def img(n, alt):
     used.append(n)
     src = L[n] or f'LINK: {n}'
-    if prev: src = 'data:image/jpeg;base64,' + base64.b64encode(open(f'{prev}/{FILES[n]}.jpg', 'rb').read()).decode()
     return f'<p style="text-align: center;"><img src="{src}" alt="{alt}" width="1600" /></p>'
 def c(t, col=GOLD): return f'<span style="color: {col};"><strong>{t}</strong></span>'
 def p(t, center=False, size=None):
@@ -118,10 +117,7 @@ page += ['<table style="width: 100%;">\n<thead><tr><th style="text-align: left;"
  p('<em>Thank you for wandering the halls.</em>', True)]
 out = '\n'.join(page); assert sorted(used) == sorted(L), set(L) - set(used)
 if prev:
-    # helper page: a field for the address under every banner, two copy buttons
-    n = iter(used)
-    show = re.sub(r'(<p style="text-align: center;"><img [^>]*/></p>)', lambda m: (lambda k: f'<figure data-n="{k}">{m.group(1)}<label>{k}<input value="{L[k]}" placeholder="Bildadresse hier einfügen: https://media.forgecdn.net/…"><b></b></label></figure>')(next(n)), out)
-    html = open(f'{H}/helper.html').read().replace('%%PAGE%%', show)
+    html = open(f'{H}/helper.html').read().replace('%%PAGE%%', out)
     open('/mnt/user-data/outputs/CurseForge_Seite.html', 'w').write(html)
 else: open(f'{H}/page.html', 'w').write(out + '\n')
 miss = [n for n in L if not L[n]]; print(len(out), 'chars, links missing:', len(miss))
