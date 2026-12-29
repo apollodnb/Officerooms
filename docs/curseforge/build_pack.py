@@ -9,7 +9,8 @@ page = [
  lead('Office Rooms the way it is meant to be played.<br />Lights low. Sound on. Nobody at their desk.', '#e5e5e5'),
  lead('You will feel completely alone.', '#a8a8a8'), h('Unfortunately, you&#39;re not.', RED), '&nbsp;<br />',
  lead('How to start'),
- f'Create a new world, open the {c("quest book")} from your inventory and follow the first chapter. To get in, drop {B("sand onto a sculk sensor")}: a Liminal Rift opens and pulls you into the Office Rooms. From there, 170 quests lead you step by step, from your first day at the office down to the Underside.', END, *HRG,
+ f'Create a new world and open the {c("quest book")} from your inventory. Its first chapter, <em>The Threshold</em>, shows you the way in: find a sculk sensor in an Abandoned Office Shrine or a Deep Dark, place it, and drop {B("sand")} onto it. A Liminal Rift opens and pulls you into the Office Rooms.', GAP,
+ f'From there, {c("170 quests")} lead you step by step, from your first day at the office down to the Underside.', END, *HRG,
 
  img('The Office rooms new', 'The Office Rooms'), GAP,
  lead('One mod in the centre. Everything else sets the mood.'),
