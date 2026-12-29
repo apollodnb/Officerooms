@@ -75,7 +75,7 @@ Abandoned research outposts hold gateways into the Office Rooms. You find them u
 | Humming Fuse | The Industrial Complex: the generator halls |
 | Party Smile Badge | Level Fun: one of the dark rooms marked =) |
 | Ticket Stub | The Abandoned Cinema: the box office and the lost and found boxes |
-| You Are Here | The Dead Mall: a stockroom chest in one of the department stores |
+| You Are Here | The Dead Mall: a chest on the top floor of one of the department stores |
 | Captain's Compass | The SS Fun =): the captain's chest on deck 10. You board the ship through a departure gate in the offices |
 | Main Breaker Handle | Lights Out: the Wages Office in the middle of the yard |
 | Rusted Drain Plug | The Deep End, under the Poolrooms: the filtration room behind a level 3 door |
