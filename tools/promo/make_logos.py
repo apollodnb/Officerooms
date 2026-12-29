@@ -102,8 +102,8 @@ def atrium():
     m1, _ = word('OFFICE', 880, 225, h=275); m2, _ = word('ROOMS', 880, 535, h=275); m = np.maximum(m1, m2)
     a = solid(a, m, (1.10, 1.02, .84), (.95, .62, .16), 20); return out(a + (b.blur(m, 30) * .16 + b.blur(m, 90) * .22) * C(1, .72, .28), 1.6)
 def gif(name, frames):
-    fr = [f.resize((400, 400), Image.LANCZOS) for f, _ in frames]; pal = Image.new('RGB', (400, 400 * 3)); [pal.paste(fr[i % len(fr)], (0, 400 * i)) for i in range(3)]
-    pal = pal.quantize(200, Image.MEDIANCUT); fr = [f.quantize(palette=pal, dither=Image.FLOYDSTEINBERG) for f in fr]
+    fr = [f.resize((400, 400), Image.LANCZOS) for f, _ in frames]; pal = Image.new('RGB', (400, 400 * len(fr))); [pal.paste(q, (0, 400 * i)) for i, q in enumerate(fr)]
+    pal = pal.quantize(250, Image.MEDIANCUT); fr = [f.quantize(palette=pal, dither=Image.FLOYDSTEINBERG) for f in fr]
     fr[0].save(f'{OUT}/{name}.gif', save_all=True, append_images=fr[1:], duration=[d for _, d in frames], loop=0, optimize=True); print(name, os.path.getsize(f'{OUT}/{name}.gif') // 1024, 'KB')
 if __name__ == '__main__':
     for n, f in (('logo_1_smiler', smiler), ('logo_2_neon', mall), ('logo_3_cinema', cinema), ('logo_4_yellow', maze), ('logo_5_glitch', hound), ('logo_6_gold', atrium)):

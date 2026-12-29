@@ -70,6 +70,39 @@ def mix():
     a = bg('atrium', (1085, 0, 2454, 1369), 1.2, .8, shaft=1.3)
     M = [['level0_wallpaper', 'hotel_carpet', 'grand_bath_tile', 'hazard_stripes', 'cine_bulb_band', 'lights_out_container_blue'], ['deep_tile', 'grand_carpet_ochre', 'lights_out_red_lamp_on', 'cinema_wallpaper', 'grand_wallpaper_green']]
     return l.out(put(a, *text(('OFFICE', 'ROOMS'), 200, lambda w, i, q, r: M[w][i], lit=lambda w, i, n: .5 if n in ('cine_bulb_band', 'lights_out_red_lamp_on') else 0.0), tint=(1, .88, .72), glow=(1, .6, .3), power=.7), 1.4)
+def smiler(a, cy=806, size=430, eyes=1.0):
+    """The whole Smiler in the dark below the letters: a ragged black shape, eyes and teeth."""
+    g = l.grin(size); cx = N // 2; k = 24; rng = np.random.default_rng(9); body = np.zeros((N, N), np.float32)
+    rx, ry = g.width * .66, g.height * .74
+    for y in range(0, N, k):
+        for x in range(0, N, k):
+            d = np.hypot((x + k / 2 - cx) / rx, (y + k / 2 - cy) / ry); p = 1.0 if d < .86 else max(0.0, 1.25 - d) * 1.5
+            if d < 1.35 and y >= 606 and rng.random() < p: body[y:y + k, x:x + k] = 1
+    hz = np.exp(-(((l.xx - cx) / 430) ** 2 + ((l.yy - cy) / 250) ** 2))[..., None]
+    a = a + hz * C(.10, .12, .14); B = cv2.GaussianBlur(body, (0, 0), 1.2)[..., None]; a = a * (1 - B * .97) + C(.006, .006, .008) * B
+    o = Image.new('L', (N, N), 0); o.paste(g, (cx - g.width // 2, cy - g.height // 2)); m = np.asarray(o).astype(np.float32)[..., None] / 255
+    a = a * (1 - m) + C(1.15, 1.2, 1.25) * m * eyes
+    return a + (b.blur(m, 8) * .40 + b.blur(m, 30) * .55 + b.blur(m, 100) * .75) * C(.55, .8, 1.05) * eyes
+TOP = dict(y0=62, s=45, gap=18, lead=30)
+def dark(a): return a * (1 - .72 * b.smooth(470, 760, l.yy))[..., None]
+def words(mat, **k): return text(('OFFICE', 'ROOMS'), mat=mat, **TOP, **k)
+def s_yellow(e=1.0):
+    a = dark(bg('maze', (1470, 330, 2270, 1130), 1.0, .5))
+    a = put(a, *words(lambda w, i, q, r: 'level0_wallpaper_worn' if (w * 7 + i * 3 + q * 5 + r) % 11 == 0 else 'level0_wallpaper'), tint=(1, .82, .5), side=.5, vp=(512, 1000)); return l.out(smiler(a, eyes=e), 1.6)
+def s_lamps(e=1.0, on=.7):
+    dead = {(0, 3), (1, 3)}; a = dark(bg('office', (1750, 100, 2950, 1300), .8, .5))
+    a = put(a, *words(lambda w, i, q, r: 'lights_out_floodlight_off' if (w, i) in dead or on < .1 else 'lights_out_floodlight', lit=lambda w, i, n: 0.0 if n.endswith('off') else on), tint=(.7, .85, 1), glow=(1, .82, .5), power=.7, vp=(512, 1000)); return l.out(smiler(a, eyes=e), 1.6)
+def s_hotel():
+    a = dark(bg('hotel', (1500, 150, 2650, 1300), .95, .5))
+    a = put(a, *words(lambda w, i, q, r: 'grand_carpet_red' if w == 0 else 'grand_carpet_ochre'), tint=(1, .8, .6), side=.45, vp=(512, 1000)); return l.out(smiler(a), 1.6)
+def s_mix():
+    a = dark(bg('atrium', (1085, 0, 2454, 1369), 1.2, .75, shaft=1.2))
+    M = [['level0_wallpaper', 'hotel_carpet', 'grand_bath_tile', 'hazard_stripes', 'cine_bulb_band', 'lights_out_container_blue'], ['deep_tile', 'grand_carpet_ochre', 'lights_out_red_lamp_on', 'cinema_wallpaper', 'grand_wallpaper_green']]
+    a = put(a, *words(lambda w, i, q, r: M[w][i], lit=lambda w, i, n: .5 if n in ('cine_bulb_band', 'lights_out_red_lamp_on') else 0.0), tint=(1, .88, .72), glow=(1, .6, .3), power=.6, vp=(512, 1000)); return l.out(smiler(a), 1.6)
 if __name__ == '__main__':
-    for n, f in (('logo_7_face', face), ('logo_8_blocks_yellow', yellow), ('logo_9_blocks_pool', pool), ('logo_10_blocks_cinema', cinema), ('logo_11_blocks_lamps', lamps), ('logo_12_blocks_mix', mix)):
+    for n, f in (('logo_7_face', face), ('logo_8_blocks_yellow', yellow), ('logo_9_blocks_pool', pool), ('logo_10_blocks_cinema', cinema), ('logo_11_blocks_lamps', lamps), ('logo_12_blocks_mix', mix),
+                 ('logo_13_smiler_yellow', s_yellow), ('logo_14_smiler_lamps', s_lamps), ('logo_15_smiler_hotel', s_hotel), ('logo_16_smiler_mix', s_mix)):
         if not sys.argv[1:] or n in sys.argv[1:]: f().resize((800, 800), Image.LANCZOS).save(f'{l.OUT}/{n}.png', optimize=True)
+    if not sys.argv[1:] or 'gif' in sys.argv[1:]:
+        on, dim, off, near = s_lamps(.0), s_lamps(.0, .25), s_lamps(.0, 0.0), s_lamps(1.05, 0.0)
+        l.gif('logo_14_smiler_lamps_animated', [(on, 1600), (dim, 110), (on, 420), (off, 700), (near, 1500), (off, 240)])
